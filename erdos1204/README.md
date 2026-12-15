@@ -6,7 +6,7 @@
 
 [Four-page draft](Admissible.pdf) · [LaTeX](Admissible.tex) · [Replay and scope](kakeya.md). We derive A(k) ≤ k log k · (1−c f(k)) eventually for each fixed c<log 2, with f(k) = log₄ k / (log₂ k log₃ k) and subscripts counting iterations of the natural logarithm. This implies [Gordon and Rodemich, Dense admissible sets](https://doi.org/10.1007/BFb0054864), §2.4, Conjecture 1. Its proof only needs a bound for the largest admissible subset. The statement about a specific sieve in the discussion there is separate. No priority claim. The draft has not been formally verified or refereed.
 
-**The requested asymptotic remains open.** The relative saving tends to zero. Theorem 2 gives a sufficient route to refutation at a fixed proportion via overlaps of arithmetic progressions with prime steps. We obtain those overlaps only for a shrinking range.
+**The requested asymptotic remains open.** The relative saving tends to zero. Theorem 2 gives a sufficient route to refutation at a fixed proportion via overlaps of arithmetic progressions with prime steps. We obtain those overlaps only for a shrinking range. [Counting the actual overlaps](periods.md) excludes extending the same square construction to fixed prime exponents above 2/3 for all odd squarefree periods up to the block scale. [Exact finite checks](check_periods.py).
 
 ## Other tests
 
