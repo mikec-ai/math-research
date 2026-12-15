@@ -8,6 +8,7 @@
 * [Independence needed by the shorter construction](us-tables.md)
 * [Is the compact maximum d/h?](us-maximum.md)
 * [One compact example at the sharp dimension](us-exist.md)
+* [One test is equivalent to triple uniqueness](us-single.md)
 * [Recover the paths with one bit per level](us-rigid.md)
 * [Test a quantitative Fourier estimate](us-decay.md)
 * [The original finite estimate](us-moment.md)

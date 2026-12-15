@@ -9,3 +9,5 @@
 * [Independent check of two constructions](us-review.md)
 * [One table supports a finite frequency family](us-moment.md)
 * [Raw bits permit a collision](us-swap.md)
+* [The Sidon premise can be removed from the test](us-single.md)
+* [What averaging obscures](us-energy.md)

@@ -7,10 +7,12 @@ method: Average the inequalities over normalized sets.
 outcome: rejected
 replay: python3 -B unique-sums/tests/averages.py
 budget: 'One route, exact control, independent review.'
-revisit_when: Change the tested statistic or hypothesis and keep the prior control.
+revisit_when: >-
+  A new estimate counts Q at the actual differences of the same B, or retains
+  another joint statistic that rejects the 276 samples.
 generated:
   by: openai/codex
-  at: '2026-12-15T15:50:28.947Z'
+  at: '2026-12-15T16:03:23.229Z'
 superbee_updated_by: openai/codex
 ---
 # Target and assumptions

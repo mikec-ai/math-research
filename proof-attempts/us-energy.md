@@ -2,15 +2,15 @@
 type: github.com/holaxis-ai/superbee-plugins/proof-attempts/Proof Attempt
 title: Formalize the energy identity
 target: us-241
-revision: 984fcecfbbbb6c548dc0c9cf555ecaa9244a974e
+revision: d8d6564c963f05cf3c2b6ada1d56272d2ac18a66
 method: Group six indices by the final ordered difference.
-outcome: planned
-replay: Check the proof against the eight-letter control.
+outcome: checked
+replay: python3 -B unique-sums/verify.py --mathlib /path/to/mathlib4
 budget: 'One route, exact control, independent review.'
 revisit_when: Change the tested statistic or hypothesis and keep the prior control.
 generated:
   by: openai/codex
-  at: '2026-12-15T15:50:30.569Z'
+  at: '2026-12-15T16:03:20.668Z'
 superbee_updated_by: openai/codex
 ---
 # Target and assumptions
@@ -23,10 +23,12 @@ Group six indices by the final ordered difference.
 
 # Result and next test
 
-Check the earlier failure first. Record the new bound or counterexample.
+The identity holds. Test whether the Sidon premise can be dropped from the criterion.
 
 [addresses](../research-questions/us-241.md)
 
 [tests claim](../research-claims/us-241.md)
 
 [revises attempt](us-average.md)
+
+[observed result](../research-observations/us-energy.md)

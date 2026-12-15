@@ -12,6 +12,7 @@
 * [Can the extremal rows coexist at the required density?](us-dense.md)
 * [Check the original finite moment](us-moment.md)
 * [Formalize the energy identity](us-energy.md)
+* [Formalize the weighted singleton estimate](us-weighted.md)
 * [Keep the actual shifts](us-joint.md)
 * [Look for stronger rates or prior proofs](us-prior.md)
 * [Recover a path multiset from separate column counts](us-columns.md)
