@@ -10,6 +10,8 @@
 
 [A restriction for arbitrary omitted classes](secants.md) applies if we require two overlapping prime steps to be close to a small rational ratio. In a block of size P above exponent 2/3 and with K=H/P, the incidences with |r p−s q|≤C K log K for bounded positive integers r,s cannot supply the savings in Theorem 2. [Curve estimate](secants-curves.md) · [Checks](check_secants.py). Distant pairs remain possible.
 
+[Rational choices of omitted classes](rational.md) give negligible savings for one center per block in a range of heights, and for short lists of smaller centers even with the assignment varying by prime. The argument counts coincidences both within and between centers. [Finite checks](../tests/test_prime_controls.py).
+
 ## Other tests
 
 **A deterministic implication.** If part (i) holds, [the least populated nonzero class at each prime](prime-deficit.md) must have small aggregate shortfall across prime moduli from √H to H^(2/3). A fixed positive shortfall in the stated normalization would disprove part (i) by adding semiprimes in complementary ranges. No such shortfall is known here. [Sparse changes sharing random shifts](sparse-shifts.md) cannot give an excess in expectation if the sum of the selected prime reciprocals is at most 1/10, even with arbitrary fixed omissions at small primes. [Finite replay](check_prime_deficit.py) checks the constructions and identities.

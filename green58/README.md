@@ -4,6 +4,8 @@
 
 **Green 58 remains open.** If A and B in [1,N] each have at least N^0.49 elements, must some a+b be composite for every sufficiently large N?
 
+**Quadratic reciprocity.** [Matched differences](reciprocity.md) give simultaneous balance estimates for small products of factors. Two composite rows can preserve this balance while fixing the full sign in either direction. The missing input concerns many complete rows and columns at once. [Finite checks](../tests/test_prime_controls.py).
+
 **A sufficient test with repeated labels.** [The shared-prime argument](../green47/labels.md) needs a positive proportion of pairs from one parent whose differences share one prime above N^.05 with the differences of their distinct labels. The labels may repeat elsewhere and can have size up to N^.9. A simultaneous assignment with this property is missing.
 
 [Resultant test](resultants.md). The denominators in the Cauchy determinant can use every factor of the product of sums, even with repetitions. Allowed residues give too little extra divisibility. Exact occupied sets can give more, as a four-prime example shows.

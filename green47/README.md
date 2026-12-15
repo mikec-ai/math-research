@@ -2,6 +2,8 @@
 
 **Both problems remain open in this work.** These are informal proofs of conditional and restricted results. No Lean proof or priority claim is implied.
 
+**A limit on local tests.** [One fixed infinite example](isolated.md) passes the square symmetry test at every large dense scale. It fails the rank and approximate root tests. The factor test recovers precisely a moving center. The example violates half occupancy at infinitely many primes of subpower size, so the original problem remains open. [Finite checks](../tests/test_prime_controls.py).
+
 **One explicit pair test.** [A deterministic formula](rank-labels.md) assigns a label to each member of a dense prefix from its rank and value. A fixed positive proportion of pairs with distinct labels sharing one large prime in both differences is equivalent to the structural conclusion on the dense branch. The implication uses Faltings and does not need a Dirichlet zero estimate. The missing step is to prove this proportion from half occupancy. See also the [shared label test with Green 58](labels.md).
 
 [Interpolation limits](interpolation.md) explain why even polynomials using all residue labels have the same leading-coefficient denominators for fixed mask sizes. The argument includes an obstruction on actual integer grids. It leaves room for information from specific residues or restricted tuples.

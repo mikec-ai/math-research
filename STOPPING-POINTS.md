@@ -8,9 +8,13 @@ Park the sumset growth and smooth-difference routes. At threshold size, there ar
 
 Reopen with a new way to use the joint position of the two residue sets, or a mechanism forcing more than C N^(1/4)(log N)² points of one parent into one rational quadratic image on integer arguments in [0,N]. The [one-sided argument](green58/h2attack.md) would then contradict the all-prime hypothesis. This is one sufficient route. No equivalence with the general inverse sieve conjecture is known here.
 
+[Reciprocity](green58/reciprocity.md) does not determine the full sign from balanced short products. Two composite rows realize either full sign. Reopen with a constraint using the complete prime rectangle across many rows.
+
 ## Green 47 with finite exceptions
 
 Park the [spectator argument](green47/residual.md). The first missing step is a lower bound on the Fourier mass in condition (G) for dense integer prefixes. Even granting that step, local approximations by characters of higher order at small primes need not give the translated Legendre bias on the larger primes used by [the extraction argument](green47/bias.md). A new route should address both gaps or bypass them. An example would be a direct way to produce that bias from half occupancy at the required scales.
+
+[A single infinite set](green47/isolated.md) passes every fixed power range at every sufficiently large dense scale, along with a prescribed countable list of subpower ranges. It has no fixed quadratic tail. A proof using local symmetry or a different center at each scale needs the full prime hypothesis somewhere. Check where it excludes this example. The failed primes have negligible weight for the log divisor count and nearly full reciprocal weight.
 
 ## Determinants and the actual residues
 
@@ -37,3 +41,5 @@ The [common-shift counterexample test](erdos1204/centres.md) also stops here. It
 [Counting the overlaps directly](erdos1204/periods.md) rules out canonical quadratic representatives modulo every odd squarefree M≤P, with invertible leading coefficient, for fixed exponent intervals above 2/3. The same test also excludes arbitrary sufficiently short periods. Reopen with a construction outside these hypotheses, or a new way of using correlations between blocks.
 
 [The secant argument](erdos1204/secants.md) rules out relying on nearby prime steps for arbitrary choices of classes above exponent 2/3. This includes |r p−s q|≤C K log K for any fixed positive integers r,s, with K=H/P. A new packing must exploit other pairs or another range of prime steps.
+
+[Common rational centers](erdos1204/rational.md) in the stated height ranges cannot give a fixed saving, even allowing short lists of smaller centers within a block. A denominator bound alone has no force since every assignment lifts to one integer by the Chinese remainder theorem. Test the size of the numerator too.
