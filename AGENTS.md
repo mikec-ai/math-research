@@ -9,7 +9,7 @@ For unique sums, replay the Python checks and the relevant pinned Lean build fro
 You can pursue your own approach, follow a peer's lead, or try an independent derivation. These options work at any point in an investigation. No separate scout or coordinator is needed.
 
 - Find local Lean names with `python3 -B tools/theorems.py short_test`. Explore a checked-out Lean library with `rg -n 'Sidon' path/to/Mathlib`.
-- Find formalized papers with `python3 -B tools/theorems.py --atlas bose chowla`. The public Atlas downloads once per invocation and the terms stay local. A saved catalog works offline with `--catalog FILE`.
+- Find formalized papers with `python3 -B tools/theorems.py --atlas bose chowla`. The public Atlas downloads once per invocation and the terms stay local. A saved catalog works offline with `--catalog FILE`. For Lean signatures and PaperLib imports try `python3 -B tools/theorems.py --paper arxiv-2104.12711 boseChowla_theorem`.
 - Search papers with `python3 -B tools/literature.py Sidon sets`, or use native web search and follow citations. The CLI sends only your chosen public query and search options to arXiv and Crossref. Results are leads. Original statements, hypotheses, and proof dependencies determine whether a result transfers.
 - A useful Superbee contribution can be as small as a theorem link plus the assumption that fits or fails. Workers with publishing access can link it directly to an attempt or peer finding. Others can include it in their report. Independent exploration can continue while a connection gets checked.
 

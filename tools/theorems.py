@@ -32,13 +32,64 @@ def matches(row, terms):
     return all(t.casefold() in title for t in terms)
 
 
+def bucket(slug, size):
+    # Match the public Atlas static site's FNV-1a shard selection.
+    h = 2166136261
+    for byte in slug.encode('utf-8'):
+        h = ((h ^ byte) * 16777619) & 0xffffffff
+    return h % size
+
+
+def atlas_data(path):
+    base = 'https://google-deepmind.github.io/formal-papers/data/'
+    return json.loads(subprocess.check_output(
+        ['curl','-q','--max-time','60','-fsSL','--compressed',base+path]))
+
+
+def declarations(slug, terms):
+    manifest = atlas_data('manifest.json')
+    n = bucket(slug, manifest['buckets']['abs'])
+    data = atlas_data(f'abs/a_{n}.json')[slug]
+    paper = data['paper']
+    base = f"https://github.com/google-deepmind/{paper['repo_name']}/blob/main/{paper['repo_subdir']}"
+    found = {}
+    for group in data['aligned_statements']:
+        for d in group.get('lean_decls') or []:
+            if not d.get('fqn'):
+                continue
+            text = ' '.join(str(d.get(k) or '') for k in ('fqn','signature','docstring')).casefold()
+            if all(t.casefold() in text for t in terms):
+                row = {k:d.get(k) for k in ('fqn','kind','signature','module','line')}
+                if row['module'] and row['line']:
+                    row['url'] = base + row['module'].replace('.', '/') + '.lean#L' + str(row['line'])
+                found[d['fqn']] = row
+    return dict(status='external candidates from Atlas alignments', paper=paper['title'],
+                match_count=len(found), coverage='Aligned declarations only. See package for unlisted lemmas.',
+                package=base.replace('/blob/main/', '/tree/main/'),
+                built_at=manifest.get('built_at'), atlas_tag=paper.get('pinned_tag'),
+                tier=paper.get('axiom_tier'), megatheorems=paper.get('megatheorem_count'),
+                notes=paper.get('errata_count'),
+                imports=[item['module'] for item in data.get('paperlib_imports', [])],
+                matches=list(found.values()))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('terms', nargs='+')
+    p.add_argument('terms', nargs='*')
     group = p.add_mutually_exclusive_group()
     group.add_argument('--catalog', type=Path, help='JSON or JSONL from the public Atlas')
     group.add_argument('--atlas', action='store_true', help='fetch public catalog, no search terms sent')
+    group.add_argument('--paper', metavar='SLUG', help='inspect Atlas declarations for one catalog ID')
     args = p.parse_args()
+    if args.paper:
+        try:
+            result = declarations(args.paper, args.terms)
+        except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError, ZeroDivisionError):
+            p.error('Atlas entry unavailable. Use the exact catalog slug or inspect the paper repository.')
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
+    if not args.terms:
+        p.error('Provide search terms or --paper SLUG.')
     audited = ROOT/'unique-sums/declarations.txt'
     rows = [dict(status='local replay list', title=name, id=name)
             for name in audited.read_text().splitlines()]

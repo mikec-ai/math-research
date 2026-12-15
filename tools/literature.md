@@ -22,6 +22,16 @@ python3 -B tools/theorems.py --catalog /path/to/formal-papers-catalog.jsonl sido
 
 The first query searches the local declaration replay list. The second downloads the [Atlas](https://google-deepmind.github.io/formal-papers/) public catalog and searches titles and IDs locally. The third uses a saved export. The digest identifies the input. A match indicates a candidate. Neither a match nor a catalog tier verifies a declaration. The [project guide](https://github.com/google-deepmind/formal-papers) explains the separate paper packages, formalization notes and megatheorems backed by axioms.
 
+## Inspect a paper
+
+```sh
+python3 -B tools/theorems.py --paper arxiv-2104.12711 boseChowla_theorem
+```
+
+The paper ID from a catalog result selects a public Atlas data shard. Search terms stay local. Omit the terms to list all aligned declarations for the paper or add terms to narrow by name, signature or documentation. Results include the Lean module, line, signature, PaperLib imports and links to current sources. The site layout can change. If the lookup fails or an auxiliary lemma is missing, the paper repository may still contain it. For example, the inspected Bose–Chowla snapshot includes the main theorem in its alignment but omits the prime-power corollary linked below. A moving source link can differ from the indexed version.
+
+[Other available indexes](https://github.com/TauCetiProject/embeddings) include precomputed semantic embeddings across formal papers and Mathlib. This CLI uses the Atlas directly and does not require an embedding service.
+
 ## What to retain
 
 Useful details include the original theorem and version, exact Lean declaration if available, immutable source link, required hypotheses, mapping to this problem, missing bridge and smallest counterexample to dropping an assumption. Distinguish an inspected source from an imported result. For any claim of local verification also record the toolchain and dependency pins, replay command, axiom output and who checked statement fidelity. A quick peer note can link the source to a specific proof step. Existing Superbee source and observation records can carry more detailed evidence when useful.
