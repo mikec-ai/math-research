@@ -26,3 +26,6 @@ For a proposed correlated selection, bound conflicts across different rough clas
 * [Common pair covers](pairs.md) extends the [prefix criterion](prefix.md) to one sparse graph per horizon for arbitrary injective sequences.
 
 Both are conditional mathematical arguments. Neither constructs the required pools. The construction and induction investigators developed these proofs with coordinator review and the bounded multiplier correction.
+
+* [Unrelated covers for cubes](shell.md) removes graph consistency from the common-cover result using two large roots. It still needs one pool across the prefixes in each horizon. The final section isolates the mixed difference problem for independent blocks.
+* [Transfer audit](audit.md) explains why the compact linear-collision argument does not directly allow linear pair covers. High degree on sparse multiples and shared divisors are separate issues.
