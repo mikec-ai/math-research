@@ -94,6 +94,8 @@ Running smoothing.py
 Running stability.py
 (0, 12, 13, 22, 26), Q(0)=49 against 45, scalar pass, 0 of 2952 smoothed tests fail
 (0, 1, 2, 8, 9), Q(0)=65 against 45, scalar pass, 60 of 2952 smoothed tests fail
+Running windows.py
+29566 signed sliding-window checks
 Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
