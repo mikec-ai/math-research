@@ -2,6 +2,8 @@
 
 **Both problems remain open in this work.** These are informal proofs of conditional and restricted results. No Lean proof or priority claim is implied.
 
+**One explicit pair test.** [A deterministic formula](rank-labels.md) assigns a label to each member of a dense prefix from its rank and value. A fixed positive proportion of pairs with distinct labels sharing one large prime in both differences is equivalent to the structural conclusion on the dense branch. The implication uses Faltings and does not need a Dirichlet zero estimate. The missing step is to prove this proportion from half occupancy. See also the [shared label test with Green 58](labels.md).
+
 [Interpolation limits](interpolation.md) explain why even polynomials using all residue labels have the same leading-coefficient denominators for fixed mask sizes. The argument includes an obstruction on actual integer grids. It leaves room for information from specific residues or restricted tuples.
 
 **Affine tables.** [Testing the other team’s criterion](affine.md) shows why a table with every output in the set fails even for prime squares, whatever the distinct affine maps. Allowing auxiliary outputs is essential for a universal criterion. With distinct integer slopes and compatibility through exponent .24, no such table has all slopes ≤N^α for fixed α<.49. Constructing a compatible table without the short-slope restriction remains open.

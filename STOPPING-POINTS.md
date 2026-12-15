@@ -16,6 +16,10 @@ Park the [spectator argument](green47/residual.md). The first missing step is a 
 
 [Interpolation for Green 47](green47/interpolation.md) gives a denominator depending only on mask sizes. [Cauchy determinants for Green 58](green58/resultants.md) gain too little divisibility from unit sums or membership in allowed masks alone. Exact supports can force extra divisibility, already on the 2 by 2 example. Reopen with an estimate using normalized residues, exact counts or a restriction on the tuples over which smallness is required.
 
+## Shared prime factors for Green 47 and 58
+
+[Arbitrary labels of size at most N^.9](green47/labels.md) need only match one prime above N^.05 on a fixed fraction of pairs with different labels. This would settle either question under the stated inputs. Quotient, remainder and common modular inverse labels fail. Even for squares, requiring preservation of every congruence on a full prime band with distinct labels is too strong. For Green 47 [an explicit rank formula](green47/rank-labels.md) in a larger range eliminates the choice of assignment and avoids any Dirichlet zero estimate. Work on producing the shared prime on the actual pairs. Optimizing the maximum score on known quadratics will not give that implication.
+
 ## A shared test for Green 47 and 58
 
 [The affine table test](green47/affine.md) rules out using the actual outputs of a dense Green 47 prefix as a universal strategy. Prime squares already fail it for every family of distinct affine maps. Auxiliary outputs chosen consistently across primes remain possible, but the proposed distinct short integer slopes fail even then. The missing step is to produce a compatible table of the required size from the original masks. A construction for the structural case can use slopes of order N^.5. A construction for a putative counterexample could instead contradict the short-slope obstruction directly.
