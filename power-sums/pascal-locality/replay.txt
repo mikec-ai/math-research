@@ -1,0 +1,11 @@
+Rows 0..512: 61 exact collisions in 61 predicted rows.
+896 reciprocal determinants and rounding errors passed in orders 1..7.
+420 pairs of intervals, 9014 common individual divisors above the span.
+13 false positives for endpoint divisibility retained as negative controls.
+5 numerical Fourier controls, including 8 nontrivial zero frequencies and close hits = 1.
+'PascalLocality.reciprocal_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalLocality.outer_divisibility' depends on axioms: [propext]
+'PascalLocality.middle_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalLocality.fourth' depends on axioms: [propext, Quot.sound]
+'PascalLocality.sixth' depends on axioms: [propext, Quot.sound]
+'PascalLocality.balanced_term' depends on axioms: [propext, Classical.choice, Quot.sound]
