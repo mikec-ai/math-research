@@ -12,6 +12,10 @@ Reopen with a new way to use the joint position of the two residue sets, or a me
 
 Park the [spectator argument](green47/residual.md). The first missing step is a lower bound on the Fourier mass in condition (G) for dense integer prefixes. Even granting that step, local approximations by characters of higher order at small primes need not give the translated Legendre bias on the larger primes used by [the extraction argument](green47/bias.md). A new route should address both gaps or bypass them. An example would be a direct way to produce that bias from half occupancy at the required scales.
 
+## Determinants and the actual residues
+
+[Interpolation for Green 47](green47/interpolation.md) gives a denominator depending only on mask sizes. [Cauchy determinants for Green 58](green58/resultants.md) gain too little divisibility from unit sums or membership in allowed masks alone. Exact supports can force extra divisibility, already on the 2 by 2 example. Reopen with an estimate using normalized residues, exact counts or a restriction on the tuples over which smallness is required.
+
 ## A shared test for Green 47 and 58
 
 [The affine table test](green47/affine.md) rules out using the actual outputs of a dense Green 47 prefix as a universal strategy. Prime squares already fail it for every family of distinct affine maps. Auxiliary outputs chosen consistently across primes remain possible, but the proposed distinct short integer slopes fail even then. The missing step is to produce a compatible table of the required size from the original masks. A construction for the structural case can use slopes of order N^.5. A construction for a putative counterexample could instead contradict the short-slope obstruction directly.
@@ -27,3 +31,5 @@ The [common-shift counterexample test](erdos1204/centres.md) also stops here. It
 [The overlap construction](erdos1204/kakeya.md) reaches A(k)<k log k and the Gordon–Rodemich lower bound for the maximal size. The gain is a vanishing fraction. Keep the secondary theorem separate. To refute part (i) via Theorem 2 one needs savings of order H in total, after summing over dyadic groups of prime moduli between H^a and H^b for fixed 1/2<a<b<1. The direct square construction loses a factor equal to the number of possible progression indices, which is polynomial there. Do not tune its secondary coefficient as a proof round.
 
 [Counting the overlaps directly](erdos1204/periods.md) rules out canonical quadratic representatives modulo every odd squarefree M≤P, with invertible leading coefficient, for fixed exponent intervals above 2/3. The same test also excludes arbitrary sufficiently short periods. Reopen with a construction outside these hypotheses, or a new way of using correlations between blocks.
+
+[The secant argument](erdos1204/secants.md) rules out relying on nearby prime steps for arbitrary choices of classes above exponent 2/3. This includes |r p−s q|≤C K log K for any fixed positive integers r,s, with K=H/P. A new packing must exploit other pairs or another range of prime steps.

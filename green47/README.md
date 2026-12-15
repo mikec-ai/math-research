@@ -2,6 +2,8 @@
 
 **Both problems remain open in this work.** These are informal proofs of conditional and restricted results. No Lean proof or priority claim is implied.
 
+[Interpolation limits](interpolation.md) explain why even polynomials using all residue labels have the same leading-coefficient denominators for fixed mask sizes. The argument includes an obstruction on actual integer grids. It leaves room for information from specific residues or restricted tuples.
+
 **Affine tables.** [Testing the other team’s criterion](affine.md) shows why a table with every output in the set fails even for prime squares, whatever the distinct affine maps. Allowing auxiliary outputs is essential for a universal criterion. With distinct integer slopes and compatibility through exponent .24, no such table has all slopes ≤N^α for fixed α<.49. Constructing a compatible table without the short-slope restriction remains open.
 
 **Earlier growth draft.** [Prime products](../green58/optimized.md) raise the growth exponent to (√13−2)/2 ≈ .80278. The [weighted restriction estimate](restriction.md) limits how much Fourier mass arbitrary signed weights can place on sparse frequency lists.
