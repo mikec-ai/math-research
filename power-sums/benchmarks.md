@@ -18,3 +18,5 @@ As in [the collision generator](collisions.py), each equality between two differ
 For a nonempty remaining mask, choose any uncovered subset. At least one of its indices must be deleted. Recurse on the remaining bits for each choice and take the minimum plus one. The empty mask requires zero deletions. When one candidate covers a subset of another candidate's remaining bits, replacing the first with the second never increases the cost. This proves the pruning rule and the recurrence by induction on the number of uncovered bits. Finally the script checks the surviving pair sums directly.
 
 A next test is to characterize when a collection of disjoint forbidden subsets gives a sharp upper bound. For larger instances, try splitting the search into connected components and compare state counts. Large benchmark values alone cannot settle the density question.
+
+Compare with [OEIS A401479](https://oeis.org/A401479) and the [independent enumeration](https://github.com/leandrejack-afk/erdos-computations/blob/main/e1206/README.md). Treat overlapping values as replication.
