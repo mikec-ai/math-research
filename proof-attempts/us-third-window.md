@@ -4,14 +4,14 @@ title: Can one third of the span detect every failure?
 target: >-
   LocalTest iff UniqueTriples for n ≥ 4, and the corresponding reformulation of
   H2
-revision: 0fcff8afd99c41d1e9db0a8dd15296645fe5997d
+revision: 69986d9e9935e69bdc2f8fa077a40c08de042126
 method: Match equal triples by rank and force isolated letters in a pair collision.
 outcome: checked
 replay: python3 -B unique-sums/verify.py --mathlib PATH
 revisit_when: A new inequality forces a violation from the size threshold alone.
 generated:
   by: openai/gpt-6.3-astra
-  at: '2026-12-15T16:52:05.822Z'
+  at: '2026-12-15T17:05:19.395Z'
 superbee_updated_by: openai/gpt-6.3-astra
 ---
 # Target and assumptions
@@ -37,3 +37,5 @@ The detection equivalence passed. The residue refinement is written with finite 
 [observed result](../research-observations/us-first-gap.md)
 
 [observed result](../research-observations/us-residue-window.md)
+
+Public replay. The original local revision 0fcff8a has the identical Git tree as [the published replay](https://github.com/mikec-ai/math-research/tree/69986d9e9935e69bdc2f8fa077a40c08de042126/unique-sums). Only commit metadata and ancestry changed.

@@ -8,8 +8,10 @@ inspection_state: inspected
 independence_group: us-window-replay
 generated:
   by: openai/gpt-6.3-astra
-  at: '2026-12-15T16:52:04.948Z'
+  at: '2026-12-15T17:05:19.815Z'
 superbee_updated_by: openai/gpt-6.3-astra
+source_url: >-
+  https://github.com/mikec-ai/math-research/blob/69986d9e9935e69bdc2f8fa077a40c08de042126/unique-sums/verification.txt
 ---
 # Identity and scope
 
@@ -39,3 +41,5 @@ disjoint equal-sum pairs through span 36: 59487
 # Limits
 
 This records a local replay. No independent upstream admission, no Lean certification of the asymptotic size bound and no claimed priority.
+
+Public replay. The original local revision 0fcff8a has the identical Git tree as [the published replay](https://github.com/mikec-ai/math-research/tree/69986d9e9935e69bdc2f8fa077a40c08de042126/unique-sums). Only commit metadata and ancestry changed.
