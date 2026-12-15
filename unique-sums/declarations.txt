@@ -31,3 +31,11 @@ SidonEnergy.local_sidon
 SidonEnergy.short_match
 SidonEnergy.short_test_iff
 OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_shortExcess
+SidonResidue.class_lower
+SidonResidue.exceptional_bound
+SidonResidue.obstruction_31
+SidonResidue.pairs_bound
+SidonResidue.pairs_count
+SidonResidue.signed_window
+SidonResidue.window_cap
+SidonResidue.window_two_caps

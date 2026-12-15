@@ -8,9 +8,11 @@ Independent experiments, proof drafts and Lean checks in additive combinatorics 
 
 **The conjecture is open.** Our [three-page draft](unique-sums/Secondary.pdf) halves the coefficient of the logarithmic correction in a December 13 preprint from about 0.15238 to 0.07619. The factor on the leading cube-root term stays about 1.51546. The conjectured value is 1. The [source comparison](unique-sums/sources241.md) and [second derivation](unique-sums/dilation-check.md) explain the evidence and scope. This estimate is a written argument under review.
 
-[One count](unique-sums/lean/Energy.lean#L390) detects every collision, including those involving repeated entries. Lean checked that result and the [equivalence to the exact step](unique-sums/lean/Excess.lean) on our local mirror. [Averaging](unique-sums/averages.md) loses information. All 276 samples pass the tests in aggregate, yet every one fails when the test uses that set’s own differences.
+[One count](unique-sums/lean/Energy.lean#L398) detects every collision, including those involving repeated entries. Lean checked that result and the [equivalence to the exact step](unique-sums/lean/Excess.lean) on our local mirror. [Averaging](unique-sums/averages.md) loses information. All 276 samples pass the tests in aggregate, yet every one fails when the test uses that set’s own differences.
 
 [A stronger control](unique-sums/sidon-control.md) keeps pair sums unique and tests every shift outside the set’s differences. The draft gives the sharp leading factor for a relaxed problem. The [finite check](unique-sums/tests/sidon_control.py) includes both successful examples and deliberately failing controls.
+
+[The outside counts alone](unique-sums/outside.md) now have a proposed sharp bound even without pair uniqueness. [One third of the interval](unique-sums/short-window.md) suffices to detect every collision for sets with at least four elements. The [new Lean estimates](unique-sums/residue.md) rule out a particular way of concentrating letters. [Prescribed short gaps](unique-sums/lift-r4.md) show how an oversized set can still deceive shorter tests. The asymptotic constructions are written proofs.
 
 ## [What a sum remembers](unique-sums/Unique.pdf)
 

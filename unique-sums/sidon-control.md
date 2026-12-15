@@ -15,7 +15,7 @@ t\notin\Delta:\quad & Q(t)\le 2n-2,\qquad (2N+|t|)Q(t)\le4Nn,\\
 \end{aligned}
 $$
 
-**Claim.** Along $N=p^3$, $p$ prime, the largest $n/p$ under these constraints and H2's geometric normalization tends to $(2/\kappa)^{1/3}$, about $1.51546$. By contrast, replacing $6n-6$ with $4n-4$ forces triple uniqueness by [the single test](lean/Energy.lean#L390). No transition point between those allowances is claimed. The argument uses [the continuum peak estimate](peak.md) for the displacement bound. Omitting that bound needs only the elementary autocorrelation estimate $h\le h(0)$ below.
+**Claim.** Along $N=p^3$, $p$ prime, the largest $n/p$ under these constraints and H2's geometric normalization tends to $(2/\kappa)^{1/3}$, about $1.51546$. By contrast, replacing $6n-6$ with $4n-4$ forces triple uniqueness by [the single test](lean/Energy.lean#L398). No transition point between those allowances is claimed. The argument uses [the continuum peak estimate](peak.md) for the displacement bound. Omitting that bound needs only the elementary autocorrelation estimate $h\le h(0)$ below.
 
 For the upper bound the crude pair count gives $n=O(\sqrt N)$. Write $m(t)$ for ordered difference multiplicity. We have $Q(t)\le 2n+4nm(t)$. Smooth the uniform empirical law on $B$ with the uniform density on $[0,L]$, $L=\lceil\sqrt{nN}\rceil$. Write $V$ for the resulting autocorrelation and $K$ for the convolution of two triangular probability densities of width parameter $L$ as in [the modular argument](frontier.md). Then
 

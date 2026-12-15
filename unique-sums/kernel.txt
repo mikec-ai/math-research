@@ -15,7 +15,7 @@ Cli 6130a47896ce867c6a4a55373441e59e565bad0f
 'SidonDrift.ordered_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonDrift.off_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Drift
-675c94c988c41e51eb4e266e5f2538dcf88253187d4d8509162e2e4dd91021d4  Energy.lean
+182e5a386fae3b4683a99cd3221ffad2243aab878303287cbb523d80385c782a  Energy.lean
 'SidonEnergy.shifts_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonEnergy.count_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonEnergy.difference_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
