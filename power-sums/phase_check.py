@@ -43,3 +43,33 @@ if __name__ == '__main__':
         assert len(set(roots)) == 4 and min(roots) > 0
         assert 100*max(roots) < 102*min(roots)
     print('300 exact quintic clusters checked')
+
+
+def shapes(q, c, count):
+    from math import gcd
+    v = c*q+1
+    u = v+12*q
+    a, b, h, k = quintic(q, c)
+    A, B = (a+h)//2, (b+k)//2
+    r, s, t = A*v+B*u, A*v-B*u, q*u*v
+    modulus = 2*u*v*q
+    seen = set()
+    for l in range(100, 100+count):
+        i, j = modulus*l+1, modulus*(l+1)+1
+        assert gcd(i, j) == 1
+        x, y = divmod(r*i*i+s*j*j, 2*v)
+        z, w = divmod(r*i*i-s*j*j, 2*u)
+        assert y == w == 0
+        p, d = v*v*t*i*j, u*u*t*i*j
+        a, b, h, k = roots = x+p, z-d, x-p, z+d
+        assert a**3+b**3 == h**3+k**3
+        assert a > h > k > b > 0 and all((n-1) % q == 0 for n in roots)
+        assert u*u*(a-h) == v*v*(k-b)
+        seen.add(tuple(n//gcd(*roots) for n in roots))
+    assert len(seen) == count
+
+
+if __name__ == '__main__':
+    for q in range(1, 21):
+        shapes(q, 1000, 100)
+    print('2000 distinct-shape checks across 20 moduli passed')

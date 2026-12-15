@@ -66,3 +66,27 @@ The four roots A±x and B±y are integers congruent to 1 modulo Q. For F, substi
     3(A²v²−B²u²)=12u²v²FG=Q²u²v²(u⁶−v⁶),
 
 so (A+x)³+(B−y)³=(A−x)³+(B+y)³ by subtraction. With e=Q/v the roots divided by v⁵ expand as 1+(36±1)e+O(e²) and 1+(24±1)e+O(e²). They are positive and distinct, with max/min bounded strictly below β/α uniformly for C large. Their maximum H is O_C(Q⁵). If L is the minimum, dilate by every m congruent to the target residue in [αN/L,βN/H]. The length is at least a fixed multiple of N/Q⁵. This gives Ω(N/Q⁶) multipliers, and deleting any one root hits at most four of them.
+
+## Stronger obstruction to linear pair covers
+
+For the cube filters of the first paragraph, even after deleting o(N) roots, **any collection of two-element subsets of roots meeting every surviving collision has size ω(N)**. Here meeting means both elements of a chosen pair belong to the four roots. Thus the linear pair-cover strategy requires more general pools. The proof uses the same subsequence and stable box as above. Assume toward contradiction that along a subsequence a cover of size at most KN exists after the deletions.
+
+**Many shapes with one ratio.** Choose the explicit quintic seed above for the fixed modulus Q of the stable box, with C large enough for the dilation argument and a strict margin inside the box. Keep u,v fixed. Write R=Av+Bu, S=Av−Bu, T=Quv. For coprime positive integers i,j near each other, both 1 modulo M=2uvQ, set
+
+    A'=(R i²+S j²)/(2v),   B'=(R i²−S j²)/(2u),   T'=Tij.
+
+The tuple A'±v²T', B'±u²T' is integral and congruent to the seed modulo Q. The difference of squares in the displayed identity for A,B scales by i²j², as does T², so this is again a collision. For i/j sufficiently near 1 it has the same strict ordering and clustering as the seed by continuity. Different reduced i/j give different shapes up to common scaling, since (A'v+B'u)/(A'v−B'u)=(R/S)(i/j)² and S is nonzero.
+
+In each large dyadic shell D≤i,j<(1+η)D for a sufficiently small fixed η>0, there are Ω(D²) such coprime pairs. Indeed Möbius inversion gives main term (ηD/M)² times the product of (1−1/p²) over primes not dividing M, and error O_M(D log D) by counting each admissible multiple up to error one. Each tuple has maximum H=O(D²). Consequently the sum of 1/H over distinct shapes diverges.
+
+**Uniform mass for each fixed shape.** Denote its entries by L₁,…,L₄. The allowed time coordinate m/N contains an interval of length at least c₁/H about t₀/min Lᵢ by the common strict margin. For the free variables consider the torus homomorphism
+
+    (zⱼ)ⱼ ↦ (Lᵢʲ zⱼ)ᵢ,ⱼ  modulo 1.
+
+Its image contains a point uniformly inside the four target boxes, by taking zⱼ=z₀,ⱼ/(min Lᵢ)ʲ as before. The pushforward of uniform measure gives at least c₂>0 to the boxes, uniformly in the shape. Indeed partition the ambient torus into a fixed number of cells of diameter smaller than the margin. One cell has mass at least the reciprocal of their number. Translate an image point in that cell to the chosen point by an element of the image. This preserves the pushforward measure and takes the cell's image points inside the boxes. With no free coordinates the mass is one.
+
+Thus for each fixed shape the limiting lower count divided by N is at least c₃/H by equidistribution on m≡r modulo Q and openness. All constants are independent of the shape. Only a fixed finite list of shapes is used at a time, so no quantitative convergence rate in H is needed. Deleting o(N) roots kills o(N) dilations of that list. Distinct shapes and multipliers give distinct supports by the common strict ordering.
+
+**Bounded pair multiplicity.** In every dilated support the two designated differences are in ratio v²/u². Write the roots in roles a,b,c,d with a³+b³=c³+d³ and a−c=(v²/u²)(d−b). Fix two distinct roots and their roles. If they form one designated difference, the other difference is fixed and nonzero, so the cubic equation determines the remaining positive pair uniquely by strict monotonicity of (s+h)³−s³ for fixed h>0. Otherwise substitute the linear relation into the cubic. The two unknowns have affine slope of absolute value u²/v² or v²/u², different from 1, so the leading cubic coefficient cannot cancel. There are at most three possibilities per role assignment and at most 36 supports per pair. Choose a finite list with c₃ times its reciprocal-height sum greater than 36K. This contradicts the cover bound.
+
+This argument supplies no fixed rate of divergence for varying filters. For the full interval without phases, direct counting of multipliers through shells D≤c√N gives Ω(N log N) collisions. The pair obstruction alone gives no superlinear lower bound for **vertex** deletions.
