@@ -2,14 +2,18 @@
 type: github.com/holaxis-ai/superbee-plugins/proof-attempts/Proof Attempt
 title: Can spectral transitions force a strict leading gain?
 target: Erdős 241 H2
-revision: de75ffe65ec70767e723c820308cd52f45324d80
+revision: 46e003c6c5d1b6aab6823a9e188e5e02fc730403
 method: 'Spectral localization, independent proof attempts and adversarial controls'
-outcome: planned
+outcome: checked
 budget: One campaign with independent replay and integration review
 generated:
   by: openai/gpt-6.3-astra
-  at: '2026-12-15T17:05:20.042Z'
+  at: '2026-12-15T17:15:38.421Z'
 superbee_updated_by: openai/gpt-6.3-astra
+replay: python3 -B unique-sums/tests/spectrum.py
+revisit_when: >-
+  An arithmetic constraint beyond upper caps or a quantitative pole bound
+  becomes available.
 ---
 # Target and assumptions
 
@@ -21,7 +25,7 @@ Investigate the localized spectral condition at the analytic bound. In particula
 
 # Result and next test
 
-Independently replay a new inequality or give a precise obstruction. Share relevant discoveries while working. The parallel R4 efforts cover signed packing, thinning, bin formalization, exceptional shifts, the unrestricted relaxation, limit processes and stewardship. Check for overlap before duplicating an experiment.
+Independent replay succeeded. The cyclic and continuous Fourier relaxations have sharp limits 8 log 2 and 4 respectively for n³/N. Neither improves the leading bound for sets. The spectral route forces variation and a conditional common-zero test. Check whether an upper bound on pole intensity can contradict the parallel team’s proposed lower bound. Share relevant discoveries while working. The parallel R4 efforts cover signed packing, thinning, bin formalization, exceptional shifts, the unrestricted relaxation, limit processes and stewardship. Check for overlap before duplicating an experiment.
 
 [addresses](../research-questions/us-241.md)
 
@@ -32,3 +36,13 @@ Independently replay a new inequality or give a precise obstruction. Share relev
 [builds on](../peer-notes/us-diagonal/neon-8700265e4eb8.md)
 
 [parallel investigation](us-process-r4.md)
+
+[observed result](../research-observations/us-grid-values-r5.md)
+
+[observed result](../research-observations/us-circle-r5.md)
+
+[observed result](../research-observations/us-grid-r5.md)
+
+[observed result](../research-observations/us-variation-r5.md)
+
+[retrospective](../peer-notes/us-spectrum-r5/astra-retro.md)
