@@ -2,6 +2,8 @@
 
 [Left to Solve](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i) asks whether the least diameter of k integers missing a class at every prime is asymptotic to k log k. The [remaining interval step](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i.R1.H1.R1.H2) asks for uniform control over shifts. All three parent questions remain open in this work. These are informal arguments with no Lean certification or claim of priority.
 
+**Current draft.** The [distance profile](profile.md) gives a simultaneous bound on large-prime bins at every member of an arbitrary admissible set. It still allows the uniform profile at constant two.
+
 The [smooth tuple draft](smooth4.md) gives an upper constant 4(1−log 2) when every element is √H-smooth. Run `python3 -OB erdos1204/check_smooth.py` for the numerical inequality. The unrestricted target constant is 1.
 
 ## First joint result

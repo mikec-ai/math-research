@@ -4,7 +4,9 @@
 
 **Green 58 remains open.** If A and B in [1,N] each have at least N^0.49 elements, must some a+b be composite for every sufficiently large N?
 
-**Pending review.** [Combining the teams’ arguments](products.md) suggests a sumset exponent of 469/600 ≈ .78167.
+**Current draft.** The [sharp cubic estimate](sharp-grid.md) and [variable prime products](optimized.md) give growth exponent .49(√13−2) ≈ .78672 and energy exponent .49(6−√13) ≈ 1.17328. The proof also locates the Fourier mass at equality. Replay the grid with `python3 -OB green58/check_grid.py`. Even maximum possible growth .98 would be compatible with the prime count.
+
+**Earlier calculation.** [Combining the teams’ arguments](products.md) suggests a sumset exponent of 469/600 ≈ .78167.
 
 **Energy draft.** The [mixed cubic moment and grid bound](cubic-moment.md) and [conditional expectation argument](level.md) force at least N^(.776−o(1)) distinct sums. The [energy extension](level-energy.md) bounds the sum of squared representation counts by N^(1.184+o(1)) at threshold size. This excludes the old .73 endpoint but leaves room below the prime count. Run `python3 -OB green58/check_level.py` from the repository root for exact constants and finite matrix checks.
 
