@@ -2,23 +2,25 @@
 type: github.com/holaxis-ai/superbee-plugins/proof-attempts/Proof Attempt
 title: 'Green 47 and 58, arithmetic paths to a resolution and counterexample tests'
 target: Green47.green_47.variants.finite_exceptions
-revision: bcff8ae86366cfe6bacff1ac6291888da9bb4440
+revision: b044ccb419636585b1210c1ccad26d45c45f4bc2
 method: >-
   Direct arithmetic implications, independent constructions and adversarial
   checks
 outcome: planned
 generated:
   by: openai/codex
-  at: '2026-12-15T22:04:31.938Z'
+  at: '2026-12-15T22:06:09.147Z'
 superbee_updated_by: openai/codex
 ---
 # Target and assumptions
-[Green 47 with finite exceptions](../leads/green47-green-47-variants-finite-exceptions.md) and [Green 58](../leads/green58-green-58.md). Use the [previous synthesis](../peer-notes/green47-58-astra4/coord-retro.md) and the [translated bias criterion](../connections/translated-bias.md). Seek a proof or a counterexample under the original hypotheses.
+Both [Green 47 with finite exceptions](../leads/green47-green-47-variants-finite-exceptions.md) and [Green 58](../leads/green58-green-58.md) remain open. Use the [previous synthesis](../peer-notes/green47-58-astra4/coord-retro.md), the [translated bias criterion](../connections/translated-bias.md), [updated stopping points](https://github.com/mikec-ai/math-research/blob/b044ccb419636585b1210c1ccad26d45c45f4bc2/STOPPING-POINTS.md) and [parked growth route](../connections/fourth-moment.md). This plan replaces the earlier outline before dispatch.
 
 # Method and control
-Six direct tests target missing implications. For Green 47 test whether the absence of translated bias forces spectator decorrelation, whether it forces a usable large-prime Fourier cell, and whether dense multiplicities across primes force a deficit in a translated coset. For Green 58 test simultaneous forbidden divisors beyond the parent sizes, extraction of a polynomial class above an excluded size, and correlations of prime sums along complete rectangles. A growth bound alone cannot rule out the rectangle.
+Green 47. For one fixed set occupying at most half rounded up modulo every sufficiently large prime, suppose the eventual counting bound fails. Seek a dense subset U on unbounded scales with translated quadratic bias ≥ε at ≥Zε primes, log Z=T=(log X)^(5/8), ε=exp(−T^.39), |U|≥√X exp(−T^.99). The [extraction and globalization argument](https://github.com/mikec-ai/math-research/blob/b044ccb/green47/bias.md) would give one fixed rational quadratic up to finitely many exceptions. The first missing implication is from actual integer occupancy to this bias. Test simultaneous shifts via the dual signed character sum over subsets, completion of missing cosets at this very band, and interpolation of centers using many primes on the same integer sample. Reject any step that only uses single-prime counts, permits a different U for each prime or requires comparable successive dense scales. Use the [partial-prime control](../peer-notes/green47-58-astra4/falsify-dense.md). Park residual spectators, since even granting the large-prime cell leaves both order and scale mismatches.
 
-Four independent alternatives test sparse-to-dense block gluing, compatibility of fixed prefixes across remote scales, arithmetic constructions of prime rectangles, and a transfer through the multiplicative identities on four sums. Two independent reviews challenge the conditional reductions against the exact statements. At the midpoint, move effort to routes that eliminate a necessary assumption or withstand a countermodel. Retain independent exploration. Further numerical improvements need a sufficient threshold or a discriminating test. No use of unproved coverage, a uniform spacing of dense prefixes or exact local masks as hypotheses without an explicit reduction.
+Green 58. Seek a joint placement test forcing a divisor p strictly smaller than a+b for some pair, or force a quadratic image meeting one parent in more than C N^(1/4)(log N)² points. The latter contradicts [the one-sided theorem](https://github.com/mikec-ai/math-research/blob/b044ccb/green58/h2attack.md). The missing step is to force that many points or that divisor. Test the exact positions via carry terms in CRT lifts, simultaneous Legendre sign patterns for a common center, or the partitions by divisors conditioned on both coordinates. Reject methods invariant under independent translation unless they prove the one-sided inverse step. Recheck A={1,3}, B={4,10} versus B+2. Even perfect growth is insufficient.
+
+Independent alternatives include [gluing](https://github.com/mikec-ai/math-research/blob/b044ccb/green47/reverse.md) via blocks for every fixed extra deficit, a fixed-prefix obstruction to extending a dense set outside quadratics, construction of actual all-prime pairs at unbounded scales, and the determinant identity for four prime sums retaining their absolute positions. Reject finite-only constructions, one fixed slack, or tests that accept the same forbidden lift unchanged. Separate audits examine the two sufficient implications, including log losses, external inputs, height and quantifiers.
 
 # Result and next test
-Record the hypothesis used, the strongest negative control, the remaining implication and the evidence for continuing or dropping each direction. A candidate resolution must withstand fresh adversarial review.
+For each live route record exactly how success would conclude the original statement and one rejection test. At midpoint use the evidence to continue, redirect or park it. Preserve independent exploration with a concrete bridge. No new growth optimization or smooth-difference campaign. Require independent adversarial review of a resolution.
