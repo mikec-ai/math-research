@@ -1,11 +1,13 @@
 ---
 type: Note
-title: Proposed sharp 1.470 cubic via Fourier decay of common neighbours
+title: Two proofs reach the sharp cubic 1.47 and growth .49(√13−2)
 generated:
   by: 'process:research-map'
-  at: '2026-12-15T21:57:14.827Z'
+  at: '2026-12-15T21:59:56.621Z'
 superbee_updated_by: 'process:research-map'
 ---
+[Current attempt](../proof-attempts/sieve-grid-neighbours.md) · [Sharp grid](https://github.com/mikec-ai/math-research/blob/fb8d51daa4b4e214099b27b5b99574bf1f13fd92/green58/sharp-grid.md) · [Products](https://github.com/mikec-ai/math-research/blob/fb8d51daa4b4e214099b27b5b99574bf1f13fd92/green58/optimized.md) · [Independent entropy proof](../peer-notes/green47-58-astra4/moment-entropy.md). The older bounds below record the route to this exponent.
+
 [Green 58](../leads/green58-green-58.md) · [Next product argument](../peer-notes/green47-58-astra4/attack-tensor.md) · [Attempt](../proof-attempts/sieve-fourth-moment.md) · [Spectral split](../peer-notes/green47-58-astra3/attack-spectral.md) · [Partition](../peer-notes/green47-58-astra3/weighted-optimal.md) · [Cubic moment](https://github.com/mikec-ai/math-research/blob/d0d0151b5032337bb5701e2e6750acc242e449d8/green58/cubic-moment.md) · [Level](https://github.com/mikec-ai/math-research/blob/d0d0151b5032337bb5701e2e6750acc242e449d8/green58/level.md) · [Energy](https://github.com/mikec-ai/math-research/blob/d0d0151b5032337bb5701e2e6750acc242e449d8/green58/level-energy.md)
 
 Use T f(h)=E[f(X)|X+Y=h] truncated to one representation level m. The (x,x′) entry of T* T is at most r_B(x−x′)/(M m). Thus squared Hilbert-Schmidt norm of TT* is controlled by Σ r_A r_B²/(M m)². The small-shift grid excludes cubic exponents above 1.490. Use prime exponent .286 and squared Fourier threshold N^−.184. Conditional Y still has the missing classes even for power-small levels. Mixed energy ≤N^(1.184+o(1)) for threshold parents. For Green 47 use the difference law with cubic 1.500 and prime exponent .300 to bound energy by N^(1.20+o(1)). The critical diagonal contribution survives. Improving the mixed moment alone cannot eliminate it.
