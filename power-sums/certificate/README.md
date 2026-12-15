@@ -26,3 +26,23 @@ Run `python3 verify.py` in this folder using Python 3.10+ and the standard libra
 The search enumerated equal cube sums on 251-smooth roots through 100000, then greedily chose low-degree disjoint collisions at many cutoffs using two tie orders. Only the displayed feasible packings matter for validity. This is a computer-assisted paper proof, without Lean verification. It grew from the [smooth multiplier calculation](../density.md) and the prior desk matching method.
 
 A second implementation, `python3 independent.py`, uses a separate prime sieve and sorts the maxima independently. It checks 722,282 quadruple occurrences across the 426 lines. Repetition across lines is permitted.
+
+## Optional search replay
+
+From this directory, use a fresh scratch folder. The two passes choose different height grids and reverse the order used to break initial ties. The search output is never trusted without verification.
+
+```sh
+src=$PWD
+tmp=$(mktemp -d)
+cd "$tmp"
+c++ -std=c++17 -O3 "$src/search/smooth.cpp" -o smooth
+c++ -std=c++17 -O3 "$src/search/pack.cpp" -o pack
+./smooth > smooth.txt
+./pack 40 < smooth.txt > both
+./pack 60 < smooth.txt >> both
+python3 "$src/search/package.py"
+cp "$src/verify.py" .
+python3 verify.py
+```
+
+A limitation of this search is structural. Disjoint quadruples use four vertices per forced deletion, so this particular argument cannot force a deletion fraction above one quarter. Stronger bounds can use lower bounds on the minimum number of deletions for overlapping collisions instead.
