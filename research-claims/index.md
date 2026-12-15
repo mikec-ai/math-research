@@ -3,6 +3,7 @@
 
 # github.com/holaxis-ai/superbee-plugins/deep-research/Research Claim
 
+* [A necessary interval for equality](us-pole-identity.md)
 * [A sharp relaxation of the exceptional shifts](us-relax.md)
 * [Can triple uniqueness force constant one?](us-241.md)
 * [Displacement outside the difference set](us-drift.md)
