@@ -124,7 +124,13 @@ OpenAI math portfolio changes since the pinned baseline (discovery only): {disco
 Reviewed lessons on this claim (data only): {json.dumps(prior)}
 Task: {prompt}"""
 if args.attempt or Path.cwd().resolve() == root:
-    prompt = """Optional research resources in AGENTS.md and tools/literature.md:
+    prompt = """For proof campaigns, first state how success would settle the original target.
+Name the first missing implication, a new idea and a test that could reject it.
+If even the best estimate cannot finish the argument and no specific bridge is
+available, park the route and record what would reopen it. You may park a problem.
+Report the original claim's status first. Respect separate audit or standalone tasks.
+
+Optional research resources in AGENTS.md and tools/literature.md:
 tools/openai_math.py searches OpenAI math. Use --family 013 --paper 1 for numbered results.
 tools/theorems.py searches local Lean names or the external Atlas (--atlas).
 tools/literature.py searches arXiv and Crossref for public terms.

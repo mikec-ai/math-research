@@ -55,6 +55,8 @@ else:
             for alias in json.loads((ROOT/'tools/models.json').read_text()):
                 command = [str(ROOT/'tools/astra-run'),alias,'--review','Try a proof.']
                 args = json.loads(subprocess.check_output(command,cwd=ROOT,env=env))
+                self.assertIn('settle the original target',args[-1])
+                self.assertIn('park the route',args[-1])
                 self.assertIn('tools/literature.py',args[-1])
                 self.assertIn('tools/theorems.py',args[-1])
                 self.assertTrue(args[-1].endswith('Try a proof.'))

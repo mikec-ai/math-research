@@ -4,6 +4,12 @@ Read METHOD.md, the target statement and its evidence before extending a study. 
 
 For unique sums, replay the Python checks and the relevant pinned Lean build from unique-sums/README.md. Preserve the failed controls when changing a proof. Archive the old statement before changing a target. Do not include leases, account data, private notes or unrelated project history.
 
+## Choosing a proof round
+
+Start with the original statement. Explain what would finish it, identify the first unproved implication and name a new idea and a test that could reject it. Before dispatch, grant the proposed estimate its best possible value. If the conclusion still does not follow, identify a specific argument that would use it to close the gap. Without such an argument, park that route. You may park the entire problem. Preserve the failure test and the evidence that would warrant reopening it. Check [the current stopping points](STOPPING-POINTS.md) and newer Superbee notes before repeating a route.
+
+Lead reports with the status of the original claim and its remaining gap. Explicitly assigned standalone results, audits and reproductions have their own success criteria. Label them separately. A verifiable partial theorem can be worth pursuing in its own right when that is the assignment.
+
 ## Building on each other's work in Superbee
 
 Use the board as shared working memory. Each investigator can read, contribute and sync directly within their assignment. Independent derivations, disagreements and speculative approaches are welcome. No fixed collaboration style, meeting cadence or approval from an integrator is needed.
