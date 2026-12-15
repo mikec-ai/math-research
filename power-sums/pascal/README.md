@@ -61,3 +61,7 @@ For each of twelve odd primes the table tests this polynomial using j=(m−z)/2 
 The [control](check.py) runs the same sieve on (1,1), (1,2), (2,2) inside the same artificial cutoff and compares every returned quadruple with the exact square families. The run recovered all 2,890 expected controls and no extras. Zero candidates survived across the other balanced spans through 32.
 
 The coordinator derived the expansion and sieve. The literature investigator independently checked the recurrence and supplied explicit error bounds.
+
+## Unequal gaps
+
+[Proofs and reproducible searches](unequal.md) cover the two possible orders of the endpoint gaps.

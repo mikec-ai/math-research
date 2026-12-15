@@ -29,3 +29,5 @@ Both are conditional mathematical arguments. Neither constructs the required poo
 
 * [Unrelated covers for cubes](shell.md) removes graph consistency from the common-cover result using two large roots. It still needs one pool across the prefixes in each horizon. The final section isolates the mixed difference problem for independent blocks.
 * [Transfer audit](audit.md) explains why the compact linear-collision argument does not directly allow linear pair covers. High degree on sparse multiples and shared divisors are separate issues.
+
+* [Mixed differences](mixed.md) includes a reproducible small test of independent selection, repairs and joint optimization. The case with three equal differences shows why multiplicity matters.
