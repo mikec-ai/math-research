@@ -2,17 +2,19 @@
 type: github.com/holaxis-ai/superbee-plugins/proof-attempts/Proof Attempt
 title: Look for an applicable external theorem
 target: us-241
-revision: c2e79ab22df1396659f2a7fd09316e49fcfb091c
+revision: ec5961d4836c639263ab14d3cebc5acefd458176
 method: >-
   Check de Branges or related results against the actual eigenspace. Retain
   hypotheses and source locators.
-outcome: planned
-replay: Read poles.md and compare tests/poles.py with the preprint assumptions.
+outcome: checked
+replay: >-
+  Read unique-sums/bridge-r6.md and run python3 -B
+  unique-sums/tests/bridge_r6.py
 budget: 'One route, exact control, independent review.'
 revisit_when: Change the tested statistic or hypothesis and keep the prior control.
 generated:
   by: openai/codex
-  at: '2026-12-15T17:30:57.607Z'
+  at: '2026-12-15T17:43:54.184Z'
 superbee_updated_by: openai/codex
 ---
 # Target and assumptions
@@ -25,7 +27,7 @@ Check de Branges or related results against the actual eigenspace. Retain hypoth
 
 # Result and next test
 
-Round six in progress. Aim to rule out saturation under the full moment law. Record counterexamples and weaker estimates separately.
+Removing one amplitude in the phase commutator gives unmatched zero intensity u>D/4+0.00839 by a Hardy space argument. Both half-planes contain surplus zeros. Conditional. The external theorems supply the factorization. The stationary application and exact estimate are new project arguments awaiting review.
 
 [addresses](../research-questions/us-241.md)
 
@@ -34,3 +36,5 @@ Round six in progress. Aim to rule out saturation under the full moment law. Rec
 [tries using](../research-claims/us-pole-identity.md)
 
 [revises attempt](us-pole-test.md)
+
+[observed result](../research-observations/us-bridge-r6.md)

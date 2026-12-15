@@ -2,17 +2,19 @@
 type: github.com/holaxis-ai/superbee-plugins/proof-attempts/Proof Attempt
 title: Test bounded joint moments for inconsistency
 target: us-241
-revision: c2e79ab22df1396659f2a7fd09316e49fcfb091c
+revision: ec5961d4836c639263ab14d3cebc5acefd458176
 method: >-
   Try a new finite-site or differential inequality under the full sixth moment
   correction.
-outcome: planned
-replay: Read poles.md and compare tests/poles.py with the preprint assumptions.
+outcome: checked
+replay: >-
+  Read unique-sums/moment-r6.md and run python3 -B
+  unique-sums/tests/moment_r6.py
 budget: 'One route, exact control, independent review.'
 revisit_when: Change the tested statistic or hypothesis and keep the prior control.
 generated:
   by: openai/codex
-  at: '2026-12-15T17:30:58.140Z'
+  at: '2026-12-15T17:44:08.541Z'
 superbee_updated_by: openai/codex
 ---
 # Target and assumptions
@@ -25,7 +27,7 @@ Try a new finite-site or differential inequality under the full sixth moment cor
 
 # Result and next test
 
-Round six in progress. Aim to rule out saturation under the full moment law. Record counterexamples and weaker estimates separately.
+Two nearby sites exclude an intensity cap of 2.26, while all degree-six sums of squares with products of site caps survive even at 8/3. The limitation is for the specified cone of tests. No existence theorem for a process follows.
 
 [addresses](../research-questions/us-241.md)
 
@@ -34,3 +36,5 @@ Round six in progress. Aim to rule out saturation under the full moment law. Rec
 [tries using](../research-claims/us-pole-identity.md)
 
 [revises attempt](us-pole-test.md)
+
+[observed result](../research-observations/us-moment-r6.md)
