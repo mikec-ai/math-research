@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in,top=0.85in,bottom=.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{113346}
+\definecolor{sea}{HTML}{00685D}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Two prime tests for distinct pair sums in Pascal rows}}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}A394957\quad /\quad EXACT EXCLUSIONS 01}
+\fancyhead[R]{\small\sffamily\color{ink}15 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Pascal pair sums\quad /\quad Two tests for maximality}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength\headheight{14pt}
+\newcommand{\titleline}[1]{{\Large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\sd}{\sqrt{N}}
+\begin{document}
+\titleline{Two prime tests for distinct pair sums in Pascal rows}
+In row $n$ of Pascal's triangle, use each distinct entry $B_i=\bin ni$ once, so $0\le i\le\lfloor n/2\rfloor$. The sumset includes doubles. Call the row \emph{maximal} if
+\[
+ \#\{B_i+B_j:0\le i\le j\le n/2\}=\bin{\lfloor n/2\rfloor+2}{2}.
+\]
+Huber's \href{https://oeis.org/A394957}{A394957} asks whether the only nonmaximal rows are $6,7,19,52$ and $z^2-2,z^2-3,z^2-4$ for integers $z\ge4$. We give two sufficient tests for maximality. The full classification remains open.
+
+\sub{Theorem \quad Two explicit families}
+Let $p,q$ be primes and put $M=n(1+\lfloor\log_2 n\rfloor)$ for $n>0$, with $M=0$ at $n=0$. Each of the following sets of hypotheses implies that every unordered pair has a different sum.
+
+\medskip
+{\color{sea}\sffamily\bfseries A}\quad $n=p-2$ and $q\mid n+4$. Require $q>n$, or both inequalities
+\[
+ \boxed{\quad q^2>25M,\qquad q^3>54M^2.\quad}
+\]
+In particular this applies to every pair of twin primes $p,p+2$.
+
+{\color{sea}\sffamily\bfseries B}\quad $n=2p-2\ge65536$ and $q$ divides either $n+3$ or $n+4$. Require
+\[
+ \boxed{\quad q^2>25M.\quad}
+\]
+Each family is infinite by the shifted prime theorem of Baker and Harman [2]. No assumption on the distribution of primes occurs in either row test. The tests apply across the full range of possible index differences.
+
+\sub{Two examples checked in Lean}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Test & Row $n$ & $p$ & $q$ & Distinct pair sums\\
+\midrule
+A & 583,235 & 583,237 & 194,413 & 42,520,674,771\\
+B & 100,044 & 50,023 & 33,349 & 1,251,175,276\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row, $n+4=3q$ and $q^3$ exceeds $54M^2$ by less than one part in ten thousand of the latter. No pair enumeration is needed.
+
+\sub{Key idea}
+A first prime reduces a putative equality to a linear congruence with a parity restriction. A second prime turns the remaining possibilities into nonzero quadratic or cubic differences. The key to applying that second test is to control the length of the interval of indices \emph{before} the reduction. Pages 2--4 give the proof. Page 5 records the outside input, verification and limitations.
+\newpage
+\titleline{1\quad How wide can an equality be?}
+The distinct values are strictly increasing. If two different unordered pairs have the same sum, sharing a member is impossible and the smallest and largest must be paired. Hence
+\[
+ B_{j-d}+B_j=B_{j-b}+B_{j-c},\qquad 1\le c\le b<d\le j,\quad 2j\le n .
+\]
+Write $t=n-2j$, $g=1+\lfloor\log_2 n\rfloor$, $M=ng$, and $(x)_h=\prod_{i=0}^{h-1}(x-i)$.
+The equality implies $2B_{j-1}>B_j$, so $3j>n+1$. Put
+\[
+ R_h=\frac{B_{j-h}}{B_j}=\frac{(j)_h}{(j+t+h)_h}.
+\]
+We have $R_b>1-R_1\ge1/(n+1)$, and $R_d=R_b+R_c-1>0$ has denominator dividing $(j+t+b)_b\le n^b$. Thus $1/R_b\le2^g$ and $1/R_d\le2^{gb}$.
+
+\sub{Two integer estimates}
+If $j\le C(t+h)$ for a positive integer $C$, then $1/R_h\ge(1+(t+h)/j)^h$ and $(1+(t+h)/j)^C\ge2$ by Bernoulli's inequality. Therefore
+\[
+ j\le C(t+b)\ \Longrightarrow\ b\le Cg,\qquad
+ j\le C(t+d)\ \Longrightarrow\ d\le Cgb.
+\]
+Taking $C=\lfloor j/(t+h)\rfloor+1$ in each estimate gives $C(t+h)\le j+t+h\le n$. In particular
+\[
+ b(t+b)\le M,\qquad d(t+d)\le Mb. \tag{1}
+\]
+
+\sub{An effective width bound}
+For $n\ge65536$, we claim
+\[
+ \boxed{\quad t+2d+4b<2j.\quad} \tag{2}
+\]
+Here $g\ge17$ and $13g^3<2^{g-1}\le n$, by induction starting at $g=17$. Suppose (2) fails. If $j\le5t$, then $b\le5g$ and $d\le25g^2$. Since $t<j$, we have $j<2d+4b$, so $n<3j<150g^2+60g<13g^3$.
+
+Otherwise $5t<j$. If $4b\ge j$ then $b\le4g$, forcing $n<3j\le48g$, impossible. Thus $4b<j$, so $t+2d>j$ and $d\le2gb$. Failure of (2) gives
+\[
+ 9j<20(g+1)b .
+\]
+Take $C=\lfloor12g/5\rfloor$. Then $9C\ge20(g+1)$ for $g\ge17$ (check $17$ separately or use $5C\ge12g-4$). Thus $j\le Cb$, so $b\le Cg$ and $j\le C^2g$. But $n<11j/5\le(11/5)(12/5)^2g^3<13g^3$, again impossible.
+\newpage
+\titleline{2\quad The first prime leaves two shapes of equality}
+Put $T=j+1$ and use the following four signed terms, retaining both copies when $b=c$.
+\[
+ (\ell,w_\ell)=(0,1),\quad(d,(-1)^d),\quad
+ (b,-(-1)^b),\quad(c,-(-1)^c).
+\]
+In either row test $p\mid n+2$ and $j<p$. Cancelling the factorials modulo $p$ gives $B_i\equiv(-1)^i(i+1)\pmod p$ for $0\le i\le j$. Consequently
+\[
+ p\mid AT-B,\qquad A=\sum_\ell w_\ell,\qquad B=\sum_\ell \ell w_\ell . \tag{3}
+\]
+Since $d\ge2$ and $2j\le n$, the prime $p$ is odd.
+
+\sub{Test A}
+Here $2T<p$. The table gives the linear expression in (3), writing $e,o$ for the even and odd members of a mixed pair $b,c$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$d$ & $b,c$ & $AT-B$\\
+\midrule
+even & both even & $b+c-d$\\
+even & mixed & $2T-d-o+e$\\
+even & both odd & $4T-d-b-c$\\
+odd & mixed & $d-o+e$\\
+odd & both even & $-2T+d+b+c$\\
+odd & both odd & $2T+d-b-c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line forces $d=b+c$. Both mixed lines are strictly between $0$ and $p$. The third line is even and strictly between $0$ and $2p$. The fifth line is odd and strictly between $-p$ and $p$. The last line is strictly between $0$ and $2p$ and must equal $p$. This leaves
+\[
+ \begin{array}{lll}
+  \mathrm{I} & d,b,c\text{ even}, & d=b+c,\\
+  \mathrm{II} & d,b,c\text{ odd}, & t=d-b-c>0 .
+ \end{array}
+\]
+\sub{Test B}
+Now $T\le p$ and $2T-p=j+1-t/2>d+b+c$ by (2). If $A=0$, then $|B|<p$, so $B=0$ and the table leaves only I. If $A=\pm2$, then $AT-B$ is odd and its absolute value lies strictly between $p$ and $3p$ since $|B|\le d+b+c<2T-p\le p$. The only multiple there is even. Finally $A=4$ gives $B=d+b+c>0$ and $2p<4T-B<4p$, impossible since $4T-B$ is even. Only I survives, without using $q$.
+\newpage
+\titleline{3\quad A second prime eliminates the survivors}
+\sub{Size of the second prime}
+In case I, $d\le2b\le2\sqrt M$ by (1). We also have $(t+2)^2\le n+2$. Otherwise the successive differences $B_s-B_{s-1}$ for $1\le s\le j$ would strictly increase. Indeed the sign of the second difference at $s\ge2$ is that of $(n-2s+2)^2-(n+2)$ by binomial ratios. This gives $B_j-B_{j-c}>B_{j-b}-B_{j-d}$, impossible. Thus $t+2d\le5\sqrt M$.
+
+In case II, $d=t+b+c\le2(t+b)$. Hence $bd\le2M$ and $d^2\le Mb$ by (1), so $d^3\le2M^2$ and $(t+2d)^3\le54M^2$. In every applicable case we obtain $q>t+2d$, since also $t+2d\le n$.
+
+\sub{A polynomial in place of the binomial ratios}
+Suppose $q\mid n+k$ for $k=3$ or $4$, with $k=4$ in case II. Set $x_i=t+2i$ and
+\[
+ f_3(x)=x^2-1,\qquad f_4(x)=x^3-4x .
+\]
+Both cases have $d\ge3$. Normalize the equality over the rationals by $B_{j-2}$. For $2\le i<d$ move from $i$ to $i+1$ by
+\[
+ \frac{B_{j-i-1}}{B_{j-i}}=\frac{j-i}{n-j+i+1}
+     \equiv-\frac{x_i+k}{x_i-k+2}\pmod q.
+\]
+For $i=1,0$ use the reciprocal to move back. Every denominator after this substitution is strictly between $0$ and $q$. Also $f_k(x_2)$ is a unit modulo $q$ since $x_2=t+4$ and $t+6\le t+2d<q$. The identity
+\[
+ (x-k+2) f_k(x+2)=(x+k) f_k(x)
+\]
+therefore gives $B_{j-\ell}/B_{j-2}\equiv(-1)^\ell f_k(x_\ell)/f_k(x_2)$ modulo $q$ in both directions. Normalizing first avoids division by a vanishing residue even when $t\le2$. Hence $\sum w_\ell f_k(x_\ell)\equiv0\pmod q$.
+
+In I this sum is $8bc$ for $k=3$ and $24bc(t+d)$ for $k=4$, by expansion. In II we have $x_d=x_0+x_b+x_c$. The linear terms cancel and the cubic sum is
+\[
+ -3(x_0+x_b)(x_b+x_c)(x_c+x_0)=-24(d-c)d(d-b).
+\]
+Each expression is a product of nonzero integers with no prime factor as large as $q$. This contradicts the congruence and proves both tests.\hfill$\square$
+\newpage
+\titleline{4\quad Infinitude, verification and scope}
+\sub{Why each test applies infinitely often}
+Baker and Harman [2, Theorem 2] prove that for each fixed nonzero integer $a$ there are infinitely many primes $p$ for which the greatest prime factor of $p-a$ exceeds $p^{0.677}$. We need only the weaker inequality $q^{40}>p^{27}$, since $27/40=0.675$.
+
+Take $a=-2$ for test A, so $q\mid p+2=n+4$. Take $a=-1$ for test B, so $q\mid p+1$ and $q\mid n+4$. In both applications $M=O(p\log p)$. The inequalities $2(27/40)>1$ and $3(27/40)>2$ give $q^2>25M$ and $q^3>54M^2$ eventually. The two applications use separate infinite sets of primes. Neither requires infinitely many twin primes.
+
+\sub{What the verifier checks}
+In the accompanying Lean 4.19 sources, \texttt{Exclusion.lean} proves both conclusions for the exact sumset, including repeated entries. Its only conditions are the explicit primality, divisibility and size tests on page 1. The formal proof clears the factorials and cancels common factors over the integers before reducing modulo $q$. Page 4 gives an independent explanation using a different normalization.
+
+\texttt{Supply.lean} verifies the infinitude implication using the weaker shifted-prime assertion above as a premise. The published theorem itself is external. \texttt{Examples.lean} checks both primality certificates, the size inequalities and the resulting cardinalities on page 1. These proofs use neither a finite search for equal sums nor the prime equidistribution hypothesis of the separate counting argument.
+
+\sub{Coverage and controls}
+A sieve through $10^6$ found 10,361 rows passing test A and 18,684 passing test B. There are 27,121 certified rows strictly above 100,000 in that range. These numbers measure coverage of the tests. Nothing follows about a row that fails both tests. Dropping the size condition for $q$ would incorrectly exclude row 21. Dropping primality of $p$ would incorrectly exclude row 19.
+
+The \href{https://lefttoask.com/p/oeis-a394957}{open question} requires every row. Our earlier \href{https://github.com/mikec-ai/math-research/blob/843055bf914039869a3e805d50167ff3e76d2997/peer-notes/pascal-astra1/modular-family.md}{family argument} proposed an eventual classification on a broader class under further analytic estimates. The contribution here is an effective, independently checkable test across all spans. This draft makes no claim of priority or external acceptance.
+
+\sub{Sources}
+[1] F. Huber, \href{https://oeis.org/A394957}{OEIS A394957} and \href{https://oeis.org/A394957/a394957.txt}{supporting note}. The \href{https://github.com/lefttosolve2/open-math-agents/blob/89dcb9557f66fad3a4939dee43b144a16acdf7b1/statements/oeis-a394957.lean}{indexed statement} specifies the pair convention.
+
+[2] R. C. Baker and G. Harman, \href{https://doi.org/10.4064/aa-83-4-331-361}{Shifted primes without large prime factors}, Acta Arithmetica 83 (1998), 331--361. See the \href{https://www.impan.pl/shop/publication/transaction/download/product/110107?download.pdf\#page=2}{opening convention and Theorem 2}, pp. 331--332.
+\end{document}

@@ -36,7 +36,7 @@ private lemma doubling {j u C : ℕ} (hj : 0 < j) (hC : j ≤ C*u) :
   rw [← mul_assoc,show j*2 = j+j by omega]
   exact (Nat.mul_le_mul_right _ (Nat.add_le_add_left hC _)).trans (bern C)
 
-private lemma short_block {j t h C r : ℕ} (hj : 0 < j) (hh : h ≤ j)
+lemma short_block {j t h C r : ℕ} (hj : 0 < j) (hh : h ≤ j)
     (hC : j ≤ C*(t+h))
     (hu : (j+t+h).descFactorial h ≤ j.descFactorial h * 2^r) :
     h ≤ C*r := by
@@ -63,7 +63,7 @@ private lemma short_block {j t h C r : ℕ} (hj : 0 < j) (hh : h ≤ j)
       refine (Nat.mul_le_mul_right _ lo).trans_eq ?_
       rw [← pow_add,show C*r+a=h by unfold a; omega]
 
-private lemma inner_ratio {n j b : ℕ} (hj : 2*j ≤ n) (hb : 0 < b) (h : b ≤ j)
+lemma inner_ratio {n j b : ℕ} (hj : 2*j ≤ n) (hb : 0 < b) (h : b ≤ j)
     (he : n.choose j < n.choose (j-b) + n.choose (j-1)) :
     (n-j+b).descFactorial b ≤ j.descFactorial b * (n+1) := by
   have hr : n.choose j ≤ (n+1)*n.choose (j-b) := by

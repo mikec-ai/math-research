@@ -1,0 +1,5 @@
+Checked the Chebyshev period and the theta bound below 65536.
+Recovered 295 positive controls including rows 19 and 52.
+Validated 3332 gcd bounds by direct integer comparison.
+Spans 2..55 checked for 159264 choices of (d,t,b,c).
+Spans 56..65535 covered by 222 bands, 152 using a smooth-run sieve.

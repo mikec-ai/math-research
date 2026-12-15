@@ -38,9 +38,10 @@ private lemma splitY {k m : ℕ} (h : k ≤ m) (x : ℕ) :
   rw [show x+m-(m-k) = x+k by omega, show m-(m-k)=k by omega] at he
   exact he
 
-theorem collision_window {n j d b c : ℕ} (hc : 0 < c) (hcb : c ≤ b)
+theorem collision_controls {n j d b c : ℕ} (hc : 0 < c) (hcb : c ≤ b)
     (hb : b < d) (h : Collision d b c (n,j)) :
-    eligible n j d ∧ ¬ separated n j d := by
+    (n.choose j < n.choose (j-b) + n.choose (j-1) ∧
+      (n-j+d).descFactorial d ≤ j.descFactorial d * n^b) ∧ ¬ separated n j d := by
   have hj : d ≤ j := h.1
   have hn : 2*j ≤ n := h.2.1
   have hin : 0 < n := by omega
@@ -75,7 +76,7 @@ theorem collision_window {n j d b c : ℕ} (hc : 0 < c) (hcb : c ≤ b)
     rw [← hx, Nat.dvd_add_iff_right (show W ∣ U*V*W by exact dvd_mul_left _ _),hs]
     exact dvd_add (dvd_mul_left _ _) (dvd_mul_left _ _)
   constructor
-  · refine ⟨by omega,hj,hn,b,by omega,hb,?_,?_⟩
+  · constructor
     · have he := h.2.2
       dsimp only at he
       have hl : n.choose (j-c) ≤ n.choose (j-1) := by
@@ -109,6 +110,12 @@ theorem collision_window {n j d b c : ℕ} (hc : 0 < c) (hcb : c ≤ b)
     have hub : U ≤ n^k := (descFactorial_le_pow _ _).trans
       ((Nat.pow_le_pow_left (by omega : n-j+c ≤ n) _).trans (Nat.pow_le_pow_right hin hkc.le))
     omega
+
+theorem collision_window {n j d b c : ℕ} (hc : 0 < c) (hcb : c ≤ b)
+    (hb : b < d) (h : Collision d b c (n,j)) :
+    eligible n j d ∧ ¬ separated n j d := by
+  obtain ⟨h₁,h₂⟩ := collision_controls hc hcb hb h
+  exact ⟨⟨by omega,h.1,h.2.1,b,by omega,hb,h₁⟩,h₂⟩
 
 theorem span_of_windows {N D : ℕ} (hw : WindowBound N D) : SpanBound N D := by
   intro n hn _ d b c j hc hcb hb h

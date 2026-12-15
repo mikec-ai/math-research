@@ -1,0 +1,8 @@
+Checked 145 positive controls and the false positive at n=9.
+d in 3 to 3 boxes 2 exact checks 4
+d in 5 to 7 boxes 16 exact checks 35
+d in 9 to 15 boxes 77 exact checks 208
+d in 17 to 31 boxes 325 exact checks 953
+d in 33 to 63 boxes 2207 exact checks 7045
+d in 65 to 127 boxes 402 exact checks 1703
+Verified all 39 odd-span bands with 9948 direct equation checks.

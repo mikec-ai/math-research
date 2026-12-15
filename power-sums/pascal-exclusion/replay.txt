@@ -1,0 +1,115 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'PascalCount.card_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.to_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.card_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count_of_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.product_bounds_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.Direction.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.line_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.near_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count_diagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.Pair.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.Pair.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.balanced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.Curve.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.Curve.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.Curve.root_of_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count_nonstandard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.square_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.total_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.sparse_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.polynomial_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.error_of_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.listed_defective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.few_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.short311' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.row_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.signed_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.signed_residue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.balanced_inflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.balanced_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.plus_three_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.plus_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.plus_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalShort.plus_four_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.effective_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.even_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.odd_row_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.balanced_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.odd_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.twice_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.below_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.unbounded_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.unbounded_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.example_583235' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalWidth.example_100044' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.PrimeAudit.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.PrimeAudit.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.PrimeAudit.main_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.PrimeAudit.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.PrimeAudit.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.PrimeAudit.rectangles_of_log_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.PrimeAudit.sparse_of_log_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+controls.py
+Through 1000000 the two Lean tests cover 10361 and 18684 rows.
+Above 100000 in that range they cover 27121 distinct rows.
+First examples above 100000 with q ≤ n, as (n,p,q): [(583235, 583237, 194413), (100044, 50023, 33349)].
+Known rows protected: 2995. Weakened tests rejected at 19, 21 and 69692.
+All unordered sums checked independently through 400, including doubles.
+The larger range counts row certificates only. It is not a search of all rows.
+
+short/controls.py
+Offset identities checked in 35714 cases including 6121 near the center.
+Reversing the sign fails in 20833 cases.
+Known witnesses at rows 6, 7, 19 and 52 retained.
+
+review/controls.py
+Test 2 thresholds pass at row 20000000064, with q=84745763.
+All-pairs check through row 320. 18 twin-prime rows clear.
+Pivot checks. 1922 at n+3 and 1934 at n+4, including t=0,1,2.
+
+adjacent/check.py
+100 nonzero Taylor determinants, 20 singular controls, 11 Catalan matrices
+9160 normalized coefficients satisfy the claimed denominator bound
+66729 row triples checked, adjacent hits [(19, 7, 3)] and both near misses rejected
+
+analytic/controls.py
+45 test windows, 43 support incidences, both removals rejected.
+
+balanced/check.py
+Checked the Chebyshev period and the theta bound below 65536.
+Recovered 295 positive controls including rows 19 and 52.
+Validated 3332 gcd bounds by direct integer comparison.
+Spans 2..55 checked for 159264 choices of (d,t,b,c).
+Spans 56..65535 covered by 222 bands, 152 using a smooth-run sieve.
+
+local/screen.py
+Checked 145 positive controls and the false positive at n=9.
+d in 3 to 3 boxes 2 exact checks 4
+d in 5 to 7 boxes 16 exact checks 35
+d in 9 to 15 boxes 77 exact checks 208
+d in 17 to 31 boxes 325 exact checks 953
+d in 33 to 63 boxes 2207 exact checks 7045
+d in 65 to 127 boxes 402 exact checks 1703
+Verified all 39 odd-span bands with 9948 direct equation checks.
+
+review/check_survivors.py
+Band 1 tested 4 distinct cases.
+Band 2 tested 35 distinct cases.
+Band 3 tested 208 distinct cases.
+Band 4 tested 953 distinct cases.
+Band 5 tested 7045 distinct cases.
+Band 6 tested 1703 distinct cases.
+All 9948 survivors rejected. Largest j was 4102.
