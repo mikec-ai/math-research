@@ -14,7 +14,7 @@ Suppose the counting bound fails. Then there are arbitrarily large N with |A∩[
 2. Two independent sufficient hypotheses can finish this argument. Either those seeds occur at arbitrarily large such N with vertex height ≤exp(O((log N)^α)) for some fixed α<1, or they have polynomial vertex height on a [chain of sufficiently close large scales](chain.md). In the first case the six-point argument uses [Faltings’ theorem](https://math.berkeley.edu/~fengt/uniformity.pdf#page=1). In the second case comparing both images on a common prime band forces consecutive vertices to agree.
 3. Once a single class contains all but finitely many points, the [prefix lemma](front.md) sharpens this to at most 100 exceptions in the counting-bound failure case. Indeed that fixed class then carries at least half of A at all sufficiently large selected scales. Every fixed list of 101 exceptions would eventually lie inside the tested prefix.
 
-The missing input is obtaining the seeds and controlling their heights or spacing. A large numerator of a moving vertex and extremely sparse scales remain genuine gaps.
+Without the newer external zero-free input, this route still needs the seeds and control over their heights or spacing. See the bias test below for a different sufficient condition.
 
 ## From Green 47 back to finite sets
 
@@ -33,3 +33,9 @@ Run `python3 -OB green47/check_glue.py` and `python3 -OB green47/check_roots.py`
 [Local centre obstruction](centre.md) · [Two root tests](sieve47.md) · [Explicit symmetric estimate](../erdos1204/gap.md).
 
 [Four moments](sieve47b.md) recover a common vertex from modular fits, including the singular odd-square case. Run `python3 -OB green47/check_four.py` for exact rational tests. The missing implication is from restricted supports to information about actual multiplicities.
+
+## Arbitrary translating centres
+
+[Exact local argument](exact-local.md) gives an informal proof of the mathematical statement [R3.H2](https://lefttosolve.com/p/Green47.green_47.variants.finite_exceptions.R3.H2) using the one-sided estimates of OpenAI family 013. The [R3 reduction](https://github.com/lefttosolve2/open-math-agents/pull/127817) was merged. The wiki frontier we checked selects R2.H2 instead, and the exact R3.H2 brief was unavailable. No Lean submission or priority claim. The companion [R3.H1](https://lefttosolve.com/p/Green47.green_47.variants.finite_exceptions.R3.H1) would require extracting local square images from half occupancy after removing one fixed finite set.
+
+[Bias test](bias.md) weakens the needed local information to small translated quadratic character biases on sparse bands at unbounded dense scales. The external Dirichlet zero input there removes the polynomial-height obstruction in the older propagation argument. Finding a biased subset remains the central problem. [Polynomial square classes](../green58/bootstrap.md) give another sufficient test for collapse to almost one class, though that class need not be quadratic in the required sense.

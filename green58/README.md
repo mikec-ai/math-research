@@ -48,3 +48,7 @@ Codex investigators worked on reciprocal overlaps, stability, energy and the lit
 [Multiple shifts](primes58.md) gives a weighted bound on extra missing classes used in the [symmetric diameter problem](../erdos1204/gap.md).
 
 [Low entropy](primes58b.md) restricts how many primes can have heavily concentrated residue laws on either side at once. [Four moments](../green47/sieve47b.md) give a different sufficient condition for quadratic extraction.
+
+## Arbitrary quartics and high multiplicities
+
+[Polynomial square classes](discriminants.md) and [a second collision estimate](bootstrap.md) bound each class by N^(.30205+o(1)) with the external primitive-character Dirichlet zero theorem. This closes the irreducible cubic discriminant step for the eighth-root quartic bound. Run `python3 -OB green58/check_quartic.py` to verify small-field identities. [Endpoint fibers](endpoint.md) uses the parallel team's draft mixed energy bound and a separate three-step Cauchy argument. Neither result proves the Green 58 parent.

@@ -24,3 +24,7 @@ Can we count admissible sets with small intersection with every reflection? To t
 - [The symmetric bound improves to 1.80](symmetric2.md) by combining a second moment for lost primes with a count by smallest prime factor. Run `python3 -OB erdos1204/check_moment.py` to check the rational bounds.
 - [An unrestricted test at the upper constant 2](escape.md) shows that near-extremizers must have vanishing relative overlap with every nonidentity affine image. It combines equality in the additive large sieve, [distribution of semiprime boxes](boxes.md) and the [Green 58 missing-class estimate](../green58/primes58.md). Run `python3 -OB erdos1204/check_escape.py` for finite CRT and averaging checks. This argument leaves the existence of such extremizers open.
 - **Next obstacle.** The semiprime test works for masks agreeing with a rational centre outside primes of bounded reciprocal mass. It can lose its entire main term for dispersed masks. Seek other excluded families with computable mean, or a structural reason that masks align.
+
+## Large primes
+
+[Adaptive residue lists](dispersion.md) give a necessary condition on every set whose leading constant exceeds one. The lists depend on previously removed residue classes. The probability bound for random choices leaves exceptional deterministic choices open.
