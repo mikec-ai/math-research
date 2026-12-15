@@ -11,7 +11,7 @@ We took [R3.H4.R1.H2](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2),
 | What changed | Result and scope |
 |---|---|
 | Exact task | [Excess.lean](lean/Excess.lean) proves the local H2 mirror equivalent to forcing a strict excess on the set’s own nonzero differences for every oversized normalized set. The upstream H1 implication is retained. |
-| Single test | [Energy.lean](lean/Energy.lean#L390) needs no separate pair uniqueness test. For every finite $B\subseteq\mathbb N$, unique triple sums are equivalent to $\sum_{t\in\Delta\setminus\{0\}} Q(t)\le(4n-4)\lvert\Delta\setminus\{0\}\rvert$. This is an equivalence. The size estimate still requires a proof. |
+| Single test | [Energy.lean](lean/Energy.lean#L398) needs no separate pair uniqueness test. For every finite $B\subseteq\mathbb N$, unique triple sums are equivalent to $\sum_{t\in\Delta\setminus\{0\}} Q(t)\le(4n-4)\lvert\Delta\setminus\{0\}\rvert$. This is an equivalence. The size estimate still requires a proof. |
 | Large shifts | [A necessary multiple](joint.md) restricts the two highest counts to $O(n^{3/2})$ shifts at cubic scale. [Constructions](design.md) attain $2n-2$ for every $n\ge4$ at quartic scale, with displacement equality for odd sizes. [Compression tests](dense.md) show where a particular construction fails. |
 | Modular energy | [The retained square](frontier.md), [source check](sources241.md), [alternative dilation proof](dilation-check.md) and [width check](residue-review.md) lead to a smaller logarithmic coefficient. The leading factor remains about 1.51546. |
 | Limit of that route | [A stress test across moduli](stability.md) distinguishes what smoothing detects from what is lost. The examples have pair collisions and cannot serve as counterexamples to H2. |
@@ -20,6 +20,13 @@ We took [R3.H4.R1.H2](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2),
 ### Short differences
 
 [The one-third test](short-window.md) gives a Lean-checked equivalence to H2. [The quantitative estimate](short-mass.md) and [random lift deletion argument](resilience.md) are written arguments under review. The new Lean replay uses 4.19.0 only.
+
+The [residue proof](residue.md) formalizes the signed window bound and rules out a proposed construction with 31 letters in a single class modulo 15. A [different construction](lift-r4.md) of size $\lfloor1.01p\rfloor$ survives both outside bounds and every actual gap through $\lfloor p^2/16\rfloor$, with a prescribed growing list of protected gaps. It has collisions beyond that window.
+
+### Which assumptions matter?
+
+* [The outside counts alone](outside.md) give the same sharp relaxed factor of about 1.51546 even if pair sums can repeat. The [graph argument](tail-r4.md) bounds how much mass can hide on the remaining shifts.
+* Assuming a sequence attains that factor under the full hypotheses, [an analytic estimate](process-r4.md) singles out a coefficient in a Fourier test of the displacement slack. A [rational certificate](packing-r4.md) narrows a conditional spectral mass to $(0.1008,0.3108)$. Both depend on the December preprint. Neither rules out equality.
 
 ### Starting point
 
@@ -52,11 +59,11 @@ pdflatex -halt-on-error Secondary.tex
 pdflatex -halt-on-error Secondary.tex
 ```
 
-The second command reruns the finite experiments and builds seven files from scratch in a temporary directory. Thirty-three axiom reports are checked against the declaration list. Each report lists the dependencies of one declaration. The site uses a separate Lean version. The small finite examples, the formal conditional lemmas and the asymptotic questions have separate scopes.
+The second command reruns the finite experiments and builds eight files from scratch in a temporary directory. Forty-one axiom reports are checked against the declaration list. Each report lists the dependencies of one declaration. The site uses a separate Lean version. The small finite examples, the formal conditional lemmas and the asymptotic questions have separate scopes.
 
 ### Separate check on the site's Lean version
 
-The displacement and energy files at d0dd270 also passed Lean 4.33.1 and kernel replay with the dependencies of [Formal Conjectures at 9097e2f](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53). With that checkout and toolchain available, run the following from this directory. The checker replays both local modules using their imports. The [kernel log](kernel.txt) covers these two finite files only.
+The displacement and energy files also passed Lean 4.33.1 and kernel replay with the dependencies of [Formal Conjectures at 9097e2f](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53). With that checkout and toolchain available, run the following from this directory. The checker replays both local modules using their imports. The [kernel log](kernel.txt) covers these two finite files only.
 
 ```sh
 bash check-drift.sh /path/to/formal-conjectures

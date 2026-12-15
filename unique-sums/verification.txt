@@ -57,11 +57,22 @@ Running joint.py
 3994 sets, positive shifts allowed by drift 102136, plus parity 60624
 Retained by the multiple test 12594, attained 1670
 Smaller energy bounds {'mixed': 7500, 'quad': 4118, 'tie': 364}
+Running lift_r4.py
+p=11 n=12 short Q=[44, 44, 44] off peak=20 first excess=19
+p=11 n=12 short Q=[44, 52, 44] off peak=20 first excess=3
 Running moments.py
 m=1, four distinct words. Independent signs give 1/4. Pairwise independence gives 1/2.
 96 exact weighted moments through m=12 and L=10000. At L=25, m=2: 152569/9765625
+Running outside.py
+637 sets, 42 non-Sidon sets passing the outside cap, and a periodic obstruction checked
+Running packing_r4.py
+310 witness and resolution choices checked by direct integration
+energy, y0, L0, residual squared 0.5746422457303891 0.5959573100266257 0.218846806706386 0.0017776126788699338
+Certified range for the conditional atom mass: 0.1008 < p < 0.3108
 Running peer.py
 p=7: 119 sums before correction, 120 modulo 400 after. Signed excess 360 for n=10, 210 for n=9.
+Running process_r4.py
+177 B3 coefficient checks, 51 repeated-gap controls, one exterior example and two perturbations passed
 Running resilience.py
 9216 retained-subset and difference checks passed
 Running shift.py
@@ -96,9 +107,14 @@ Running smoothing.py
 Running stability.py
 (0, 12, 13, 22, 26), Q(0)=49 against 45, scalar pass, 0 of 2952 smoothed tests fail
 (0, 1, 2, 8, 9), Q(0)=65 against 45, scalar pass, 60 of 2952 smoothed tests fail
+Running tail_r4.py
+Three pairings and bounds (1)–(6) checked on 1024 symmetric sets in [-10,10].
+Matrix control (subset, shifts, forced pairs): (9, 9, 52)
+Bounded-cap control (m, h, T, S, E): (1561, 4, 123241, 11927761, 20939881)
+Period control: even subgroup of Z/40Z violates (2) at h=1.
 Running windows.py
 29566 signed sliding-window checks
-Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonMoment.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -127,10 +143,18 @@ mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonEnergy.triple_cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonEnergy.sidon_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonEnergy.two_tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonResidue.pairs_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonResidue.signed_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonResidue.window_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonResidue.exceptional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonResidue.window_two_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonResidue.class_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonResidue.pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonResidue.obstruction_31' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_compulsoryExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonEnergy.local_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonEnergy.short_match' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonEnergy.short_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_shortExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
-33 reports verified against the allowlist.
+41 reports verified against the allowlist.

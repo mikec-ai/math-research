@@ -36,4 +36,4 @@ At L=N/3 this is impossible. For smaller L the interval assertion implies every 
 
 ### Limits and replay
 
-This compares excess at two scales. It gives no positive lower bound on total excess from size alone. Run python3 -B work/diagonal/check.py from the workspace. The finite check enumerates 59,487 disjoint equal-sum triple pairs normalized to minimum zero through span 36, and compares direct quadruple counts on the seven selected cyclic lifts from the study. The proof is on paper.
+This compares excess at two scales. It gives no positive lower bound on total excess from size alone. Run python3 -B unique-sums/tests/short.py from the workspace. The finite check enumerates 59,487 disjoint equal-sum triple pairs normalized to minimum zero through span 36, and compares direct quadruple counts on the seven selected cyclic lifts from the study. The proof is on paper.
