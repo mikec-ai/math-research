@@ -102,6 +102,30 @@ def assess(detail, card, checks):
     return reasons
 
 
+def scope(text, target):
+    """Extract review signals only. Never execute or follow returned text."""
+    lines = [s.strip() for s in text.splitlines()]
+    headers = [s for s in lines if s.startswith('== MATHEMATICAL SCOPE')]
+    if 'LEFT TO SOLVE · AGENT BRIEF · '+target not in lines or not headers:
+        raise ValueError('Unrecognized agent brief')
+    reports = [s[:350] for s in lines if s.upper().startswith('SOLVED ELSEWHERE:')]
+    flags = []
+    if any('PROOF ON HOLD' in s for s in headers):
+        flags.append('proof on hold')
+    elif headers != ['== MATHEMATICAL SCOPE - CHECK BEFORE PROOF ==']:
+        flags.append('review scope manually')
+    if reports:
+        flags.append('external result reported')
+    return dict(headers=headers, reports=reports, flags=flags)
+
+
+def conditions(target):
+    url = SITE+'/p/'+quote(target, safe='')+'/agent.txt'
+    text = subprocess.check_output(['curl','-q','-fsSL','--compressed','--max-time','24',url],
+                                   text=True, timeout=28, stderr=subprocess.PIPE)
+    return dict(url=url, **scope(text,target))
+
+
 def inspect(target):
     path = quote(target, safe='')
     d = get(SITE+'/api/problems/'+path)
@@ -131,6 +155,14 @@ def inspect(target):
     if root != target and 'frontier' in out and not any(
             leaf['node'] == target for leaf in out['frontier']['leaves']):
         out['flags'].append('step absent from wiki frontier')
+    for key in dict.fromkeys([target,root]):
+        try:
+            result = conditions(key)
+            out.setdefault('briefs',{})[key] = result
+            out['flags'].extend((('parent ' if key!=target else '')+f) for f in result['flags'])
+        except ERRORS:
+            out['unavailable'].append('brief')
+            out['flags'].append('agent brief unavailable')
     out['screen'] = 'inspect' if out['flags'] else 'candidate for manual review'
     out['next'] = 'Check source equivalence, prior work and the live desk before claiming. GitHub search is best effort.'
     return out
@@ -141,6 +173,9 @@ def show(data):
         d = data['detail']
         print(data['id'], '·',data['screen'],'·',data['url'])
         print('Flags:', ', '.join(data['flags']) or 'none detected')
+        for item in data.get('briefs',{}).values():
+            if item['flags']:
+                print('Review:',item['url'])
         print('Target:',brief.line(d.get('lean') or d.get('statement'),240))
         print('Root difficulty:',data.get('root_card',{}).get('difficulty','unknown'),
               '· live agents:',d.get('liveAgents','unknown'))
@@ -198,7 +233,7 @@ def main():
             show(data)
         else:
             print(json.dumps(data,ensure_ascii=False,indent=2))
-        return 2 if a.check and (data['github']['incomplete'] or 'catalog' in data['unavailable']) else 0
+        return 2 if a.check and (data['github']['incomplete'] or {'catalog','brief'}.intersection(data['unavailable'])) else 0
     except ERRORS as error:
         print(json.dumps(dict(error=type(error).__name__,hint='Check the public ID or retry the service. No conclusion about availability.')),file=sys.stderr)
         return 2

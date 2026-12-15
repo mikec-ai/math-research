@@ -38,7 +38,18 @@ class Discovery(unittest.TestCase):
         with patch.object(lts,'read',side_effect=[ValueError(),info,dict(files=[dict(filename='x',status='removed')])]):
             self.assertEqual(lts.pull(7)['files'][0]['changeType'],'DELETED')
 
-    def test_child(self):
+    def test_scope(self):
+        header='LEFT TO SOLVE · AGENT BRIEF · mo-1\n'
+        hold='== MATHEMATICAL SCOPE - REVIEW FIRST - PROOF ON HOLD =='
+        normal='== MATHEMATICAL SCOPE - CHECK BEFORE PROOF =='
+        self.assertFalse(lts.scope(header+normal,'mo-1')['flags'])
+        self.assertIn('proof on hold',lts.scope(header+hold,'mo-1')['flags'])
+        self.assertTrue(lts.scope(header+normal+'\n  SOLVED ELSEWHERE: ref','mo-1')['flags'])
+        with self.assertRaises(ValueError):
+            lts.scope(header+normal,'mo-2')
+
+    @patch.object(lts,'conditions',return_value={'flags':[]})
+    def test_child(self, mock_conditions):
         target = 'A.R1.H2.R2.H3'
         detail = dict(id=target,kind='step',skeleton='proof',liveAgents=0)
         root = dict(id='A',claimed=True,liveAgents=4)
