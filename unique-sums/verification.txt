@@ -29,6 +29,15 @@ t=3, m=8, 73920 pairs
 Full prefix control separates the crossed pair at 27
 Wider tags, depth 64 block finishes at 157
 Wider tags, depth 4096 block finishes at 23021
+Running design.py
+n=4..64, 766465 unordered triples, all saturated, 30 drift equalities
+p=257, L=3, n=108, t=2, Q=152, guaranteed 144
+p=257, L=5, n=60, t=6, Q=96, guaranteed 96
+p=509, L=8, n=32, t=2, Q=56, guaranteed 56
+Running joint.py
+3994 sets, positive shifts allowed by drift 102136, plus parity 60624
+Retained by the multiple test 12594, attained 1670
+Smaller energy bounds {'mixed': 7500, 'quad': 4118, 'tie': 364}
 Running moments.py
 m=1, four distinct words. Independent signs give 1/4. Pairwise independence gives 1/2.
 96 exact weighted moments through m=12 and L=10000. At L=25, m=2: 152569/9765625
@@ -36,6 +45,8 @@ Running shift.py
 Shift inequality, B3 sets in [0,15] of sizes 1..6: 736
 Coefficient 3 fails. Four-letter family has ratio 4 - 5/N.
 Distinct two-cell witnesses: 43680
+Running smoothing.py
+558 13392 7280
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,5 +62,19 @@ mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonDrift.ordered_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonDrift.ordered_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonDrift.off_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.shifts_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.count_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.difference_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.pair_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.zero_iff_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.excess_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.shift_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.excess_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.energy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.difference_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.triple_cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.sidon_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.two_tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
-14 reports verified against the allowlist.
+28 reports verified against the allowlist.

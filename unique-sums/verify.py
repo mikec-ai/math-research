@@ -1,4 +1,4 @@
-"""Rebuild the moment and displacement lemmas in an empty directory and exercise the controls."""
+"""Rebuild the moment, energy and displacement lemmas in an empty directory and exercise the controls."""
 from pathlib import Path
 from hashlib import sha256
 from tempfile import TemporaryDirectory
@@ -6,7 +6,7 @@ import argparse, os, re, shutil, subprocess, sys
 
 HERE = Path(__file__).resolve().parent
 PIN = 'c44e0c8ee63ca166450922a373c7409c5d26b00b'
-ORDER = ["Moment", "Drift", "Target241", "Compare"]
+ORDER = ["Moment", "Drift", "Energy", "Target241", "Compare"]
 
 def require(condition, message):
     if not condition:
@@ -44,7 +44,7 @@ def rebuild(root):
                 reports.add(ident)
         expected = set((HERE/'declarations.txt').read_text().splitlines())
         require(expected==reports,"Unexpected declarations "+str(reports^expected))
-        require({"SidonMoment.frequency_union","SidonDrift.off_difference","OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift"}<=reports, "Missing endpoint")
+        require({"SidonMoment.frequency_union","SidonEnergy.two_tests_iff","SidonDrift.off_difference","OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift"}<=reports, "Missing endpoint")
         print(f"{len(reports)} reports verified against the allowlist.")
 
 def main():

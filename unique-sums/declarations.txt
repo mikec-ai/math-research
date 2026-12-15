@@ -1,7 +1,22 @@
+OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift
 SidonDrift.missing_mass
 SidonDrift.off_difference
 SidonDrift.ordered_fibers
 SidonDrift.ordered_slots
+SidonEnergy.count_six
+SidonEnergy.difference_energy
+SidonEnergy.difference_test_iff
+SidonEnergy.energy_iff
+SidonEnergy.excess_identity
+SidonEnergy.excess_zero_iff
+SidonEnergy.pair_unique
+SidonEnergy.shift_lower
+SidonEnergy.shifts_eq
+SidonEnergy.sidon_of_unique
+SidonEnergy.triple_cap_iff
+SidonEnergy.two_tests_iff
+SidonEnergy.zero_count
+SidonEnergy.zero_iff_sidon
 SidonMoment.column_count
 SidonMoment.expansion_bound
 SidonMoment.frequency_union
@@ -11,4 +26,3 @@ SidonMoment.product_factors
 SidonMoment.product_moment
 SidonMoment.range_card_le
 SidonMoment.tuple_count
-OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift

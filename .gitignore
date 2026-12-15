@@ -6,3 +6,6 @@ __pycache__/
 *.log
 *.out
 .superbee/
+
+# shared boards — managed on the 'board' branch by superbee sync
+.agentstate-lite/

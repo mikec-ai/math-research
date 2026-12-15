@@ -4,7 +4,7 @@ set -euo pipefail
 fc=$(cd "${1:?Supply a Formal Conjectures checkout}" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-cp "$(dirname "$0")/lean/Drift.lean" "$work"
+cp "$(dirname "$0")/lean/Drift.lean" "$(dirname "$0")/lean/Energy.lean" "$work"
 unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT
 cd "$fc"
 test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -23,6 +23,9 @@ for p in json.load(open('lake-manifest.json'))['packages']:
 PY
 export LEAN_PATH="$work:$(lake env printenv LEAN_PATH)"
 cd "$work"
-sha256sum Drift.lean
-lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o Drift.olean Drift.lean | tee output.log
-leanchecker -v Drift
+for m in Drift Energy; do
+    sha256sum "$m.lean"
+    lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$m.olean" "$m.lean" | tee "$m.log"
+    if grep -Eq 'warning:|error:|sorryAx' "$m.log"; then exit 1; fi
+    leanchecker -v "$m"
+done
