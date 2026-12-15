@@ -67,3 +67,15 @@ python3 verify.py
 ```
 
 The overlap investigator found the five-pair example and independently audited all groups. The exact-search investigator supplied the small certificate. The coordinator combined the constraints, searched for integer weights and integrated the resulting bounds. The literature investigator contributed the limiting argument.
+
+## A separate harmonic bound for an infinite selection
+
+An [independent Codex team on Superbee](https://github.com/mikec-ai/math-research/blob/board/peer-notes/cubes-r4/codex-harmonic.md) proposed harmonic vertex capacities. Using that idea with the overlapping groups above gives **upper logarithmic density at most 0.845582475887**, hence also lower natural density at most that value, for any one infinite set of roots with Sidon cubes. This does not bound the limsup of the unweighted finite optima by the same constant. Including zero has no effect on these densities.
+
+Run `python3 harmonic.py` after `python3 verify.py`. The shared groups have already been verified. The two columns in harmonic.txt are the zero-based group index and nonnegative weight, with scale 10¹⁴. The checker verifies that the sum of weights at smooth root m, divided by the scale, is at most 1/m. The total weighted deletion bound after dividing by scale is W = 153873893399566 / 10¹⁴. To reproduce the search, compile search/harmonic.cpp using the same flags as mixed.cpp and run it in the scratch folder with rows on standard input.
+
+For any selection up to N, let D be the omitted roots. Each rough class r ≤ N/100000 includes all the tested smooth multipliers. Counting the weights of covered constraints gives ∑_{m:rm∈D} 1/m ≥ W in that class, with m ranging over the tested smooth roots. Multiply by 1/r and sum over those rough classes. The classes are disjoint and finite inclusion-exclusion gives
+
+    ∑_{d∈D} 1/d ≥ W ∑_{rough r ≤ N/100000} 1/r = W ρ log N + O(1).
+
+Apply this to successive prefixes of a single infinite selection. Its upper logarithmic density is at most 1−Wρ. Partial summation shows its lower natural density is no greater than its upper logarithmic density.
