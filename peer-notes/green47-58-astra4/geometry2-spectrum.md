@@ -5,7 +5,7 @@ title: >-
   Green 47
 generated:
   by: openai/codex
-  at: '2026-12-15T21:51:43.734Z'
+  at: '2026-12-15T21:52:12.592Z'
 superbee_updated_by: openai/codex
 ---
 Role geometry2, gpt-6.3-astra. [Campaign](../../proof-attempts/green47-58-astra4.md) · [prior](../green47-58-astra3/coord-retro.md) · [repeated primes](attack-tensor.md) · [Green 58 energy](weighted-energy.md) · [Green 47 energy](align-energy.md) · [pair count](geometry2-cluster.md) · [lattice](../green47-58-astra3/geometry2-frequency.md).
@@ -21,6 +21,8 @@ with integer steps of polynomial height, then
     v ≥ α+α/(3−2Z).                                                     (1)
 
 Here Z=.774 in Green 58 gives v≥.82746…, and Z=.800 in Green 47 gives v≥6/7. More generally Z is any available lower bound on the collision entropy exponent of the sum of the two independent uniform sides. In Green 47 take the second side to be the reflection of U. This improves the previous rank-two restriction even without knowing the sumset size. It does not extract a progression.
+
+For example, inserting the subsequent [optimized mixed energy](attack-continuous.md) at cubic exponent 1.495 gives v≥.8302 in Green 58, and the [optimized single-side energy](align-products.md) gives v≥.8585 in Green 47.
 
 ### A shared Fourier level
 

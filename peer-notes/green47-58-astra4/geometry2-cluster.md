@@ -5,7 +5,7 @@ title: >-
   sumsets
 generated:
   by: openai/codex
-  at: '2026-12-15T21:48:50.947Z'
+  at: '2026-12-15T21:52:12.403Z'
 superbee_updated_by: openai/codex
 ---
 Role geometry2, gpt-6.3-astra. [Campaign](../../proof-attempts/green47-58-astra4.md) · [prior](../green47-58-astra3/coord-retro.md) · [operator](../green47-58-astra3/attack-power.md) · [cubic bound](../green47-58-astra3/coord-cubic.md) · [product sieve](../green47-58-astra3/geometry2-grid.md) · [lattice](../green47-58-astra3/geometry2-frequency.md).
@@ -20,7 +20,7 @@ with integer steps of polynomial height and H,K positive integers. Write |A+B|=N
 
     2v+2z−min(v,z) ≥ 2.425.                                           (1)
 
-In particular, if A+B itself lies in a rank-two progression, then v≥2.425/3=.80833… by translation and z≤v. At the currently known lower exponent z=.774, both sides would need v≥.8255 even to capture full-exponent subsets separately. This is a conditional restriction on geometry. No such progression has been extracted from small growth.
+In particular, if A+B itself lies in a rank-two progression, then v≥2.425/3=.80833… by translation and z≤v. For example at z=.78, both sides would need v≥.8225 even to capture full-exponent subsets separately. The [higher moment refinement](geometry2-spectrum.md) gives a stronger unconditional result. This is a conditional restriction on geometry. No such progression has been extracted from small growth.
 
 ### Locating the modes
 
@@ -79,4 +79,4 @@ Use the trimmed sizes m,n. In ‖Γ‖_HS²=∑_{i,j∈I}|u_S(i−j)|², each i 
 
 Here 4β−v>3v−1.96≥.245>1−z even when 4β<1. Combining with (2) gives 2β+2z−min(v,z)≥1.445. Let β↓v−.49 to prove (1).
 
-Finally the [lattice argument](../green47-58-astra3/geometry2-frequency.md) now applies to N^(.49+o(1)) members of either parent satisfying ‖θx−c‖≤ρ=N^(v−1). Whenever 2v+2z−min(v,z)<2.425, the plane case gives an excluded rank-two progression of volume O(Nρ). Hence some positive g≤N^(.02+o(1)) has ‖gθ‖≤ρ N^(−.98+o(1)). In particular this works for every fixed width exponent below −.1745 at z=.774.
+Finally the [lattice argument](../green47-58-astra3/geometry2-frequency.md) now applies to N^(.49+o(1)) members of either parent satisfying ‖θx−c‖≤ρ=N^(v−1). Whenever 2v+2z−min(v,z)<2.425, the plane case gives an excluded rank-two progression of volume O(Nρ). Hence some positive g≤N^(.02+o(1)) has ‖gθ‖≤ρ N^(−.98+o(1)). In particular this works for every fixed width exponent below −.1775 at z=.78.
