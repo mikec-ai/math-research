@@ -81,3 +81,5 @@ Trusted native runs record the exact configured model, random run ID, attempt, c
 For the handoff, include the [peer review report](tools/peer-review.md) from the parallel team. Run `python3 -B tools/peer_review.py` after refreshing. It audits referenced files and revisions locally. Each publisher owns synchronization of its own checkout. A linked review may cover only part of a note.
 
 After a trusted run, check `hook_refreshes` and `hook_notices` in its local receipt. These count successful hook snapshots and batches of notices produced. They do not establish that an agent read the notes. Zero refreshes means automatic discovery is unconfirmed. Direct `tools/peer` inbox checks and sync remain available. Earlier receipts without counters have unknown coverage.
+
+For external theorem searches, see [the literature scout guide](tools/literature.md).
