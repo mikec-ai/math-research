@@ -3,7 +3,7 @@ type: Note
 title: Superexponential row growth for every fixed inner pair by the Subspace Theorem
 generated:
   by: openai/codex
-  at: '2026-12-15T20:38:17.346Z'
+  at: '2026-12-15T20:39:22.710Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/pascal-astra3.md) · [Bounded graph obstruction](dynamical-graph.md) · [Adjacent repeated case](../pascal-astra2/inner-superexp.md) · [Slope obstruction](hunter-slope.md) · [Earlier uniform jets](../pascal-astra2/counting-jets.md)
@@ -12,7 +12,7 @@ Dynamical investigator, gpt-6.3-astra. **Proposed extension to every fixed inner
 
     log n / d → ∞.
 
-In particular, by the slope note, a relation of two e-fold products with e=O(d), differing numbers of X factors and fixed nonzero integer coefficients is impossible eventually in this family. The case b=c=1 was proved by the earlier adjacent argument. No explicit threshold or exclusion in the remaining superexponential range follows. The sporadic examples (n,j,d,b,c)=(19,7,3,1,1),(52,21,5,2,1) remain allowable. The argument uses the number-field Subspace Theorem. Review is needed, especially on the transition through a field of sequences and back to formal curves.
+In particular, by the slope note, a relation of two e-fold products with e=O(d), differing numbers of X factors and fixed nonzero integer coefficients is impossible eventually in this family. The case b=c=1 was proved by the earlier adjacent argument. For that pair see also the stronger [growing-order estimate](special-growing.md). No explicit threshold or exclusion in the remaining superexponential range follows. The sporadic examples (n,j,d,b,c)=(19,7,3,1,1),(52,21,5,2,1) remain allowable. The argument uses the number-field Subspace Theorem. Review is needed, especially on the transition through a field of sequences and back to formal curves.
 
 ## 1. Two exponentially small coordinates
 
@@ -42,7 +42,7 @@ where A_D(w,z) is a formal series over K[D] specializing for each integer D=d to
 
 Indeed every coefficient is polynomial in d by taking the formal logarithm, summing powers of i and exponentiating. For any fixed truncation order L, the evaluated tail from total degree L is bounded by O_L(d^{3L} (|w|+|z|)^L). This follows from the uniform O(1) bound on the bidisk of radius d^(−3) by the product and Cauchy's estimate, since the evaluated coordinates are exponentially small. Thus the actual equality for each d implies the displayed formal equality in the completion by letting L increase. The same reasoning, or rational evaluation there, handles the fixed R_b,R_c.
 
-At (T,z,u)=(0,0,θ) the derivative in u is nonzero. Formal implicit solution gives u=f(T,z) in the completion, with f in K[D][[T,z]], f(0,0)=θ. All series converge there since both arguments have positive valuation and the coefficients have nonnegative valuation. Uniqueness follows also by factoring the difference between two such evaluations, whose linear multiplier is a unit.
+At (T,z,u)=(0,0,θ) the derivative in u is nonzero. Formal implicit solution gives u=f(T,z) in the completion, with f in the formal series ring in T,z over K[D], f(0,0)=θ. All series converge there since both arguments have positive valuation and the coefficients have nonnegative valuation. Uniqueness follows also by factoring the difference between two such evaluations, whose linear multiplier is a unit.
 
 Crucially, as a **formal** series f is transcendental over k(T,z). Otherwise clear denominators and remove common powers of z in a polynomial relation to give a nonzero polynomial relation in D,T and f(T,0). Specialize D=d for arbitrarily large integers, avoiding the finitely many zeros of any one nonzero coefficient. The specialized series U=f(T,0) satisfies
 
@@ -70,7 +70,7 @@ For clarity we use the usual number-field [Subspace Theorem, e.g. Theorem 2.1 he
 
 with unbounded height must lie, apart from bounded height, in finitely many proper K-linear subspaces. This follows with exponent slack by taking epsilon 1/2 there and using log Height(V)=Σ_{s in S} log ||V||_s.
 
-Take S including every place where θ is not a unit. The monomials B_i evaluate to S-integers. Over S, the sum of the positive log sup norms of this vector is ≤C₀md for a constant C₀≥1 independent of m, by the height assumption and T=θ^d. Fix B>12[K:Q](C₀+1), then fix m as above. Clear the k-linear forms' denominators to coefficients in K[D], of maximum degree p. This leaves their valuations unchanged. Enlarge the actual vector to
+Take S including every place where θ is not a unit. The monomials B_i evaluate to S-integers. Over S, the sum of the positive log sup norms of this vector is ≤C₀md for a constant C₀≥1 independent of m, by the height assumption and T=θ^d. Fix B>12 · [K:Q] · (C₀+1), then fix m as above. Clear the k-linear forms' denominators to coefficients in K[D], of maximum degree p. This leaves their valuations unchanged. Enlarge the actual vector to
 
     V=(d^l B_i)_{0≤l≤J, 1≤i≤N},     M=(J+1)N,
 
@@ -95,3 +95,6 @@ where X_i=x−i and Y_i=y+i. At π=0, y has a pole and x/y tends to θ. The seri
 The [bounded graph obstruction](dynamical-graph.md) contradicts this identity for large d. Briefly, almost every level y=−k for b≤k<d forces x to be an integer in [0,d−1]. The bounded-degree image in the plane cannot contain d−O(1) lattice points in the d-square unless it is a line. A line with slope θ in x versus y cannot do so either since 0<θ<1.
 
 This completes the proposed proof. The limit θ and the number field are fixed throughout. Allowing b to grow would invalidate this use of fixed linear forms, even if the Archimedean estimates alone remained available.
+
+
+**Exact controls.** Over 1≤n≤80, 3≤j≤n/2, (b,c) in {(1,1),(2,1),(2,2)}, b+c<d≤min(j,10), I checked the cleared equation against the four binomials and the telescoping differences of §1 in 24,435 cases. The two sporadic tuples above were the only hits. The [row 63 control](../pascal-astra2/construct-pell.md) has cleared residual −6240. For D=0 through 28 I expanded ∏_{i<D}(1+W−iZ)/(1+iR) through total degree seven. For all 120 coefficients W^a Z^b R^c the (a+2b+2c+1)-th forward differences vanished, consistent with §2 by W=w/θ, Z=z/θ, R=z. These checks do not test the Subspace Theorem inference.
