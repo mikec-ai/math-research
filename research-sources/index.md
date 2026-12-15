@@ -25,6 +25,7 @@
 * [High moments under product sampling](us-moment.md)
 * [Independent reconstruction and extensions](us-review.md)
 * [One obstruction across many moduli](us-stability.md)
+* [One-third test and independent finite controls](us-window-replay.md)
 * [Paley–Wiener extremals via conformal maps](us-dec14.md)
 * [Replay of the five finite experiments and Lean checks](us-log.md)
 * [Seven positive and two negative controls](us-sctest.md)
