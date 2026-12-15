@@ -10,7 +10,7 @@ The [explicit bound](gap.md) gives at most (1.90+o(1))H/log H elements for **ref
 
 Read the public notes with `python3 -B tools/desk_notes.py Erdos1204.erdos_1204.parts.i Green47.green_47.variants.finite_exceptions Green58.green_58 --json`. Note IDs refer to those boards.
 
-- [Intermediate step](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i.R1.H1) #102820 by justusklocke-cloud points to [Granville's conditional obstruction](granville.md). If the conditional examples exist, the bound above implies they lose at least 5% asymptotically under intersection with any reflection. This is a reason to study nonsymmetric examples independently.
+- [Intermediate step](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i.R1.H1) #102820 by justusklocke-cloud points to [Granville's conditional obstruction](granville.md). The 2026 zero-free bound rules out that construction. Other ways of attaining the constant 2 remain to be excluded.
 - On that same step para1lel #1181789 and #1181791 describe consecutive units on a primorial wheel and a smaller projected wheel. Run `python3 -OB erdos1204/check_wheel.py --show` for an independent implementation with admissible witnesses and a separate symmetric enumeration. For k=1 through 24 every projected lower bound is attained. At k=10 the minima are 32 and 34, and at k=24 they are 100 and 118. Exhaustive enumeration with left endpoint zero also checks both minima through k=6. These finite gaps make no asymptotic prediction.
 - [Green 47](https://lefttosolve.com/p/Green47.green_47.variants.finite_exceptions) #578585 by TeranUpchurch motivates [a sparse counterexample to centre rigidity](../green47/centre.md). Even unique local centres and full local images cannot substitute for density.
 - [Green 58 step](https://lefttosolve.com/p/Green58.green_58.R1.H2) #2648172 reverses a growth comparison. N^0.49 log N / N tends to zero. The counting objection in root note #2356798 is consistent with that limit.
@@ -18,3 +18,9 @@ Read the public notes with `python3 -B tools/desk_notes.py Erdos1204.erdos_1204.
 ## Next question
 
 Can we count admissible sets with small intersection with every reflection? To transfer the 1.90 bound beyond symmetry, one needs another source of extra missing classes or a different way to control the prime factors in the count. The Green 58 density scale remains much lower than H/log H.
+
+## Second round
+
+- [The symmetric bound improves to 1.80](symmetric2.md) by combining a second moment for lost primes with a count by smallest prime factor. Run `python3 -OB erdos1204/check_moment.py` to check the rational bounds.
+- [An unrestricted test at the upper constant 2](escape.md) shows that near-extremizers must have vanishing relative overlap with every nonidentity affine image. It combines equality in the additive large sieve, [distribution of semiprime boxes](boxes.md) and the [Green 58 missing-class estimate](../green58/primes58.md). Run `python3 -OB erdos1204/check_escape.py` for finite CRT and averaging checks. This argument leaves the existence of such extremizers open.
+- **Next obstacle.** The semiprime test works for masks agreeing with a rational centre outside primes of bounded reciprocal mass. It can lose its entire main term for dispersed masks. Seek other excluded families with computable mean, or a structural reason that masks align.

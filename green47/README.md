@@ -31,3 +31,5 @@ Run `python3 -OB green47/check_glue.py` and `python3 -OB green47/check_roots.py`
 ## Joint follow-up
 
 [Local centre obstruction](centre.md) · [Two root tests](sieve47.md) · [Explicit symmetric estimate](../erdos1204/gap.md).
+
+[Four moments](sieve47b.md) recover a common vertex from modular fits, including the singular odd-square case. Run `python3 -OB green47/check_four.py` for exact rational tests. The missing implication is from restricted supports to information about actual multiplicities.

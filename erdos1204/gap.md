@@ -47,4 +47,4 @@ Here S(w)>1 and the coefficient of T was first enlarged by replacing W with w. T
 
 ## Consequence
 
-For any admissible X, each X ∩ (t−X) is symmetric and admissible. At size (2+o(1)) H/log H, at least (5%−o(1)) of X must therefore be lost under every such intersection. See [the conditional examples](granville.md). No assumption on zeros was used in the bound.
+For any admissible X, each X ∩ (t−X) is symmetric and admissible. At size (2+o(1)) H/log H, at least (5%−o(1)) of X must therefore be lost under every such intersection. See [the historical conditional argument and source correction](granville.md). No assumption on zeros was used in the bound.

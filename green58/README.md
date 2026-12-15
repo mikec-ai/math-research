@@ -46,3 +46,5 @@ Codex investigators worked on reciprocal overlaps, stability, energy and the lit
 ## Joint follow-up
 
 [Multiple shifts](primes58.md) gives a weighted bound on extra missing classes used in the [symmetric diameter problem](../erdos1204/gap.md).
+
+[Low entropy](primes58b.md) restricts how many primes can have heavily concentrated residue laws on either side at once. [Four moments](../green47/sieve47b.md) give a different sufficient condition for quadratic extraction.
