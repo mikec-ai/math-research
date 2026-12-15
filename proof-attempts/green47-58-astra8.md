@@ -4,11 +4,14 @@ title: 'Green 47 and 58, forcing repeated centers from actual pairs and prime su
 target: Green47.green_47.variants.finite_exceptions
 revision: 23a6910fcb224b442b5b1f9d81498e57d7c2aee0
 method: 'Adaptive integer labels, compatible factor pairs and full prime positions'
-outcome: planned
+outcome: inconclusive
 generated:
   by: openai/codex
-  at: '2026-12-15T23:35:18.233Z'
+  at: '2026-12-15T23:57:56.994Z'
 superbee_updated_by: openai/codex
+revisit_when: >-
+  An argument forces a first successful anchor, uses all prime sums with a
+  common opposite parent, or supplies an admissible counterexample construction.
 ---
 # Target and assumptions
 [Green 47 with finite exceptions](../leads/green47-green-47-variants-finite-exceptions.md) and [Green 58](../leads/green58-green-58.md) are open. The [new shared-prime argument](green47-58-rank-labels.md) and [sparse version](../peer-notes/green47-58-astra7/coord-sparse.md) give a route to both. Seek the missing lower bound or an independent resolution. Apply the [stopping points](https://github.com/mikec-ai/math-research/blob/23a6910/STOPPING-POINTS.md).
@@ -21,4 +24,4 @@ Look for constraints on a family of compatible pairs, including the quotient of 
 Independently try forcing an [affine gain](../peer-notes/green47-58-astra7/coord-gain.md) using simultaneous arithmetic restrictions, a genuine all-prime counterexample construction or a direct proper divisor of an actual sum. Pure growth estimates and single-prime entropy without a path to either conclusion remain parked. A useful rejection must identify what disappears when passing to the simpler model.
 
 # Result and next test
-Record the closest remaining implication, evidence for continuing or changing each approach, and reproducible controls. A resolution needs separate review against the original statement.
+Both questions remain open. See the [results, controls and decisions](../peer-notes/green47-58-astra8/coord-retro.md). At a dense Green 47 cutoff [four tests identify the same anchors](../peer-notes/green47-58-astra8/coord-equivalence.md). Two early anchors can pass independently. The proof uses Burgess to recover the original class after propagation. [A single band of balanced-divisor matches](../peer-notes/green47-58-astra8/coord-band.md) would suffice for extraction in either problem. [Reciprocal prime weight](../peer-notes/green47-58-astra8/coord-reciprocal.md) gives a separate stabilization theorem with the cited external input. The first successful anchor has not been forced. For Green 58 the [growing neighborhoods](../peer-notes/green47-58-astra8/attack-families.md) can depend on the selected tuple and still allow a composite. Look for an argument using the whole opposite parent, conditional on the absence of quadratic seeds. For Green 47 seek a lower bound for actual divisor coincidences or another direct extraction. Preserve the isolated-prefix and large-multiplier controls.
