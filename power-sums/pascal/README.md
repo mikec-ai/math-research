@@ -1,4 +1,8 @@
-# Balanced equal sums in Pascal rows
+# Pascal-row pair sums
+
+[All rows through span eight](spans.md) gives a complete classification for those spans. Run `python3 -B verify_spans.py` here using the standard library. [Unequal endpoint gaps](unequal.md) includes the wider one-sided exclusion through span 96. The unrestricted OEIS question remains open in this work.
+
+## Balanced equal sums in Pascal rows
 
 [OEIS A394957](https://oeis.org/A394957) asks which rows admit a repeated unordered pair sum among their distinct coefficients. This partial result concerns equal endpoint gaps. Neither the whole conjecture nor priority is claimed. The proofs are mathematical drafts with a reproducible computer-assisted exclusion, without Lean verification.
 

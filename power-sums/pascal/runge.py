@@ -13,7 +13,7 @@ def scaled(p,m):
     return sum(v*s**(m-i-j)*z**j for (i,j),v in S.Poly(p,X,Y).terms())
 
 
-def cutoff(d,a,c):
+def cutoff(d,a,c, *, certificate=False):
     if not (a>c>=1 and a+c<=d):
         raise ValueError('require a>c>=1 and a+c<=d')
     def fall(x,k):
@@ -83,7 +83,12 @@ def cutoff(d,a,c):
     # by the geometric series. Round each root upward using integers.
     root_bound=2*max((1+S.integer_nthroot(int(S.ceiling(abs(v/R.LC()))),i)[0]
                       for i,v in enumerate(R.all_coeffs()[1:],1)),default=0)
-    return int(S.ceiling(max(bound,root_bound)))
+    N=int(S.ceiling(max(bound,root_bound)))
+    if certificate:
+        V=S.expand(rem.as_expr()/s**(D+1))
+        A,B,r=S.gcdex(f.subs(s,0),V.subs(s,0),z)
+        return N,D,int(1/eps),lam,b,h,A,B,r
+    return N
 
 
 if __name__=='__main__':
