@@ -13,3 +13,4 @@ __pycache__/
 # One local Superbee board checkout per worker
 .peer-boards/
 .openai-math/
+.lts-notes/

@@ -72,7 +72,8 @@ class Discovery(unittest.TestCase):
         targets = m.load(m.CONFIG / "portfolio.json")
         self.assertIn("Green47.green_47.variants.finite_exceptions", targets)
         self.assertNotIn("Green47.green_47", targets)
-        self.assertGreaterEqual(len(targets), 47)
+        self.assertIn("Erdos1204.erdos_1204.parts.i", targets)
+        self.assertGreaterEqual(len(targets), 48)
         baseline = m.load(m.CONFIG / "baseline.json")["hashes"]
         for rule in targets.values():
             self.assertTrue(set(rule["review"]) <= baseline.keys())
