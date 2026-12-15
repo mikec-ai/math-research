@@ -20,14 +20,14 @@ We took [R3.H4.R1.H2](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2),
 
 ### Short differences
 
-[The one-third test](short-window.md) gives a Lean-checked equivalence to H2. [The quantitative estimate](short-mass.md) and [random lift deletion argument](resilience.md) are written arguments under review. The new Lean replay uses 4.19.0 only.
+[The one-third test](short-window.md) gives a Lean-checked equivalence to H2. [The quantitative estimate](short-mass.md) and [random lift deletion argument](resilience.md) are written arguments under review. The new Lean replay uses 4.19.0 only. [One third remains sharp](third-sharp.md) at cubic scale under both outside inequalities, in an example below the conjectured maximum.
 
 The [residue proof](residue.md) formalizes the signed window bound and rules out a proposed construction with 31 letters in a single class modulo 15. A [different construction](lift-r4.md) of size $\lfloor1.01p\rfloor$ survives both outside bounds and every actual gap through $\lfloor p^2/16\rfloor$, with a prescribed growing list of protected gaps. It has collisions beyond that window.
 
 ### Which assumptions matter?
 
 * [The outside counts alone](outside.md) give the same sharp relaxed factor of about 1.51546 even if pair sums can repeat. The [graph argument](tail-r4.md) bounds how much mass can hide on the remaining shifts.
-* Assuming a sequence attains that factor under the full hypotheses, [an analytic estimate](process-r4.md) singles out a coefficient in a Fourier test of the displacement slack. A [rational certificate](packing-r4.md) narrows a conditional spectral mass to $(0.1008,0.3108)$. Both depend on the December preprint. Neither rules out equality.
+* Assuming a sequence attains that factor under the full hypotheses, [an analytic estimate](process-r4.md) singles out a coefficient in a Fourier test of the displacement slack. A [rational certificate](packing-r4.md) narrows a conditional spectral mass to $(0.1008,0.3108)$. Both depend on the December preprint. Neither rules out equality. A [proposed exact identity](poles.md) turns the latter estimate into an interval for the expected pole count, with two periodic controls.
 
 ### Starting point
 

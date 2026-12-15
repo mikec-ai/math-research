@@ -53,6 +53,8 @@ n=4..64, 766465 unordered triples, all saturated, 30 drift equalities
 p=257, L=3, n=108, t=2, Q=152, guaranteed 144
 p=257, L=5, n=60, t=6, Q=96, guaranteed 96
 p=509, L=8, n=32, t=2, Q=56, guaranteed 56
+Running fractional.py
+Five triangular profiles satisfy the fractional gates. None permits an integral mask.
 Running joint.py
 3994 sets, positive shifts allowed by drift 102136, plus parity 60624
 Retained by the multiple test 12594, attained 1670
@@ -67,10 +69,12 @@ Running outside.py
 637 sets, 42 non-Sidon sets passing the outside cap, and a periodic obstruction checked
 Running packing_r4.py
 310 witness and resolution choices checked by direct integration
-energy, y0, L0, residual squared 0.5746422457303891 0.5959573100266257 0.21884680670638598 0.0017776126788699334
+energy, y0, L0, residual squared 0.5746422457303891 0.5959573100266257 0.218846806706386 0.0017776126788699338
 Certified range for the conditional atom mass: 0.1008 < p < 0.3108
 Running peer.py
 p=7: 119 sums before correction, 120 modulo 400 after. Signed excess 360 for n=10, 210 for n=9.
+Running poles.py
+Two periodic residual checks. Full-band p=c=1/2, narrower p=2/5 but c=0.
 Running process_r4.py
 177 B3 coefficient checks, 51 repeated-gap controls, one exterior example and two perturbations passed
 Running resilience.py
@@ -116,9 +120,14 @@ Three pairings and bounds (1)–(6) checked on 1024 symmetric sets in [-10,10].
 Matrix control (subset, shifts, forced pairs): (9, 9, 52)
 Bounded-cap control (m, h, T, S, E): (1561, 4, 123241, 11927761, 20939881)
 Period control: even subgroup of Z/40Z violates (2) at h=1.
+Running third_sharp.py
+p=29, first excess=8125 of span 24375, outside peak=12
+p=31, first excess=9930 of span 29790, outside peak=12
+p=37, first excess=16880 of span 50640, outside peak=12
+p=41, first excess=22970 of span 68910, outside peak=12
 Running windows.py
 29566 signed sliding-window checks
-Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonMoment.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]

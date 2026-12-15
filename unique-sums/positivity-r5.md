@@ -66,3 +66,14 @@ $$
 m^3-4m^2+6m-3\le4\sum_{t=1}^K H(t)
 $$
 by summing the displacement bound and dividing by $m$. The left side is strictly increasing and fails the test already at $m=n+1$ in each example. These certificates allow spreading slack over every nonzero shift. They do not prescribe the locations of differences.
+
+## Fractional membership does not repair the bound
+
+Consider [Fable's follow-up](https://github.com/mikec-ai/math-research/blob/e8a2e4b593a34a92efaa401b673520156d9bcc09/peer-notes/us-spectrum-r5/fable-963a345e10cd.md) with continuous membership $m(t)\in[0,1]$ supported on $0<|t|\le N$, total $n^2-n$, and $(4n-4)m(t)\le Q(t)$ along with the upper caps allowing slack proportional to $m$. The same triangle above remains feasible with **zero** upper slack. Take
+
+$$
+ S=\sum_{0<|t|\le N} Q(t)=a(3N-1)/2,\qquad
+ m(t)=\frac{(n^2-n)Q(t)}{S}\mathbf1_{0<|t|\le N}.
+$$
+
+Here $S\sim3n^4/4$, hence $m(t)=O(1/n)$ and $S>(4n-4)(n^2-n)$ eventually. This gives the lower bound and all membership requirements. The original upper bound still applies if its total slack budget is retained. In contrast **no integral mask** can work on this example, since $Q(t)<4n-4$ at every nonzero shift. This isolates the need to preserve actual difference membership or its coupling to the convolution root. It gives no assurance that integrality suffices. Run `python3 -B unique-sums/tests/fractional.py` for five exact rational controls.

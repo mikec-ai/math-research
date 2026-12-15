@@ -19,8 +19,8 @@ There is **no pair uniqueness assumption**, no bound at zero or at any other ele
 **Claim.** Under (1),
 
 $$
-\sum_{t\in X}Q(t)=O(n^{15/4}\log n),\qquad
-\frac{n^3}{N}\le\frac2\kappa+O(n^{-1/8}\sqrt{\log n}). \tag{2}
+\sum_{t\in X}Q(t)=O(n^{15/4}\sqrt{\log n}),\qquad
+\frac{n^3}{N}\le\frac2\kappa+O(n^{-1/8}(\log n)^{1/4}). \tag{2}
 $$
 
 If $B$ is Sidon the respective bounds improve to $O(n^{7/2})$ and $2/\kappa+O(n^{-1/4})$. Along $N=p^3$, $p$ prime, the largest $n/p$ under (1) tends to $(2/\kappa)^{1/3}\approx1.51546$. The lower bound follows from the [cyclic construction](sidon-control.md) even with the geometric normalization imposed. For (1) alone its profile estimate needs only $h(x)\le h(0)$ by Cauchy–Schwarz. The separate triple peak estimate is unnecessary.
@@ -29,33 +29,38 @@ H2 asks for **one** in place of $1.51546$ under additional hypotheses. This resu
 
 ## Why large difference multiplicities cannot carry much mass
 
-Put $h=2n-2$. For a threshold $K>0$ write $H=\{t\ne0:w(t)\ge K\}$ and $\delta=n^{-2}\sum_{t\in H}w(t)$. We claim
+Put $h=2n-2$, and write $w_*(t)=w(t)$ for $t\ne0$ with $w_*(0)=0$. We claim
 
 $$
-\delta K\le\sqrt{8h}. \tag{3}
+d=\frac1{n^2}\sum_t w_*(t)^2\le\sqrt{8h}. \tag{3}
 $$
 
-The case $\delta=0$ is immediate. For nonempty $U\subseteq B$ let $e_H(U)$ count ordered pairs in $U^2$ with difference in $H$. Choose a nonempty $S\subseteq B$ maximizing
+For nonempty $U\subseteq B$ let $e_*(U)=\sum_{a,c\in U}w_*(a-c)$. Choose a nonempty $S\subseteq B$ maximizing
 
 $$
-D=\frac{e_H(S)}{|S|}-\frac{\delta}{2}|S|.
+D=\frac{e_*(S)}{|S|}-\frac{d}{2}|S|.
 $$
 
-Testing $B$ gives $D\ge\delta n/2$. Writing $s=|S|$, we have $s\ge\delta n/2$ and $e_H(S)\ge\delta^2 n^2/4$. Every partition $S=A\sqcup C$ satisfies
+Testing $B$ gives $D\ge dn/2$. Writing $s=|S|$, every partition $S=A\sqcup C$ satisfies
 
 $$
-\#\{(a,c)\in A\times C:a-c\in H\}\ \ge\ \delta |A||C|/2.
+\sum_{a\in A,c\in C} w_*(a-c)\ge d |A||C|/2.
 $$
 
-Indeed subtract $e_H(A)+e_H(C)\le Ds+(\delta/2)(|A|^2+|C|^2)$ from $e_H(S)=Ds+(\delta/2)s^2$ and divide by two. Since $|H|\le\delta n^2/K$, some $t\in H$ has at least $\delta K/4$ representations as a difference in $S$.
+Indeed subtract $e_*(A)+e_*(C)\le Ds+(d/2)(|A|^2+|C|^2)$ from $e_*(S)=Ds+(d/2)s^2$ and divide by two. Let $r_S$ count ordered differences in $S$ and let $b=\max_{t\ne0}r_S(t)$. Cauchy–Schwarz gives
 
-Choose $z$ with $z-S\subseteq X$ but $z+t-S\not\subseteq X$. Such a $z$ exists since every $z\in B$ satisfies the first inclusion and the set of all such $z$ is finite, while $t\ne0$. Put
+$$
+dns/2 \le e_*(S)=\sum_{t\ne0} w(t)r_S(t)
+\le n\sqrt d\left(\sum_{t\ne0}r_S(t)^2\right)^{1/2}\le n\sqrt d\,s\sqrt b.
+$$
+
+Thus $b\ge d/4$. Choose a nonzero $t$ attaining $b$, then choose $z$ with $z-S\subseteq X$ but $z+t-S\not\subseteq X$. Such a $z$ exists since every $z\in B$ satisfies the first inclusion and the set of all such $z$ is finite. Put
 
 $$
 A=\{a\in S:z+t-a\in X\},\qquad C=S\setminus A.
 $$
 
-Each $a\in S$ with $a-t\in S$ lies in $A$, so $|A|\ge\delta K/4$ and $C$ is nonempty. For each $c\in C$, the shift $y=z+t-c$ lies outside $X$. Any $a\in A$ with $a-c\in H$ contributes at least $K$ to $Q(y)$ through $w(z+t-a)w(a-c)$. These contributions use distinct summation indices. Thus there are at most $h/K$ such $a$ for each $c$. The cut inequality gives $\delta |A|/2\le h/K$, proving (3).
+Each $a\in S$ with $a-t\in S$ lies in $A$, so $|A|\ge b$ and $C$ is nonempty. For each $c\in C$, the shift $y=z+t-c$ lies outside $X$. The distinct terms $w(z+t-a)w(a-c)$ in $Q(y)$ show that $\sum_{a\in A} w_*(a-c)\le h$. The cut inequality gives $d |A|/2\le h$, proving (3). In particular, at any threshold $K>0$ the fraction of ordered pairs with a nonzero difference of multiplicity at least $K$ is at most $\sqrt{8h}/K$.
 
 This step uses finiteness and the absence of nonzero periods in the integers. A finite subgroup in a cyclic group would pass (1) and could have every row on its differences.
 
@@ -78,19 +83,19 @@ $n^{7/2}\sqrt J\min(1,\sqrt n/K)\le n^{15/4}$, and the third costs $O(n^{15/4})$
 
 ### Sharpening the exponent
 
-For the stronger rate in (2), use (6) and (7) of the [graph proof](tail-r4.md). A vertex outside $X$ has at most $h/J$ neighbors in the class $V$, since each would contribute at least $J$ to its $Q$ count. Hence a clique in $V$ has size $O(n^{3/2}J^{-1/2}\log n)$. Equation (6) requires a clique bound only inside $V$, so in (4) we can replace $n^{4/3}$ by $n^{3/2}J^{-1/2}\log n$. This absorbs the $h$ term since $J\le n$.
+For the stronger rate in (2), use (6) and (7) of the [graph proof](tail-r4.md). A vertex outside $X$ has at most $h/J$ neighbors in the class $V$, since each would contribute at least $J$ to its $Q$ count. Hence a clique in $V$ has size $O(n^{3/2}J^{-1/2}\sqrt{\log n})$. Equation (6) requires a clique bound only inside $V$, so in (4) we can replace $n^{4/3}$ by $n^{3/2}J^{-1/2}\sqrt{\log n}$. This absorbs the $h$ term since $J\le n$.
 
 After multiplication by $4KJ$, the first two terms now cost at most a constant times
 
 $$
- n^{7/2}\log n\,\sqrt J\min(1,\sqrt n/K).
+ n^{7/2}\sqrt{\log n}\,\sqrt J\min(1,\sqrt n/K).
 $$
 
-The sum of $\sqrt J$ over dyadic $J\le K$ is $O(\sqrt K)$. Summing $\sqrt K\min(1,\sqrt n/K)$ over dyadic $K$ gives $O(n^{1/4})$ by splitting at $\sqrt n$. For the last term retain the actual $v$ and use $K\sqrt{nu}=O(n^{7/4})$. For each fixed $K$, the sum of $Jv$ over classes is at most $n^2$. Summing over the $O(\log n)$ possible $K$ proves (2)'s mass bound. The earlier weaker bound suffices for the leading constant independently of the matrix argument in (7).
+The sum of $\sqrt J$ over dyadic $J\le K$ is $O(\sqrt K)$. Summing $\sqrt K\min(1,\sqrt n/K)$ over dyadic $K$ gives $O(n^{1/4})$ by splitting at $\sqrt n$. For the last term sum $Jv$ over all $J$ first to get at most $n^2$. Writing $u_K$ for the size of class $K$, (3) gives $\sum_K K^2u_K\le n^2d=O(n^{5/2})$. Hence $\sum_K K\sqrt{u_K}=O(n^{5/4}\sqrt{\log n})$ by Cauchy–Schwarz. Multiplying by $n^{5/2}$ gives the claimed bound. The earlier weaker bound suffices for the leading constant independently of the matrix argument in (7).
 
 ## Smoothing and sharpness
 
-Write $\eta=n^{-1/8}\sqrt{\log n}$ in general or $\eta=n^{-1/4}$ in the Sidon case, so the mass on $X$ is $O(n^4\eta^2)$. Take the positive integer $R=\lceil N\eta\rceil$. Smooth the uniform probability on $B$ by the uniform density on $[0,R]$. Its autocorrelation is $n^{-2}\sum_t w(t)\rho_R(\,\cdot-t)$ with $\rho_R(x)=(R-|x|)_+/R^2$. Put $J_R=\rho_R*\rho_R$. Then $0\le J_R\le1/R$ and $\sum_{j\in\mathbb Z}J_R(j)=1$, since integer translates of $\rho_R$ sum to one. Squaring the norm and using (1) gives
+Write $\eta=n^{-1/8}(\log n)^{1/4}$ in general or $\eta=n^{-1/4}$ in the Sidon case, so the mass on $X$ is $O(n^4\eta^2)$. Take the positive integer $R=\lceil N\eta\rceil$. Smooth the uniform probability on $B$ by the uniform density on $[0,R]$. Its autocorrelation is $n^{-2}\sum_t w(t)\rho_R(\,\cdot-t)$ with $\rho_R(x)=(R-|x|)_+/R^2$. Put $J_R=\rho_R*\rho_R$. Then $0\le J_R\le1/R$ and $\sum_{j\in\mathbb Z}J_R(j)=1$, since integer translates of $\rho_R$ sum to one. Squaring the norm and using (1) gives
 
 $$
 \frac{\kappa}{N+R}\le\frac1{n^4}\sum_t Q(t)J_R(t)
