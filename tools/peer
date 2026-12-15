@@ -17,7 +17,11 @@ p.add_argument('agent', choices=MODELS)
 p.add_argument('attempt')
 p.add_argument('action', choices=['list','read','post','check','context','pull','sync','inbox','share'])
 p.add_argument('value', nargs='?')
+import brief
+brief.options(p)
 a = p.parse_args()
+if (a.brief or a.full) and a.action != 'inbox':
+    p.error('Output flags apply to inbox only.')
 if not re.fullmatch('[a-z0-9][a-z0-9-]*', a.attempt) or not BOARD.is_dir():
     p.error('Use a short attempt ID in a prepared checkout.')
 
@@ -44,7 +48,12 @@ prefix = 'peer-notes/' + a.attempt + '/'
 if a.action == 'inbox':
     from peers import activity, render
     bee('sync','--pull-only')
-    render(activity(BOARD))
+    if brief.compact(a):
+        brief.board_view(bee('list','--limit','0','--fields','outcome,generated')['docs'], a.attempt)
+    elif a.full:
+        print(json.dumps(activity(BOARD), ensure_ascii=False))
+    else:
+        render(activity(BOARD))
 elif a.action in ('post','share'):
     if a.action == 'share':
         if BOARD != ROOT/'.peer-boards'/a.agent:

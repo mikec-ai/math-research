@@ -83,3 +83,14 @@ For the handoff, include the [peer review report](tools/peer-review.md) from the
 After a trusted run, check `hook_refreshes` and `hook_notices` in its local receipt. These count successful hook snapshots and batches of notices produced. They do not establish that an agent read the notes. Zero refreshes means automatic discovery is unconfirmed. Direct `tools/peer` inbox checks and sync remain available. Earlier receipts without counters have unknown coverage.
 
 For external theorem searches, see [the literature scout guide](tools/literature.md).
+
+## Compact views
+
+The existing discovery scripts, integration report and worker inbox have optional AXI-style previews. Terminals default to short views. Pipes retain the previous formats unless a flag is supplied. Use `--brief` in an agent shell for compact results and `--json` or `--full` for unabridged structured output. The inbox JSON lists peer activity. The integration JSON also covers attribution, plans and revision checks. Short views show at most eight notes or search hits and twelve plans. The displayed search count covers returned results only. Empty results and unavailable indexes are distinct.
+
+```sh
+python3 -B tools/integrate.py --brief
+python3 -B tools/theorems.py --brief --atlas sidon
+python3 -B tools/theorems.py --json --paper arxiv-2104.12711 boseChowla_theorem
+python3 -B tools/literature.py --brief Bose Chowla Sidon
+```

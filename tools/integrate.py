@@ -1,5 +1,6 @@
 """Read-only campaign briefing. Refresh with tools/refresh-board first."""
 import argparse
+import brief
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
@@ -64,4 +65,11 @@ def briefing(board):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dir', type=Path, default=ROOT/'.superbee')
-    print(json.dumps(briefing(p.parse_args().dir), indent=2, ensure_ascii=False))
+    brief.options(p)
+    args = p.parse_args()
+    if brief.compact(args):
+        rows = json.loads(subprocess.check_output(['superbee','list','--dir',str(args.dir),
+            '--limit','0','--fields','outcome,generated','--json']))['docs']
+        brief.board_view(rows)
+    else:
+        print(json.dumps(briefing(args.dir), indent=2, ensure_ascii=False))

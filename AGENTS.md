@@ -14,3 +14,5 @@ You can pursue your own approach, follow a peer's lead, or try an independent de
 - A useful Superbee contribution can be as small as a theorem link plus the assumption that fits or fails. Workers with publishing access can link it directly to an attempt or peer finding. Others can include it in their report. Independent exploration can continue while a connection gets checked.
 
 [Examples, Lean versions and replay options](tools/literature.md) · [Direct board access](DELEGATION.md)
+
+For a quick look at the local board, `python3 -B tools/integrate.py --brief` shows open plans and recent notes. A worker can refresh its assigned board with `tools/peer AGENT ATTEMPT inbox --brief`. Discovery and briefing commands also accept `--json` or `--full` for the complete output, including fields omitted from short previews. Full theorem signatures and source records are available whenever a detail matters.

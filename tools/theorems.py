@@ -1,5 +1,6 @@
 """Find local audited names and external paper candidates. Never executes Lean."""
 import argparse
+import brief
 import hashlib
 import json
 from pathlib import Path
@@ -80,13 +81,14 @@ def main():
     group.add_argument('--catalog', type=Path, help='JSON or JSONL from the public Atlas')
     group.add_argument('--atlas', action='store_true', help='fetch public catalog, no search terms sent')
     group.add_argument('--paper', metavar='SLUG', help='inspect Atlas declarations for one catalog ID')
-    args = p.parse_args()
+    brief.options(p)
+    args = p.parse_intermixed_args()
     if args.paper:
         try:
             result = declarations(args.paper, args.terms)
         except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError, ZeroDivisionError):
             p.error('Atlas entry unavailable. Use the exact catalog slug or inspect the paper repository.')
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        brief.results(result, args)
         return
     if not args.terms:
         p.error('Provide search terms or --paper SLUG.')
@@ -100,7 +102,7 @@ def main():
         result['catalog_sha256'] = hashlib.sha256(data).hexdigest()
         rows.extend(papers(data))
     result['matches'] = [r for r in rows if matches(r,args.terms)]
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    brief.results(result, args)
 
 
 if __name__ == '__main__':

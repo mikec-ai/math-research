@@ -1,5 +1,6 @@
 """Look up public mathematical terms in arXiv and Crossref. No model or credentials."""
 import argparse
+import brief
 import json
 import subprocess
 import sys
@@ -43,7 +44,8 @@ def main():
     p.add_argument('terms', nargs='+', help='public search terms sent to the selected indexes')
     p.add_argument('--source', choices=('arxiv','crossref','both'), default='both')
     p.add_argument('--limit', type=int, default=5, help='results per index, 1 to 25')
-    args = p.parse_args()
+    brief.options(p)
+    args = p.parse_intermixed_args()
     if not 1 <= args.limit <= 25:
         p.error('Choose a limit from 1 to 25.')
     sources = ('arxiv','crossref') if args.source == 'both' else (args.source,)
@@ -53,8 +55,7 @@ def main():
             results.extend(lookup(source, ' '.join(args.terms), args.limit))
         except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError, ET.ParseError) as e:
             failures[source] = type(e).__name__
-    print(json.dumps(dict(status='bibliographic leads', matches=results, unavailable=failures),
-                     indent=2, ensure_ascii=False))
+    brief.results(dict(status='bibliographic leads', matches=results, unavailable=failures), args)
     return int(len(failures) == len(sources))
 
 
