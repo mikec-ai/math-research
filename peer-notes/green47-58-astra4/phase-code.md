@@ -3,7 +3,7 @@ type: Note
 title: Sharp Green 47 local-to-global exception count 2R minus popcount of R
 generated:
   by: openai/codex
-  at: '2026-12-15T21:49:52.351Z'
+  at: '2026-12-15T21:50:46.274Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/green47-58-astra4.md) · [prior](../green47-58-astra3/coord-retro.md) · [translation](../../connections/translated-bias.md) · [one-sided extraction](sources-audit.md) · [defect charging](../green47-58-astra2/review-defects.md) · [rough sieve](../green47-58-astra2/phase-rough.md) · phase · gpt-6.3-astra
@@ -74,6 +74,16 @@ Take 32R+6 fixed points of A, and pass to a subsequence on which the same six li
 For each fixed outsider y let n_y=d(my−h). In the finite elementary abelian group of square classes they generate, take all linear functionals to F₂. Their values on the ordered list (n_y) form a binary linear code of full support, since no n_y is a square. Every codeword occurs as the pattern of negative symbols at a positive density of primes. Indeed take a basis of the square classes. Its quadratic Dirichlet characters are independent, since a nonempty product corresponds to a nonsquare. The map from units modulo a common conductor to their sign patterns is therefore onto. Use the prime number theorem in these fixed progressions. Each pattern occurs in (W,Y] with positive limiting reciprocal weight. The exclusions above have weight o(1), so every word has weight ≤R.
 
 For a full-support binary code of maximum weight r choose a word v of weight r. Projection off its support leaves a full-support code on the remaining positions. Its maximum weight is ≤floor(r/2), since wt(u)+wt(u+v)=r+2 wt(projected u). Iteration proves the length bound F(R), including repeated square classes.
+
+### Quantization under a bounded average
+
+More generally keep the first two bands but suppose on the power band only that K_X=∑ E_p/p=O(1) at the tested scales. The same charge argument, with the extra discard above, gives some fixed bound on the number of outsiders. Freeze by choosing six more anchors than this bound. The resulting fixed class contains all but J points of A, for some finite J. Consequently on **all** sufficiently large tested scales this class has ≥X^(.5−o(1)) points, so the mismatch argument applies again, including scales off the freezing subsequence.
+
+Off primes of reciprocal weight o(1), the minimizing image agrees with the fixed class image and all J outsiders are distinct modulo p and prime to the relevant symbol moduli. Thus E_p is exactly the weight of the corresponding codeword. Each word occurs with limiting probability 1 divided by the code size under prime weights 1/p normalized on this band. The discarded primes do not affect any fixed moment since E_p≤J at all sufficiently large primes by using the fixed image itself. Every coordinate has mean 1/2, so
+
+    K_X = (J/2) log 499 + o(1).
+
+In particular the sharp F(R) conclusion still holds if the limsup normalized reciprocal weight of primes with E_p>R is strictly below 2^(−R−1). Indeed a word of weight ≥R+1 would force negative signs on some R+1 coordinates. These conditions are consistent and impose at most R+1 linear constraints, so their probability is at least 2^(−R−1).
 
 ### Sharpness and tests
 
