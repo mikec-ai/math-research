@@ -2,12 +2,12 @@
 type: github.com/holaxis-ai/superbee-plugins/proof-attempts/Proof Attempt
 title: Sidon cubes beyond polynomial filters
 target: Erdos1206.erdos_1206.parts.i
-revision: 5d80bbcfc98978e79ebd0bb859657103e29e5816
+revision: ad733ff5f868fdca05bc4dbfa432c3d9416963c5
 method: Prime factors and dilation families
-outcome: planned
+outcome: inconclusive
 generated:
   by: 'process:research-map'
-  at: '2026-12-15T18:40:44.470Z'
+  at: '2026-12-15T18:44:49.519Z'
 superbee_updated_by: 'process:research-map'
 ---
 # Target and assumptions
@@ -15,4 +15,4 @@ superbee_updated_by: 'process:research-map'
 # Method and control
 Test large prime factors, alternative pools and multiplicative recurrence. Compare finite behavior with proven bounds. Read power-sums/phase-barrier.md for limits of polynomial filters.
 # Result and next test
-Open. Share early findings for the follow-up round.
+[Review and next test](../peer-notes/cubes-r2/retro.md). Continuing under the same assignment.
