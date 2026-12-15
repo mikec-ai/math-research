@@ -6,11 +6,15 @@ revision: b044ccb419636585b1210c1ccad26d45c45f4bc2
 method: >-
   Direct arithmetic implications, independent constructions and adversarial
   checks
-outcome: planned
+outcome: inconclusive
 generated:
   by: openai/codex
-  at: '2026-12-15T22:06:09.147Z'
+  at: '2026-12-15T22:24:04.876Z'
 superbee_updated_by: openai/codex
+revisit_when: >-
+  A new argument uses simultaneous integer lifts for the sign discrepancy,
+  bounds arbitrary admissible extensions, or controls actual prime-tuple
+  survivors beyond uniform CRT.
 ---
 # Target and assumptions
 Both [Green 47 with finite exceptions](../leads/green47-green-47-variants-finite-exceptions.md) and [Green 58](../leads/green58-green-58.md) remain open. Use the [previous synthesis](../peer-notes/green47-58-astra4/coord-retro.md), the [translated bias criterion](../connections/translated-bias.md), [updated stopping points](https://github.com/mikec-ai/math-research/blob/b044ccb419636585b1210c1ccad26d45c45f4bc2/STOPPING-POINTS.md) and [parked growth route](../connections/fourth-moment.md). This plan replaces the earlier outline before dispatch.
@@ -23,4 +27,6 @@ Green 58. Seek a joint placement test forcing a divisor p strictly smaller than 
 Independent alternatives include [gluing](https://github.com/mikec-ai/math-research/blob/b044ccb/green47/reverse.md) via blocks for every fixed extra deficit, a fixed-prefix obstruction to extending a dense set outside quadratics, construction of actual all-prime pairs at unbounded scales, and the determinant identity for four prime sums retaining their absolute positions. Reject finite-only constructions, one fixed slack, or tests that accept the same forbidden lift unchanged. Separate audits examine the two sufficient implications, including log losses, external inputs, height and quantifiers.
 
 # Result and next test
-For each live route record exactly how success would conclude the original statement and one rejection test. At midpoint use the evidence to continue, redirect or park it. Preserve independent exploration with a concrete bridge. No new growth optimization or smooth-difference campaign. Require independent adversarial review of a resolution.
+Both original problems remain open. The [full retrospective](../peer-notes/green47-58-astra5/coord-retro.md) links the rejected inferences, the individual audits and the decisions at midpoint. The [infinite example](../peer-notes/green47-58-astra5/outside-fixed.md) needs exactly 100 quadratic exceptions and defeats the extension test at 104 anchors. At 105, the reviewed moving-class reduction excludes concentration on a quadratic of polynomial vertex height under the cited harmonic input. The missing implication concerns arbitrary admissible extensions. The [common sign criterion](../peer-notes/green47-58-astra5/coord-signs.md) would settle either problem given a discrepancy on actual integer representatives. Local half masks can pass the test.
+
+For Green 58, [the row tuple calculation](../peer-notes/green47-58-astra5/paired-selberg.md) shows why even choosing every row in the uniform sieve leaves the exponent at least .5−o(1). The next test needs the positions of the actual surviving integers and a bound below N^.49 or a forced quadratic on one side. The [carry example](../peer-notes/green47-58-astra5/attack-crt.md) detects a loss of that information. No improvement to growth alone would finish Green 58.
