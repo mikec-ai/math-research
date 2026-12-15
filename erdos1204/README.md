@@ -12,6 +12,8 @@
 
 [Rational choices of omitted classes](rational.md) give negligible savings for one center per block in a range of heights, and for short lists of smaller centers even with the assignment varying by prime. The argument counts coincidences both within and between centers. [Finite checks](../tests/test_prime_controls.py).
 
+[Crossing exponent ranges](rational.md#correlating-separate-exponent-bands-through-a-common-cofactor) with bounded lists of integer centers of size O(H) cannot give a first-order gain in the width of those ranges. Making the difference of two centers highly composite does not evade this estimate.
+
 ## Other tests
 
 **A deterministic implication.** If part (i) holds, [the least populated nonzero class at each prime](prime-deficit.md) must have small aggregate shortfall across prime moduli from √H to H^(2/3). A fixed positive shortfall in the stated normalization would disprove part (i) by adding semiprimes in complementary ranges. No such shortfall is known here. [Sparse changes sharing random shifts](sparse-shifts.md) cannot give an excess in expectation if the sum of the selected prime reciprocals is at most 1/10, even with arbitrary fixed omissions at small primes. [Finite replay](check_prime_deficit.py) checks the constructions and identities.

@@ -16,6 +16,10 @@ Park the [spectator argument](green47/residual.md). The first missing step is a 
 
 [A single infinite set](green47/isolated.md) passes every fixed power range at every sufficiently large dense scale, along with a prescribed countable list of subpower ranges. It has no fixed quadratic tail. A proof using local symmetry or a different center at each scale needs the full prime hypothesis somewhere. Check where it excludes this example. The failed primes have negligible weight for the log divisor count and nearly full reciprocal weight.
 
+## Counting factorizations from a single anchor
+
+[The divisor-pair test](green47/divisor-lines.md) needs at least m² N^.02 ordered collinear triples in nonaxis directions. For Green 47 two independent successes at fixed anchors suffice by [the finite dichotomy](green47/unique-class.md). For Green 58 one anchor in either parent would suffice. [Full prime rows and columns with many prime neighbors at every vertex](green58/dense-anchors.md) still fail both the triple and direction counts. A proof needs another input from the complete rectangle. For Green 47 an arbitrary choice of an old anchor could be exceptional. The open step is forcing enough triples or direction matches, even with freedom to choose the anchor.
+
 ## Determinants and the actual residues
 
 [Interpolation for Green 47](green47/interpolation.md) gives a denominator depending only on mask sizes. [Cauchy determinants for Green 58](green58/resultants.md) gain too little divisibility from unit sums or membership in allowed masks alone. Exact supports can force extra divisibility, already on the 2 by 2 example. Reopen with an estimate using normalized residues, exact counts or a restriction on the tuples over which smallness is required.

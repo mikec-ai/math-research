@@ -111,3 +111,44 @@ In particular suppose each prime takes its class arbitrarily from a list of at m
     max(t, |s|/H) ≤ (P/√H) H^(−ε).
 
 The fractions may differ between blocks. Each fraction satisfies the single-center condition after shrinking ε and each pair satisfies (2). Each denominator has O(1) prime divisors in the block. Removing these steps costs O((H/P+1)(log H)^(.5−η)), and removing the possible integer centers from all classes costs O(P (log H)^(.5−η)). Both are negligible. Sum the individual bounds and (3) over the list. The total savings per block are o(H/log H), so summing over O(log H) blocks still gives o(H). The endpoint restrictions in the overlap test only decrease the counts.
+
+## Correlating separate exponent bands through a common cofactor
+
+An alternative to the dyadic overlap construction is to try to force first-order savings between **different** exponent ranges. Can we achieve this by taking two integer centers whose difference has many divisors, so the cofactor indices in the two progressions share large common factors? For centers of size O(H) the answer is no.
+
+Take P,Q independently in [H^a/2,H^b] and distinct integers X,Y of absolute value ≤C H with fixed C. Count n in [1,H] together with primes p∈[P,2P), q∈[Q,2Q) satisfying
+
+    n≡X mod p,     n≡Y mod q.
+
+The count is O_{a,b,C}(H/(log H)²) **uniformly** in D=Y−X≠0. In particular two exponent intervals of width h inside [a,b] contribute at most O((h+1/log H)² H) after summing over the two lists of dyadic blocks. The centers can even vary by block pair. A bounded list per block gives the same order. For identical integer centers and distinct primes, only the center itself can occur since pq≫H^(2a), so remove those point incidences before counting savings. This rules out a first-order gain as h decreases. It leaves open a second-order comparison for fixed h.
+
+### Why engineering the common factors does not help
+
+Remove primes dividing D at cost O(H^(1−a)+1) distinct points per such prime if counting one side only. For the stated **triple** count, at each such point other than Y there are at most O(1) possible q since q divides n−Y. At Y itself there are O(Q) choices. Treat p and q symmetrically. Since D has O(1) prime divisors in the tested ranges, the total removed is O(H^(1−a)+H^b), negligible. This also disposes of n=X,Y and p=q.
+
+Write
+
+    n−X=i p,    n−Y=j q,    g=gcd(i,j),    r=i/g,    s=j/g,    d=D/g.
+
+Then g divides D and rp−sq=d. Since r,s are coprime and p,q do not divide D, gcd(rs,d)=1. For fixed i,j the real interval where n∈[1,H] and the two prime candidates are in their size ranges has length L_ij. The integer congruences for n give one progression of step |ij|/g. As above, both candidates are linear forms on this progression with two distinct roots modulo primes not dividing 2rsd, one root each. Applying the same upper sieve with cutoff H^ξ for 0<2ξ<2a−1 gives
+
+    ≪ (g L_ij/|ij|) F(r) F(s) F(d)/(log H)² + H^(2ξ+o(1)),
+    F(t)=|t|/φ(|t|).
+
+Here we keep the dependence on the excluded primes more precisely. For primes dividing rs, exactly **one** root remains, since the two forms have slopes of magnitudes |s| and |r| with no common factor and the constant form modulo the prime is nonzero by gcd(rs,d)=1. At a prime dividing d the two roots coincide, again leaving one. Thus the local density is 1/l instead of 2/l at odd primes l dividing rsd. In the Selberg denominator the unrestricted product is reduced there by a factor (l−2)/(l−1) compared with the two-root product. This is (1−1/l)(1−1/(l−1)²), so the extra loss over F is bounded by an absolute constant after multiplication. Omit 2 throughout. The same expected-log argument and squarefree remainder bound as above apply. There are O(H^(2−2a)) index pairs, so the sum of errors is negligible.
+
+Integrate the main terms over n. For fixed g the factor before the logarithms at each n is bounded by
+
+    F(d)/g · ∑_{r} F(r)/|r| · ∑_{s} F(s)/|s|,
+
+where r,s are nonzero, coprime to d, and their absolute values lie respectively between R and 2R and between S and 2S, with R=|n−X|/(2gP), S=|n−Y|/(2gQ). In this bound we dropped the mutual coprimality constraint on r,s after sieving. Crude bounds for the two sums are O(log log H). Take 0<η<(1−b)/3. The terms g>H^η cost o(1) in this integrand by the divisor bound on D. The two intervals |n−X|≤H^(1−η) or |n−Y|≤H^(1−η) contribute o(H) to the integral by the same crude bounds.
+
+Elsewhere for g≤H^η we have R,S≫H^(1−b−2η). For all positive R in that range,
+
+    ∑_{R≤r≤2R, gcd(r,d)=1} F(r) ≪ R φ(|d|)/|d| + H^o(1).
+
+Indeed expand F(r)=∑_{l|r} μ²(l)/φ(l), then count multiples with gcd(r,d)=1 for each l coprime to d. The main term uses ∑ 1/(l φ(l))<∞ and the error is O(τ(|d|) ∑_{l≤2R} 1/φ(l))=H^o(1). The same applies to s. Thus each reciprocal sum is O(1/F(d)). The remaining factor sums exactly to
+
+    ∑_{g | |D|} 1/(g F(D/g)) = (1/|D|) ∑_{d | |D|} φ(d) = 1.
+
+This proves the uniform estimate. The finite [cofactor checks](../tests/test_prime_controls.py) verify the congruences, root counts and the exact cancellation. For unrestricted assignments the centers need not be small or chosen from a bounded list.

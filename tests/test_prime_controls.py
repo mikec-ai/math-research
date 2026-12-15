@@ -130,3 +130,72 @@ class PrimeTests(TestCase):
                         kinds.add('other')
                     self.assertEqual(t*(h+t*t)-s*(h+s*s), u*(h+t*t+t*s+s*s))
         self.assertEqual(kinds, {'left', 'right', 'other'})
+
+    def test_two_center_cofactors(self):
+        for gap in range(1, 180):
+            weight = F()
+            for g in range(1, gap+1):
+                if gap % g == 0:
+                    d = gap//g
+                    phi = sum(gcd(r, d) == 1 for r in range(1, d+1))
+                    weight += F(phi, g*d)
+            self.assertEqual(weight, 1)
+        cases = set()
+        for r, s, p0, q0 in product(range(1, 10), range(1, 10), (11, 13), (17, 23)):
+            d = r*p0-s*q0
+            if not d or gcd(r, s) != 1 or gcd(r*s, d) != 1:
+                continue
+            for prime in (3, 5, 7, 11):
+                zeros = sum((p0+s*j)*(q0+r*j) % prime == 0 for j in range(prime))
+                self.assertEqual(zeros, 1 if r*s*d % prime == 0 else 2)
+                cases.add((r % prime == 0, s % prime == 0, d % prime == 0))
+                if r*s*d % prime == 0:
+                    self.assertEqual(F(prime-2, prime-1),
+                                     F(prime-1, prime)*(1-F(1, (prime-1)**2)))
+        self.assertEqual(len(cases), 4)
+
+    def test_outsider_mass(self):
+        # Repetitions in the outsider residues must be counted by mass.
+        for p in (5, 7, 11, 13, 17):
+            for h, e, length in product((-3, 1, 8), (-2, 1, 3), range(1, p)):
+                full = {(h+e*j*j) % p for j in range(p)}
+                roots = range(length)
+                used = {(h+e*j*j) % p for j in roots}
+                room = len(full-used)
+                other = [a for a in range(p) if a not in full][:room]
+                xs = other+[a+p for a in other[::2]]+[h+e*p*p]
+                counts = Counter(x % p for x in xs)
+                self.assertLessEqual(len(set(counts) | used), (p+1)//2)
+                negative = sum(legendre(e*(x-h), p) == -1 for x in xs)
+                self.assertEqual(negative, sum(n for u, n in counts.items() if u not in full))
+                self.assertLessEqual(negative**2, (p-length)*sum(n*n for n in counts.values()))
+
+    def test_rough_character_truncation(self):
+        primes = (2, 3, 5, 7, 11, 13)
+        nmax = 2500
+        for char in (lambda n: 1, lambda n: legendre(n, 17),
+                     lambda n: (0 if n % 2 == 0 else (-1)**((n*n-1)//8))*legendre(n, 5)):
+            exact = sum(char(n) for n in range(1, nmax+1) if gcd(n, prod(primes)) == 1)
+            truncated = 0
+            for order in range(len(primes)+1):
+                for subset in combinations(primes, order):
+                    d = prod(subset)
+                    truncated += (-1)**order*char(d)*sum(char(n) for n in range(1, nmax//d+1))
+                error = sum(nmax//prod(t) for t in combinations(primes, order+1))
+                self.assertLessEqual(abs(truncated-exact), error)
+
+    def test_lines(self):
+        from green47.check_divisor_lines import check_anchors, check_graphs, check_grids
+        self.assertEqual((check_grids(), check_anchors(), check_graphs()), (48, 8, 511))
+
+    def test_opposite_image_collision_budget(self):
+        for p in (5, 7, 11, 13, 17):
+            e = next(v for v in range(2, p) if legendre(v, p) == -1)
+            for i, j in product(range(1, p+1), repeat=2):
+                dense = {t*t % p for t in range(i)}
+                other = Counter(e*t*t % p for t in range(j))
+                if len(dense | set(other)) > (p+1)//2:
+                    continue
+                self.assertEqual(dense & set(other), {0})
+                self.assertLessEqual(len(other), p-i+1)
+                self.assertLessEqual(j*j, (p-i+1)*sum(n*n for n in other.values()))
