@@ -50,3 +50,19 @@ At the center, multiplication by Lᵢ sends these coordinates to (Lᵢ/A)t₀ an
 ## Provenance
 
 The construction investigator supplied the clustered identity and the normalization argument for moving tests. The coordinator developed the varying-coefficient lattice split and the general criterion. The analytic input is the cited quantitative Weyl theorem. The computational checks exercise the identity only. The argument is not Lean-verified.
+
+## An explicit range for growing moduli
+
+A shorter construction gives a bound even for a single residue class of a varying modulus Q. Fix 0<α<β≤1. For Q=o(N^(1/6)), every class in [αN,βN] needs Ω_{α,β}(N/Q⁶) deletions. This estimate has no uniform density consequence for Q tending to infinity.
+
+Choose v=CQ+1 and u=v+12Q with C a sufficiently large fixed integer. Write
+
+    F=(u⁴+u²v²+v⁴)/3,   G=Q²(u²−v²)/4,
+    A=u(F+G),             B=v(F−G),
+    x=Quv³,               y=Qvu³.
+
+The four roots A±x and B±y are integers congruent to 1 modulo Q. For F, substitute u=v+12Q before dividing by 3. Directly,
+
+    3(A²v²−B²u²)=12u²v²FG=Q²u²v²(u⁶−v⁶),
+
+so (A+x)³+(B−y)³=(A−x)³+(B+y)³ by subtraction. With e=Q/v the roots divided by v⁵ expand as 1+(36±1)e+O(e²) and 1+(24±1)e+O(e²). They are positive and distinct, with max/min bounded strictly below β/α uniformly for C large. Their maximum H is O_C(Q⁵). If L is the minimum, dilate by every m congruent to the target residue in [αN/L,βN/H]. The length is at least a fixed multiple of N/Q⁵. This gives Ω(N/Q⁶) multipliers, and deleting any one root hits at most four of them.
