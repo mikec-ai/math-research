@@ -5,7 +5,7 @@ title: >-
   finitely many points
 generated:
   by: openai/codex
-  at: '2026-12-15T20:25:24.292Z'
+  at: '2026-12-15T20:25:57.725Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/pascal-astra2.md) · [Earlier Pell controls](../pascal-astra1/counter-pell.md) · [Restricted rectangle](construct-restricted.md) · [Quadratic directions](counting-conic.md) · [Adjacent search](claude-adjacent-search.md) · [Growing d](inner-superexp.md)
@@ -47,7 +47,7 @@ For replay start $(U,V)=(2,0)$ for $e=-3$ or $(3,1)$ for $e=-4$, then iterate
 $$
  (U,V)\mapsto((7U+15V)/2,(3U+7V)/2).
 $$
-This preserves $U^2-5V^2=4$. In the first case $x=(U+3)/5,\ y=(V+x-3)/2$ and in the second $x=(U+7)/5,\ y=(V+x-5)/2$. Direct substitution proves the conics. Integrality follows from the first two terms and the recurrence $U_{i+2}=7U_{i+1}-U_i$ and likewise for V, or by parity and U modulo five. Both have $y/x\to(1+\sqrt5)/2$. On infinitely many returns to the second iterate modulo 1440 in both recurrences, y is fixed modulo 144. The first branch has $y\equiv14$, the second $y\equiv38$ there. Thus the 2,3 parts of B are bounded, and $\gcd(X,yB)^*\ge B^*\gg y^2$ after removing primes through 3. Integer replay at indices 0 through 199 gave 198 admissible examples in each branch, starting at rows $23,167,1154$ and $63,440,3024$ respectively. Both endpoints passed for 198 and 1 of them respectively. Every one failed some restricted tangent test.
+This preserves $U^2-5V^2=4$. In the first case $x=(U+3)/5,\ y=(V+x-3)/2$ and in the second $x=(U+7)/5,\ y=(V+x-5)/2$. Direct substitution proves the conics. Integrality follows from the first two terms and the recurrence $U_{i+2}=7U_{i+1}-U_i$ and likewise for V, or by parity and U modulo five. Both have $y/x\to(1+\sqrt5)/2$. On infinitely many returns to the second iterate modulo 2880 in both recurrences, y is fixed modulo 288. The first branch has $y\equiv14$, the second $y\equiv38$ there. This uses modulus 288 rather than the original 144 so that the 2-adic order of 16 is fixed. Thus the 2,3 parts of B are respectively 48 and 24, and $\gcd(X,yB)^*\ge B^*\gg y^2$ after removing primes through 3. Integer replay at indices 0 through 199 gave 198 admissible examples in each branch, starting at rows $23,167,1154$ and $63,440,3024$ respectively. Both endpoints passed for 198 and 1 of them respectively. Every one failed some restricted tangent test.
 
 ### Fixed larger spans
 
