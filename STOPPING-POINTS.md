@@ -12,6 +12,10 @@ Reopen with a new way to use the joint position of the two residue sets, or a me
 
 Park the [spectator argument](green47/residual.md). The first missing step is a lower bound on the Fourier mass in condition (G) for dense integer prefixes. Even granting that step, local approximations by characters of higher order at small primes need not give the translated Legendre bias on the larger primes used by [the extraction argument](green47/bias.md). A new route should address both gaps or bypass them. An example would be a direct way to produce that bias from half occupancy at the required scales.
 
+## A shared test for Green 47 and 58
+
+[The affine table test](green47/affine.md) rules out using the actual outputs of a dense Green 47 prefix as a universal strategy. Prime squares already fail it for every family of distinct affine maps. Auxiliary outputs chosen consistently across primes remain possible, but the proposed distinct short integer slopes fail even then. The missing step is to produce a compatible table of the required size from the original masks. A construction for the structural case can use slopes of order N^.5. A construction for a putative counterexample could instead contradict the short-slope obstruction directly.
+
 ## Erdős 1204(i)
 
 Park the [equality analysis](erdos1204/saturation.md). With cH/log H elements, the approximation used at c=2 leaves a discrepancy of 2−c at fixed 1<c<2. Excluding equality at 2 would leave that whole interval. Reopen with an estimate that works for every fixed c>1, or a reduction showing why one of those cases forces equality at 2.

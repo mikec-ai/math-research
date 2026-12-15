@@ -4,7 +4,9 @@
 
 **Green 58 remains open.** If A and B in [1,N] each have at least N^0.49 elements, must some a+b be composite for every sufficiently large N?
 
-**Current draft.** The [sharp cubic estimate](sharp-grid.md) and [variable prime products](optimized.md) give growth exponent .49(√13−2) ≈ .78672 and energy exponent .49(6−√13) ≈ 1.17328. The proof also locates the Fourier mass at equality. Replay the grid with `python3 -OB green58/check_grid.py`. Even maximum possible growth .98 would be compatible with the prime count.
+**Affine tables.** [An obstruction shared with Green 47](../green47/affine.md) excludes dense tables of N^(.245+o(1)) rows and as many inputs with distinct integer slopes bounded by N^α for fixed α<.49, even using auxiliary outputs avoiding the trimmed opposite parent at the tested primes. To finish by this route one would need to force such a table, or find a different incompatibility.
+
+**Earlier growth draft.** The [sharp cubic estimate](sharp-grid.md) and [variable prime products](optimized.md) give growth exponent .49(√13−2) ≈ .78672 and energy exponent .49(6−√13) ≈ 1.17328. The proof also locates the Fourier mass at equality. Replay the grid with `python3 -OB green58/check_grid.py`. Even maximum possible growth .98 would be compatible with the prime count.
 
 **Earlier calculation.** [Combining the teams’ arguments](products.md) suggests a sumset exponent of 469/600 ≈ .78167.
 
