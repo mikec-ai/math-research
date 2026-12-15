@@ -10,6 +10,7 @@ We took [R3.H4.R1.H2](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2),
 
 | What changed | Result and scope |
 |---|---|
+| Fourier tests | [Two sharp relaxation limits](positivity-r5.md) separate cyclic from full Fourier positivity. [Spectral obstructions](spectrum-r5.md) restrict a conditional equality process. H2 remains open. |
 | Exact task | [Excess.lean](lean/Excess.lean) proves the local H2 mirror equivalent to forcing a strict excess on the set’s own nonzero differences for every oversized normalized set. The upstream H1 implication is retained. |
 | Single test | [Energy.lean](lean/Energy.lean#L398) needs no separate pair uniqueness test. For every finite $B\subseteq\mathbb N$, unique triple sums are equivalent to $\sum_{t\in\Delta\setminus\{0\}} Q(t)\le(4n-4)\lvert\Delta\setminus\{0\}\rvert$. This is an equivalence. The size estimate still requires a proof. |
 | Large shifts | [A necessary multiple](joint.md) restricts the two highest counts to $O(n^{3/2})$ shifts at cubic scale. [Constructions](design.md) attain $2n-2$ for every $n\ge4$ at quartic scale, with displacement equality for odd sizes. [Compression tests](dense.md) show where a particular construction fails. |

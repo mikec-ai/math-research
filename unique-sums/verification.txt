@@ -67,7 +67,7 @@ Running outside.py
 637 sets, 42 non-Sidon sets passing the outside cap, and a periodic obstruction checked
 Running packing_r4.py
 310 witness and resolution choices checked by direct integration
-energy, y0, L0, residual squared 0.5746422457303891 0.5959573100266257 0.218846806706386 0.0017776126788699338
+energy, y0, L0, residual squared 0.5746422457303891 0.5959573100266257 0.21884680670638598 0.0017776126788699334
 Certified range for the conditional atom mass: 0.1008 < p < 0.3108
 Running peer.py
 p=7: 119 sums before correction, 120 modulo 400 after. Signed excess 360 for n=10, 210 for n=9.
@@ -104,6 +104,10 @@ Matched ten-letter control [0, 6, 47, 89, 124, 134, 139, 205, 236, 261]
 Running smoothing.py
 558 sets, 13392 checks, 7280 failures without correction, 0 failures with full lattice
 236 sets, 4956 checks, 1974 failures without correction, 3304 failures with full lattice
+Running spectrum.py
+R5 tent, smoothing, shared slack and spectral partition checks passed.
+R5 cyclic triangle decomposition passed.
+R5 exact cyclic LP maxima at p=3,5,7 are 6,10,13.
 Running stability.py
 (0, 12, 13, 22, 26), Q(0)=49 against 45, scalar pass, 0 of 2952 smoothed tests fail
 (0, 1, 2, 8, 9), Q(0)=65 against 45, scalar pass, 60 of 2952 smoothed tests fail
@@ -114,7 +118,7 @@ Bounded-cap control (m, h, T, S, E): (1561, 4, 123241, 11927761, 20939881)
 Period control: even subgroup of Z/40Z violates (2) at h=1.
 Running windows.py
 29566 signed sliding-window checks
-Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonMoment.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
