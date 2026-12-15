@@ -19,3 +19,10 @@ The [literature audit and modular analysis](research.md) compare published hypot
 ## A useful next experiment
 
 For a proposed correlated selection, bound conflicts across different rough classes. A bound of O(n) at each dyadic prefix on one simultaneous pool suffices. A computation restricted to collisions within one rough class can give upper bounds for the extremal problem, but it does not establish this constructive condition.
+
+## Additional transfer results
+
+* [Compact filters with linear collision counts](drift.md) uses prime exchange and a bounded choice of representatives of primitive collisions. This strengthens [compact transfer](compact.md).
+* [Common pair covers](pairs.md) extends the [prefix criterion](prefix.md) to one sparse graph per horizon for arbitrary injective sequences.
+
+Both are conditional mathematical arguments. Neither constructs the required pools. The construction and induction investigators developed these proofs with coordinator review and the bounded multiplier correction.
