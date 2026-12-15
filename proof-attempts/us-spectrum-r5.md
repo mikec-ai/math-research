@@ -2,15 +2,15 @@
 type: github.com/holaxis-ai/superbee-plugins/proof-attempts/Proof Attempt
 title: Can spectral transitions force a strict leading gain?
 target: Erdős 241 H2
-revision: 46e003c6c5d1b6aab6823a9e188e5e02fc730403
+revision: 2817451359a90024aa58375d5e5b0d03cd2a6f4a
 method: 'Spectral localization, independent proof attempts and adversarial controls'
 outcome: checked
 budget: One campaign with independent replay and integration review
 generated:
   by: openai/gpt-6.3-astra
-  at: '2026-12-15T17:15:38.421Z'
+  at: '2026-12-15T17:23:29.144Z'
 superbee_updated_by: openai/gpt-6.3-astra
-replay: python3 -B unique-sums/tests/spectrum.py
+replay: python3 -B unique-sums/verify.py
 revisit_when: >-
   An arithmetic constraint beyond upper caps or a quantitative pole bound
   becomes available.
@@ -46,3 +46,7 @@ Independent replay succeeded. The cyclic and continuous Fourier relaxations have
 [observed result](../research-observations/us-variation-r5.md)
 
 [retrospective](../peer-notes/us-spectrum-r5/astra-retro.md)
+
+[observed result](../research-observations/us-boundary-r5.md)
+
+[observed result](../research-observations/us-weighted-cubic-r5.md)

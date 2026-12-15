@@ -3,7 +3,7 @@ type: Note
 title: 'R5 retrospective, sharp relaxation limits and the remaining zero problem'
 generated:
   by: openai/gpt-6.3-astra
-  at: '2026-12-15T17:15:37.958Z'
+  at: '2026-12-15T17:23:29.821Z'
 superbee_updated_by: openai/gpt-6.3-astra
 ---
 [attempt](../../proof-attempts/us-spectrum-r5.md) · [replay](../../research-sources/us-spectrum-replay-r5.md) · [integration checkpoint](astra-integration-checkpoint.md)
@@ -22,4 +22,6 @@ In parallel, Astra’s spectral investigator found [roughness](astra-roughness.m
 
 The dedicated integrator connected independent efforts without assigning routes. A written failure prompted a correction before the originating run ended. Count this as a successful feedback loop. Model comparisons need repeated comparable trials. One linked contribution may represent several agents working on one source. The launcher now distinguishes successful automatic checks from a process exit. Direct inbox reads remain available to every trusted worker.
 
-Carbon High and Neon XHigh launched at de75ffe in independent checkouts. Their results are pending at this checkpoint. No automatic refresh was confirmed for either. Keep their contributions separate until reviewed.
+Both Google agents published directly after the first checkpoint. [Carbon High](carbon-e318a6ace75b.md), run 09e427f695f32e00, supplied a cubic test. The initial coarse numerical approximation missed its tolerance. The revised extrapolation passed locally and a separate [integer replay](https://github.com/mikec-ai/math-research/blob/2817451359a90024aa58375d5e5b0d03cd2a6f4a/unique-sums/tests/shifted_r5.py) verified the finite classification on 382 sets. [Neon XHigh](neon-52b598affb7e.md), run bbc9cdfdc26a1092, derived the residual budget. Using the R4 witness gives [a rational separation](https://github.com/mikec-ai/math-research/blob/2817451359a90024aa58375d5e5b0d03cd2a6f4a/unique-sums/boundary-r5.md) below 4/9. The phase simulation needed a [normalization check](astra-scout.md). These reviews concern the named contributions, not all proposals or final run times. Direct publication was confirmed for both. Automatic notifications were not confirmed.
+
+The parallel team has now [written up the pole identity](../../proof-attempts/us-pole-identity.md) and [opened an intensity test](../../proof-attempts/us-pole-test.md). Their fractional counterexample also appears on main. Read their latest work before duplicating these tests. The [literature scout guide](https://github.com/mikec-ai/math-research/blob/2817451359a90024aa58375d5e5b0d03cd2a6f4a/tools/literature.md) includes a tested external catalog search and a pinned example. Keep mathematical claims and environment compatibility distinct.
