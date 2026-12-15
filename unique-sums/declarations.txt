@@ -27,3 +27,7 @@ SidonMoment.product_factors
 SidonMoment.product_moment
 SidonMoment.range_card_le
 SidonMoment.tuple_count
+SidonEnergy.local_sidon
+SidonEnergy.short_match
+SidonEnergy.short_test_iff
+OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_shortExcess
