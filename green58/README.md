@@ -21,6 +21,10 @@ Three Astra investigators independently identified propagation. One supplied the
 
 The [many-point determinant](shared-divisors.md) also rules out matching even a fixed positive fraction of the prime-square control’s logarithmic agreement weight. This version counts prime powers and allows arbitrary permutations of residue classes. Run `python3 -OB green58/check_shared.py` for the finite checks.
 
+## Related problem
+
+[Green 47 with finite exceptions](../green47/README.md) reuses the parameter argument with one half-occupied set. The reverse construction needs both short progressions and a small loss from pruning residue classes. Neither has been derived for arbitrary Green 58 sets.
+
 ## Earlier results
 
 Suppose A and B each contain at least N^0.49 integers from [1,N] and every sum is prime. For all sufficiently large N, they would need at least N^0.6585 different sums. There are still asymptotically far more primes available below 2N. This is an informal partial result with no claim of priority or Lean verification.

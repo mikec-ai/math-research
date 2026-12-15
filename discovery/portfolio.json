@@ -205,6 +205,17 @@
       "sumset"
     ]
   },
+  "Green47.green_47.variants.finite_exceptions": {
+    "review": {
+      "013": "partial: residue collisions and character amplification apply, prime coverage is absent"
+    },
+    "terms": [
+      "inverse sieve",
+      "large sieve",
+      "quadratic image",
+      "Ostmann"
+    ]
+  },
   "Green58.green_58": {
     "review": {
       "013": "partial: weighted collisions, not coverage"

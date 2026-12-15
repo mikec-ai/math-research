@@ -1,0 +1,29 @@
+# Green 47 and Green 58 · inverse sieve transfers
+
+**Both problems remain open in this work.** These are informal proofs of conditional and restricted results. No Lean proof or priority claim is implied.
+
+[Green 47 with finite exceptions](https://lefttosolve.com/p/Green47.green_47.variants.finite_exceptions) concerns one fixed set A of natural numbers occupying at most (p+1)/2 residue classes for every sufficiently large prime p. It asks for an eventual upper bound O(√X/(log X)^100) or containment, up to finitely many exceptions, in one rational quadratic evaluated on integers. The [current integer formulation](front.md) changes the logarithm and squares the bound. The [original exact version](https://github.com/KitaKen1/green-47-exact-containment-counterexample) fails. Its single exceptional value is permitted here.
+
+[Green 58](../green58/README.md) concerns two finite sets of size at least N^0.49 with every sum prime. After trimming, their reflected supports are disjoint at small primes. The smaller support can switch sides with the prime. This need not give pointwise half occupancy on either fixed side.
+
+## From Green 58 to Green 47
+
+Suppose the counting bound fails. Then there are arbitrarily large N with |A∩[0,N]|≥√N/(log N)^100. At such scales look for at least C N^(1/4)(log N)² elements in a single rational quadratic image. The quadratic may change with N. The constant C must be sufficiently large.
+
+1. [Propagation](transfer.md) adapts the Green 58 parameter sieve and high character moments. A seed of that size gives a large square class with the same vertex. [Density recovery](density.md) puts at least a third of the set at that scale in one class.
+2. Two independent sufficient hypotheses can finish this argument. Either those seeds occur at arbitrarily large such N with vertex height ≤exp(O((log N)^α)) for some fixed α<1, or they have polynomial vertex height on a [chain of sufficiently close large scales](chain.md). In the first case the six-point argument uses [Faltings’ theorem](https://math.berkeley.edu/~fengt/uniformity.pdf#page=1). In the second case comparing both images on a common prime band forces consecutive vertices to agree.
+3. Once a single class contains all but finitely many points, the [prefix lemma](front.md) sharpens this to at most 100 exceptions in the counting-bound failure case. Indeed that fixed class then carries at least half of A at all sufficiently large selected scales. Every fixed list of 101 exceptions would eventually lie inside the tested prefix.
+
+The missing input is obtaining the seeds and controlling their heights or spacing. A large numerator of a moving vertex and extremely sparse scales remain genuine gaps.
+
+## From Green 47 back to finite sets
+
+[Finite block construction](reverse.md). A positive solution would force a uniform bound for finite sets with some fixed number r of extra missing classes beyond half occupancy. A sequence violating this for every fixed r would give a counterexample by scaling and joining blocks. This is a necessary consequence, with no converse established.
+
+[The 51-class threshold](slack.md). At r=50, prime squares with some elements deleted can beat the proposed counting bound. At r=51, a block that large cannot contain the fourth-root quadratic seed above with polynomial-height vertex. This sharp transition concerns the **structured case**. Arbitrary blocks at r=51 are unresolved.
+
+[Third direction](admissible.md). Symmetric admissible tuples in Erdős 1204(i) give an exact test at r=1, including the parity condition. The example also explains why the general finite bound needs a larger deficit.
+
+## Checks and provenance
+
+Run `python3 -OB green47/check_glue.py` and `python3 -OB green47/check_roots.py` from the repository root. These check finite invariants only. The three Astra tracks covered the frontier and prefix estimates, propagation and density, and the reverse construction. The coordinator integrated the six-point argument, the chain test and the symmetric admissible link. Superbee attempt `green47-58` records the transfer hypotheses.

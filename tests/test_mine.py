@@ -19,6 +19,15 @@ class Mining(unittest.TestCase):
         self.assertEqual(pair["flags"], ["pending"])
         self.assertIn("triple collision", triple["signals"])
 
+    def test_inverse_sieve_variants(self):
+        key = "Green47.green_47.variants.finite_exceptions"
+        rows = {
+            key: dict(title="Finite exceptions"),
+            "Green47.green_47": dict(title="Exact containment"),
+            "P": dict(title="The inverse large sieve"),
+        }
+        self.assertEqual([r["id"] for r in mine.screen(rows)], [key, "P"])
+
     def test_duplicate_pages(self):
         with tempfile.TemporaryDirectory() as folder:
             for i in range(2):

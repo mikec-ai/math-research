@@ -4,6 +4,10 @@
 
 The [Left to Solve catalog](https://lefttosolve.com/api/problems?kind=open&unsolved=1&limit=200&offset=0&sort=easiest) returned 14,222 distinct open, unsolved entries. A first pass over IDs, titles and excerpts returned 46 leads. This is a keyword screen with two explicit Erdős family seeds. It misses implicit definitions and includes false positives. Run `python3 -B tools/mine.py` to refresh, then `python3 -B tools/lts.py --check ID --json` on a shortlist. Check the source, recent literature, and live work before committing resources.
 
+## Inverse sieve extension
+
+The portfolio now contains 47 leads. The original 46 remain in place. [Green 47 with finite exceptions](green47/README.md) was added by exact variant ID and an inverse-sieve rule, which also makes it discoverable on the original catalog snapshot. [Green 58](green58/README.md) supplies the parameter argument. [Finite blocks](green47/reverse.md) test the reverse direction. A possible third project, [Erdős 1204(i)](green47/admissible.md), shares the exact signed-root calculation on symmetric sets. It is a related candidate outside the 47.
+
 ## 1. Binary triples → exclusion tests → search for 25
 
 [Our 24-word witness](https://github.com/mikec-ai/math-research/tree/0e0be6baadc0ee81b1d525f7eae385838140c234/binary-b3) proves a lower bound. The 25-word question is proposal P-0076, awaiting review. The new overlap test rules out keeping 20 or more of these 24 words. Any permuted or coordinate-complemented copy has the same exclusion by symmetry. This is a local obstruction.

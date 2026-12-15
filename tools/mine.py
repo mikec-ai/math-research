@@ -15,6 +15,7 @@ import lts
 
 # Extend these independently. IDs cover cases where the excerpt omits the definition.
 RULES = {
+    "inverse sieve": r"^Green47\.green_47\.variants\.finite_exceptions(?: |$)|\binverse (?:large |quadratic )?sieve\b",
     "triple collision": r"triple sums|B₃ (set|sequence)|B_?3 (set|sequence)|^Erdos(241|41)\.",
     "pair collision": r"\bsidon\b|golomb ruler|pairwise sumset|distinct pairwise (sums|differences)",
     "sumset": r"\bsumsets?\b|\bA\s*\+\s*A\b",
