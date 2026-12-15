@@ -11,3 +11,5 @@ At a milestone summarize verified results, failures, next questions and divergen
 ## Connections across investigations
 
 Use [the graph](../GRAPH.md) with your assigned --dir. The integration briefing includes transfers. Follow contested results and changed endpoints before repeating a conclusion. A good next experiment tests an existing asset on a second problem with a small negative control. Publish what transferred, who supplied it, what did not survive the change of assumptions and what the next investigator can check. Distinguish a candidate, a tested use and a separately replayed use. Only report savings that were measured. Reviewers can publish their own records directly.
+
+For Left to Solve, compare the [desk status](left-to-solve.md#from-discovery-to-an-assignment) on the shared attempt with the current campaign. Flag a stale status to the coordinator before starting a second assignment. Link the final release or submission status to the mathematical outcome. A desk role gives no evidence that a theorem is proved.
