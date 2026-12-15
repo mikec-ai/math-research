@@ -48,6 +48,18 @@ Running shift.py
 Shift inequality, B3 sets in [0,15] of sizes 1..6: 736
 Coefficient 3 fails. Four-letter family has ratio 4 - 5/N.
 Distinct two-cell witnesses: 43680
+Running sidon_control.py
+p=5, n=6, n/p=1.2000, n³/N=1.7280, off=8/10, on=24/20, failures=0, drift=0
+p=5, n=7, n/p=1.4000, n³/N=2.7440, off=12/12, on=34/24, failures=0, drift=0
+p=7, n=9, n/p=1.2857, n³/N=2.1254, off=12/16, on=42/32, failures=0, drift=0
+p=7, n=10, n/p=1.4286, n³/N=2.9155, off=18/18, on=50/36, failures=0, drift=0
+Ten-letter witness [0, 6, 47, 49, 89, 135, 261, 280, 290, 295]
+p=13, n=15, n/p=1.1538, n³/N=1.5362, off=28/28, on=78/56, failures=0, drift=0
+p=17, n=19, n/p=1.1176, n³/N=1.3961, off=36/36, on=98/72, failures=0, drift=0
+p=29, n=31, n/p=1.0690, n³/N=1.2215, off=56/60, on=166/120, failures=0, drift=0
+p=17, n=21, n/p=1.2353, n³/N=1.8850, off=40/40, on=112/80, failures=0, drift=10
+p=7, n=10, n/p=1.4286, n³/N=2.9155, off=28/18, on=60/36, failures=22, drift=30
+Matched ten-letter control [0, 6, 47, 89, 124, 134, 139, 205, 236, 261]
 Running smoothing.py
 558 sets, 13392 checks, 7280 failures without correction, 0 failures with full lattice
 236 sets, 4956 checks, 1974 failures without correction, 3304 failures with full lattice

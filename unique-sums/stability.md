@@ -117,4 +117,4 @@ Run `python3 -B unique-sums/tests/stability.py` from the repository root. At $n=
 | $0,12,13,22,26$ | 49 | 0 |
 | $0,1,2,8,9$ | 65 | 60 |
 
-The script enumerates ordered pairs and quadruples directly. It checks every $q\le72$ and $1\le L/q\le41$ integral. For larger ratios $K_L\le2/(3L)$ gives (6) immediately. For larger moduli only the zero term remains and $Q(0)\le3n^2$ suffices for the scalar test and (6) here. The second set fails even at $q=1$, $L=3$. The code also checks the exponents in the moment bound. These controls do not verify the asymptotic proof.
+The script enumerates ordered pairs and quadruples directly. It checks every $q\le72$ and $1\le L/q\le41$ integral. For larger ratios $K_L\le2/(3L)$ gives (6) immediately. For larger moduli only the zero term remains and $Q(0)\le3n^2$ suffices for the scalar test. For (6) one needs $Q(0)\le 2n^2+3n$ at $L=q$, which suffices for all positive multiples. Both examples pass both cutoffs. The second set fails even at $q=1$, $L=3$. The code also checks the exponents in the moment bound. These controls do not verify the asymptotic proof.

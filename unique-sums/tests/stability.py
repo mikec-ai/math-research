@@ -35,13 +35,17 @@ def audit(letters, width):
             if lhs > rhs:
                 failures.append((q, k))
     # Larger moduli have only the zero term. Larger k have K <= 2/(3L).
-    assert rows[0] <= 3*n*n
+    assert rows[0] <= min(3*n*n, 2*n*n+3*n)
     return rows[0], tested, failures
 
 
 def main():
     if not __debug__:
         raise SystemExit("Assertions must be enabled")
+    # Q(0) <= 3n² alone is insufficient at L=q>2N. This example exposes the gap.
+    bad = (0, 1, 2, 3, 5)
+    q0 = sum(a+b == c+d for a, b, c, d in product(bad, repeat=4))
+    assert 2*len(bad)**2+3*len(bad) < q0 == 73 <= 3*len(bad)**2
     # Check the worst exponents in (C), including the constant branch of max.
     for k in (2, 3, 4):
         for a in (0, Fraction(5, 2)):

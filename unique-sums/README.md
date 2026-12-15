@@ -12,9 +12,10 @@ We took [R3.H4.R1.H2](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2),
 |---|---|
 | Exact task | [Excess.lean](lean/Excess.lean) proves the local H2 mirror equivalent to forcing a strict excess on the set’s own nonzero differences for every oversized normalized set. The upstream H1 implication is retained. |
 | Single test | [Energy.lean](lean/Energy.lean#L390) needs no separate pair uniqueness test. For every finite $B\subseteq\mathbb N$, unique triple sums are equivalent to $\sum_{t\in\Delta\setminus\{0\}} Q(t)\le(4n-4)\lvert\Delta\setminus\{0\}\rvert$. This is an equivalence. The size estimate still requires a proof. |
-| Large shifts | [A necessary multiple](joint.md) restricts the two highest counts to $O(n^{3/2})$ shifts at cubic scale. [Constructions](design.md) achieve exact saturation for all sizes at quartic scale. [Compression tests](dense.md) show where a particular construction fails. |
+| Large shifts | [A necessary multiple](joint.md) restricts the two highest counts to $O(n^{3/2})$ shifts at cubic scale. [Constructions](design.md) attain $2n-2$ for every $n\ge4$ at quartic scale, with displacement equality for odd sizes. [Compression tests](dense.md) show where a particular construction fails. |
 | Modular energy | [The retained square](frontier.md), [source check](sources241.md), [alternative dilation proof](dilation-check.md) and [width check](residue-review.md) lead to a smaller logarithmic coefficient. The leading factor remains about 1.51546. |
 | Limit of that route | [A stress test across moduli](stability.md) distinguishes what smoothing detects from what is lost. The examples have pair collisions and cannot serve as counterexamples to H2. |
+| Stronger control | [A cyclic Sidon construction](sidon-control.md) passes pair uniqueness and both off-difference bounds and attains the leading factor for a relaxed problem. The [triple peak estimate](peak.md) is used for the displacement bound. Both arguments are provisional. |
 
 ### Starting point
 

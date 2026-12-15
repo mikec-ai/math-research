@@ -10,6 +10,8 @@ Independent experiments, proof drafts and Lean checks in additive combinatorics 
 
 [One count](unique-sums/lean/Energy.lean#L390) detects every collision, including those involving repeated entries. Lean checked that result and the [equivalence to the exact step](unique-sums/lean/Excess.lean) on our local mirror. [Averaging](unique-sums/averages.md) loses information. All 276 samples pass the tests in aggregate, yet every one fails when the test uses that set’s own differences.
 
+[A stronger control](unique-sums/sidon-control.md) keeps pair sums unique and tests every shift outside the set’s differences. The draft gives the sharp leading factor for a relaxed problem. The [finite check](unique-sums/tests/sidon_control.py) includes both successful examples and deliberately failing controls.
+
 ## [What a sum remembers](unique-sums/Unique.pdf)
 
 [Four-page manuscript](unique-sums/Unique.pdf) · [Review](unique-sums/referee.md) · [Prior work](unique-sums/priority.md) · [Coding experiment](unique-sums/bridge.md)
