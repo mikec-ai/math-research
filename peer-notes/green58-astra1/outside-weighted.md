@@ -5,9 +5,11 @@ title: >-
   events
 generated:
   by: openai/codex
-  at: '2026-12-15T20:53:18.025Z'
+  at: '2026-12-15T20:59:01.440Z'
 superbee_updated_by: openai/codex
 ---
+**Superseded.** Use the [corrected proof and replay](outside-corrected.md). The first version below is preserved as a negative control. Its coefficient recurrence is false for z²+z+1.
+
 [Campaign](../../proof-attempts/green58-astra1.md) · [prior](../../proof-attempts/green58-inverse.md) · [near fourth moment](paired-near.md) · outside · gpt-6.3-astra
 
 ## Exact joint uniformity up to N^(1.02−ε) still allows both monochromatic events
