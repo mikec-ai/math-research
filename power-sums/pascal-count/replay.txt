@@ -1,0 +1,11 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'PascalCount.card_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.to_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.card_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.count_of_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.product_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalCount.unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact real-root brackets validated the strip in 173 shapes.
+Reversing the intercept sign fails in 173 shapes.
+X was allowed to be nonintegral. No new Pascal collision is claimed.

@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in,top=0.85in,bottom=.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{113346}
+\definecolor{sea}{HTML}{00685D}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={How many Pascal rows have a repeated pair sum?}}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}A394957\quad /\quad RESEARCH DRAFT 02}
+\fancyhead[R]{\small\sffamily\color{ink}15 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Pascal pair sums\quad /\quad Counting exceptional rows}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength\headheight{14pt}
+\newcommand{\titleline}[1]{{\Large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\sd}{\sqrt{N}}
+\begin{document}
+\titleline{How many Pascal rows have a repeated pair sum?}
+For $n\ge0$, put $B_k=\bin nk$ for $0\le k\le n/2$. These are precisely the distinct entries in row $n$. Let $A(N)$ be the number of rows $n\le N$ in which two different unordered pairs of entries have the same sum. A pair may use an entry twice.
+
+\sub{Question and proposed theorem}
+Huber's \href{https://oeis.org/A394957}{OEIS A394957} conjecture [1] predicts exactly the rows
+\[
+ \{6,7,19,52\}\ \cup\ \{z^2-2,z^2-3,z^2-4:\ z\in\Z,\ z\ge4\}.
+\]
+For every fixed $\eta>0$ the argument below gives
+\[
+  \boxed{\displaystyle A(N)=3\sqrt{N}+
+  O_\eta\!\left(\exp\big((\log N)^{2/3+\eta}\big)\right).}
+\]
+In particular, the error is $O_\eps(N^\eps)$ for every $\eps>0$. We bound even the number of individual equalities outside the three standard patterns by the same error. This allows infinitely many extra rows. A single extra row would refute the conjecture.
+
+\sub{What counts as an equality}
+The $B_k$ strictly increase on the indicated half. A shared member of two pairs forces equality of the other members. Otherwise the smallest and largest entries must occur together, giving exactly one ordering
+\[
+ B_i+B_j=B_r+B_s,\qquad 0\le i<r\le s<j\le n/2.
+\]
+Write $d=j-i$, $b=j-r$, $c=j-s$, $a=d-b$ and $t=n-2j$. Then $1\le c\le b<d$. The span is $d$ and the two endpoint gaps are $a,c$.
+
+The three standard patterns have $j=z(z-1)/2$ and $(d,b,c)=(2,1,1),(3,2,1),(4,2,2)$ respectively with $n=z^2-d$. Page 3 verifies the identity. They apply when $z\ge4$, and the first two also give 7 and 6 at $z=3$. The other witnesses $(n,i,r,s,j)$ are $(19,4,6,6,7)$ and $(52,16,19,20,21)$. Disjointness gives $3\sqrt N+O(1)$ rows.
+
+\sub{Strategy}
+Primes that divide just one of two short products force an upper bound on $d$. An increment comparison and a balanced expansion then leave only $a>c$ for large exceptional rows. At fixed gaps those solutions lie close to a line. Integer points in a short part of this strip must be collinear, and a rational line of the relevant slope meets the collision equation at most $d$ times.
+
+\sub{Status}
+This is a hand proof for review. Pages 4 and 5 isolate the precise input to a Lean-checked counting theorem. Page 6 lists the verification boundary, computational controls and references. No claim of external acceptance or priority is made.
+\newpage
+\titleline{1\quad A uniform bound for the span}
+Set $X_h=j-h$, $Y_h=j+t+1+h$ and $X_{u:v}=\prod_{u\le h<v}X_h$, similarly for $Y$. Then $R_h=B_{j-h}/B_j=X_{0:h}/Y_{0:h}$, and $1+R_d=R_b+R_c$. Thus $2R_1>1$, so $3j>n+1$. For $x_k=(t+2k+1)/(n+1)$,
+\[
+ R_h=\prod_{k<h}\frac{1-x_k}{1+x_k}\le e^{-2h(t+h)/(n+1)}.
+\]
+We have $R_b>1-R_1\ge1/n$. Also $R_dY_{0:b}$ is a positive integer by the equality and $c\le b$, so $R_d\ge n^{-b}$. Hence $b(t+b)\le n\log n$ and $d(t+d)\le nb\log n$. These imply $d\le(n\log n)^{3/4}$ and, by multiplication, $t\le n\log n/\sqrt d$. Clearing denominators gives
+\begin{align*}
+ Y_{0:d}+X_{0:d}&=X_{0:c}Y_{c:d}+X_{0:b}Y_{b:d},\\
+ X_{0:c}\mid Y_{0:d},\qquad Y_{b:d}&\mid X_{0:d},\\
+ Y_{c:d}(Y_{0:c}-X_{0:c})&=X_{0:b}(Y_{b:d}-X_{b:d}).
+\end{align*}
+
+Fix $2/3<\beta<1$. Suppose $d\ge\exp((\log n)^\beta)$ along an unbounded sequence. Then $t+d=o(n)$ and $\log n\le(\log d)^{1/\beta}$.
+
+\sub{Primes in one product only}
+Set $P=10d$ if $t\ge100d$ and $P=1000d$ otherwise. For $Z=j$ or $Z=j+t+d$ and $d/\log^2 d\le\ell\le d$ we claim that $\gg\ell/\log d$ primes in $[P,2P]$ divide a number in $(Z-\ell,Z]$ but no number in the opposite product.
+
+Put $w=\ell/(2P)$. Scale a fixed nonzero smooth bump valued in $[0,1]$ supported inside $(0,1)$ to $(0,w)$ and periodize it to obtain $f_w$. For $t\ge100d$ take a fixed such periodic bump $g$ supported modulo 1 in $(1/4,1/2)$, otherwise $g=1$. Positive weight $f_w(Z/p)g(t/p)$ forces $Z\bmod p<\ell$. A common prime would divide $t+u$ for $1\le u<2d$. If $t\ge100d$ this requires $\{t/p\}\ge4/5$, and otherwise $t+u<P$.
+
+By Matomäki et al.\ [2], the sum of weights over primes $P\le p\le 2P$ equals
+\[
+ \int_P^{2P} f_w(Z/x)g(t/x)\,\frac{dx}{\log x}
+ +O_\beta(w^{-3}P\log^{-14} P).
+\]
+Indeed choose $0<\eps<3/2-1/\beta$, so $Z,t\le n\le\exp((\log P)^{3/2-\eps})$. The $C^3$ norm is $O(w^{-3})$. With $v=P/x$, nonnegativity bounds the integral below by a constant times $P/\log P$ times the unweighted integral over $[1/2,1]$. The mean $\mu$ of $f_w$ is $\asymp w$. Its mean-zero part has a periodic primitive bounded by $2\mu$. Thus integration by parts replaces $f_w(Zv/P)$ by $\mu$ at cost $O(\mu(P+t)/Z)=o(\mu)$ in the unweighted integral. The integral of $g(tv/P)$ is bounded below since $g=1$ or $t/P\ge10$. Relative to $wP/\log P$ the error is $O(w^{-4}\log^{-13}P)=o(1)$.
+
+The endpoint divisibilities force $c,a<d/\log^2d$. Now $b>d/2$. Applying the claim at $j$ to length $b$ forces $\gg d/\log d$ distinct primes into $Y_{0:c}-X_{0:c}>0$ by the last identity. Its logarithm is at most $c\log n=o(d)$, a contradiction. Thus $d<\exp((\log n)^\beta)$ eventually.
+\newpage
+\titleline{2\quad Unequal increments and the balanced case}
+The increments $B_{j-h}-B_{j-h-1}$ are proportional to $(t+2h+1)w_h$, where $w_h=\prod_{k<h}(j-k)/(j+t+k+2)$. This follows by taking successive ratios. The sum over $b\le h<d$ equals that over $0\le h<c$. Every weight in the first sum is strictly smaller than every weight in the second, so removing them yields a positive integer
+\[
+ 1\le I=a(t+2d-a)-c(t+c)\le a(t+2d-a)\max_{h<d}(1-w_h)
+ \le 12d^2(t+d)^2/n .
+\]
+Indeed $1-w_h\le 3d(t+2d)/n$ by summing the losses in each factor and using $j>n/3$. If $a<c$, then $I>0$ gives $t<2d^2$, whence $n\ll d^6$, impossible for large $n$ by page 2. If $a>c$, then $I\ge t+d$ since $2ad-a^2-c^2=ad+ab-c^2\ge d$. Hence $n\le12d^2(t+d)$.
+
+\sub{Equal gaps $a=c$}
+If $(t+2)^2>n+2$, the second difference $B_j-2B_{j-1}+B_{j-2}$ is positive by the binomial ratios, as are those at all smaller indices down to 2. Strictly decreasing increments in $h$ contradict equality for two blocks of the same length. Thus $t\le\sqrt{n+2}$.
+
+Set $m=n+d$, $z=m-2j=t+d$, $u=z^2-m$. Write $(m)_h$ for the falling factorial. Define
+\[
+ P_h=h![y^h](1+y)^{m-j}(1-y)^j,\qquad
+ W_h=\frac{1}{ab}\sum_{\substack{k+l=h\\k,l\ \mathrm{odd}}}\bin ak\bin bl .
+\]
+The collision is $[x^j](1+x)^n(1-x^a)(1-x^b)=0$. Expand each difference by $2^a(1-x^a)=((1+x)+(1-x))^a-((1+x)-(1-x))^a$, and similarly for $b$. The coefficient of $(1+x)^{m-h}(1-x)^h$ at $x^j$ divided by $\bin mj$ is $P_h/(m)_h$, by counting the intersection of a random $j$-set and a random $h$-set in either order. Cancelling common factors yields
+\[
+ 0=\sum_{\substack{2\le h\le d\\ h\ \mathrm{even}}} W_hP_h/(m-2)_{h-2}.
+\]
+Logarithmic differentiation gives $P_0=1,P_1=z,P_2=u$ and $P_{h+1}=zP_h-h(m-h+1)P_{h-1}$. As $W_2=1$, for $b\le2$ only $u=0$ remains. This is precisely the square condition, with $j=z(z-1)/2$.
+
+Suppose $b\ge3$ and $n$ tends to infinity. Then $z\le2\sqrt m$ eventually. Induction gives $|P_h|\le3^hh!m^{h/2}$. Also $(m-2)_{h-2}\ge m^{h-2}/2$ since $d^2=o(m)$, and $W_h\le d^{h-2}/(h-2)!$ by bounding binomials termwise. For fixed even $r\ge4$, summing this majorant from $h=r$ costs $O_r(d^{r-2}m^{2-r/2})$ since $3d/\sqrt m=o(1)$. Thus $u=O(d^2)$.
+
+Let $A=W_4$, $B=W_6$, taking absent terms as zero. Substitution of the recurrence through order six with the tail from eight gives
+\[
+ (1-4A/m)(u-2A)=8(A^2+A-2B)/m+O(d^6/m^2).
+\]
+The algebra is detailed on page 6. The numerator on the right is positive of order $d^4$ since $b\ge d/2$ and $b\ge3$. Therefore $u-2A$ is eventually positive and tends to zero, contradicting $u-2A\in\tfrac13\Z$.
+\newpage
+\titleline{3\quad A line for every asymmetric shape}
+For large rows outside the standard patterns, $a>c$. Let $X=j$, $Y=n-j+d$, $x=X/Y$, $q=1/Y$. We have $n/2\le Y\le n$, $X\ge d$ and $1-x=(t+d)/Y\ge 1/(12d^2)$ by page 3. Multiplication of the binomial equality by $j!(n-j+d)!/n!$ gives
+\[
+ F(X,Y)=(X)_d+(Y)_d-(X)_b(Y)_a-(X)_c(Y)_{d-c}=0 .
+\]
+The polynomial $G(q,x)=q^d F(x/q,1/q)$ extends to $q=0$. Define $S_k(x)=1+x+\cdots+x^{k-1}$. Then
+\[
+ g(x)=G(0,x)=1+x^d-x^b-x^c=(1-x^c)(1-H(x)),\quad
+ H(x)=x^b S_a(x)/S_c(x).
+\]
+Because $a>c$, each additional term $x^i/S_c(x)$ for $i\ge c$ increases on $(0,1]$. Hence $H(x)/x$ is nondecreasing. As $H(1)=a/c>1$ and $g(1/2)>0$, there is a unique $\rho\in(1/2,1)$ with $H(\rho)=1$, and $|x-\rho|\le\rho|H(x)-1|$.
+
+The identity $c\ge S_c(\rho)=\rho^b S_a(\rho)\ge a\rho^{d-1}\ge a(1-(d-1)(1-\rho))$ implies $1-\rho\ge d^{-2}$. Also $H'(\rho)\ge1/\rho$ by monotonicity of $H(x)/x$. Hence
+\[
+ |g'(\rho)|=(1-\rho^c)H'(\rho)\ge 1-\rho\ge d^{-2}.
+\]
+
+\sub{A finite product estimate}
+Consider two lists of $d$ factors with absolute values at most one. If each change has size at most $R$, the products differ by at most $dR$. After subtracting the linear terms the error is at most $(dR)^2$. Indeed, on appending a factor, the first bound follows by telescoping. The remainder for $m+1$ factors equals the old appended factor times the remainder for $m$ factors plus the change in that factor times the product difference for the first $m$. Thus the new bound is at most $(mR)^2+mR^2$.
+
+Each of the four products in $G$ has factors $x-kq$ or $1-kq$ for $0\le k<d$, all in $[0,1]$ at the solution. First compare to $(0,x)$ with $R=d/Y$. Then
+\[
+ |g(x)|\le4d^2/Y,\qquad |x-\rho|\le |g(x)|/(1-x^c)\le48d^4/Y.
+\]
+Next compare to $(0,\rho)$ with $R=49d^4/Y$. By the linear terms in the four products,
+\[
+ |g'(\rho)(x-\rho)+G_q(0,\rho)/Y|\le4(49d^5/Y)^2.
+\]
+Thus, for an intercept $w=-G_q(0,\rho)/g'(\rho)$ depending only on the gaps,
+\[
+ \boxed{\quad |X-\rho Y-w|\,Y\le 9604d^{12}.\quad}
+\]
+In particular the weaker constant $10000$ used on the next page is uniform over all asymmetric shapes. The finite product estimate is verified separately in Lean. Applying it to these products and deriving the slope estimates are hand arguments.
+\newpage
+\titleline{4\quad From a thin strip to a global count}
+\sub{Finite counting theorem}
+Consider a finite set of distinct tuples $(d,b,c,n,j)$ giving binomial equalities as on page 1, with $n\le N$ and $d\le D$ for a positive integer $D$. Assume that for each shape $(d,b,c)$ there are reals $\rho,w$ such that all its points $(X,Y)=(j,n-j+d)$ satisfy
+\[
+ \rho d^2\ge1,\quad(1-\rho)d^2\ge1,\quad
+ Y>40000d^{14},\quad |X-\rho Y-w|Y\le10000d^{12}.
+\]
+Then the number of tuples is at most
+\[
+ \boxed{\quad (D+1)^3 \big(1+\lfloor\log_2 N\rfloor\big) \cdot 40001D^{13}.\quad}
+\]
+Here $N\ge1$. This conditional theorem is formalized as \texttt{PascalCount.count\_of\_fit}. No distributional or independence assumption on the points is needed.
+
+\sub{Proof}
+Fix the shape and a nonempty band $T\le Y<2T$, where $T=2^k$. Put $E=10000d^{12}/T$. Then $|X-\rho Y-w|\le E$. The height threshold implies $2E<d^{-2}\le\min(\rho,1-\rho)$. Divide the band into $K=40001D^{12}$ half-open intervals of length $L=T/K$. This ensures $4EL<1$.
+
+In one interval take any three points and subtract $\rho Y+w$ from their $X$ coordinates. This preserves doubled signed area. Each of the two determinant products has magnitude at most $2EL$. The original doubled area is an integer and has absolute value less than one, so all points of the interval are collinear.
+
+Two points with the same $Y$ have the same $X$, since their integer difference has magnitude at most $2E<1$. For any two distinct points the secant slope $v=\Delta X/\Delta Y$ is rational and differs from $\rho$ by at most $2E$, so $0<v<1$. Such a slope cannot be a root of the monic integer polynomial $g$. Restricting $F$ to the line $X=vY+u$ gives a polynomial in $Y$ of degree exactly $d$, with leading coefficient $g(v)\ne0$. Thus at most $d$ points occur in one interval. The same bound holds trivially for zero or one point. At fixed $d$, $X,Y$ recover $j,n$ uniquely.
+
+There are at most $(D+1)^3$ shapes, at most $1+\lfloor\log_2 N\rfloor$ bands since $1\le Y\le N$, and at most $KD$ points per shape and band. Multiplication proves the finite theorem.
+
+\sub{Conclusion of the asymptotic argument}
+Fix $2/3<\beta<\min(1,2/3+\eta)$. By pages 2 and 3, all but finitely many nonstandard collisions have $a>c$, $d<\exp((\log n)^\beta)$ and $Y\ge n/2>40000d^{14}$. Page 4 supplies the remaining hypotheses. With $D=\lceil\exp((\log N)^\beta)\rceil$, the logarithm of the finite bound is at most $16(\log N)^\beta+O(\log\log N)$, eventually smaller than $(\log N)^{2/3+\eta}$. Adding back the finitely many exceptions and counting the disjoint standard rows proves the proposed theorem.\hfill$\square$
+\newpage
+\titleline{5\quad Checks and references}
+\sub{Expansion used on page 3}
+For $v=a,b$ put $A_v=(v-1)(v-2)/6$ and $B_v=(v-1)(v-2)(v-3)(v-4)/120$. Then $A=A_a+A_b$ and $B=B_a+B_b+A_aA_b$. The recurrence gives
+\begin{align*}
+ P_4&=-2m^2+(2-4u)m+u^2+8u,\\
+ P_6&=16m^3+(18u-80)m^2+(-12u^2-130u+64)m+u^3+40u^2+184u.
+\end{align*}
+For $u=O(d^2)$, expansion of the denominators yields
+\[
+ \frac{P_4}{(m-2)_2}=-2-\frac{4u+8}{m}+O(d^4/m^2),\qquad
+ \frac{P_6}{(m-2)_4}=\frac{16}{m}+O(d^2/m^2).
+\]
+Consequently $u-2A=(4Au+8A-16B)/m+O(d^6/m^2)$. Subtracting $4A(u-2A)/m$ from each side yields the formula on page 3. Direct expansion gives
+\[
+ 90(A^2+A-2B)=(a^2-1)(a^2-4)+(b^2-1)(b^2-4).
+\]
+
+\sub{What is verified}
+Lean 4.19 with the pinned Mathlib checks the finite theorem on page 5 from its stated assumptions. This includes the factorial conversion for genuine binomial equalities, collinearity, the nonvanishing leading coefficient on a rational secant, the root bound, the band partition and the sum over shapes. Separate Lean results verify the product estimate on page 4 and the divisibility bound $P^{\#S}\le Y_{0:c}-X_{0:c}$ for a set $S$ of unmatched primes of size at least $P$ dividing $X_{0:b}$. The pinned sources and build instructions accompany this draft.
+
+The distribution estimate from [2], the application to shrinking windows, the increment and balanced arguments, the derivation of the line parameters and the asymptotic passage remain hand proofs. Lean does not establish either the asymptotic count or the conjecture here.
+
+A separate \href{https://github.com/mikec-ai/math-research/blob/435517dc6247228757f0f3cb336911e167008c2a/connections/pascal-replay-100000.md}{finite computation} through row 100,000 found 943 equalities on 943 predicted rows. It is unnecessary for this proof.
+
+\sub{References and provenance}
+[1] F. Huber, \href{https://oeis.org/A394957}{OEIS A394957}, 2026, with \href{https://oeis.org/A394957/a394957.txt}{supporting note}. See also the \href{https://lefttosolve.com/p/oeis-a394957}{formal problem statement}. The three families and sporadic rows are from that question.
+
+[2] K. Matomäki, M. Radziwiłł, X. Shao, T. Tao and J. Teräväinen,
+\href{https://arxiv.org/pdf/2106.03335\#page=6}{\emph{Singmaster's conjecture in the interior of Pascal's triangle}}, preprint Proposition 1.12(ii), exponent 1, $A=14$. See also \href{https://doi.org/10.1093/qmath/haac006}{journal version}, Proposition 1.13(ii). Section 5 uses related prime windows. Page 2 adapts this to a difference of products.
+
+[3] This AI-assisted draft develops the project's \href{https://github.com/mikec-ai/math-research/blob/79e96434f3a5eb9759bc6c3b676f7aeb4910a9bd/peer-notes/pascal-astra1/coord-count.md}{counting argument},
+\href{https://github.com/mikec-ai/math-research/blob/79e96434f3a5eb9759bc6c3b676f7aeb4910a9bd/peer-notes/pascal-astra1/coord-window.md}{prime estimate},
+\href{https://github.com/mikec-ai/math-research/blob/79e96434f3a5eb9759bc6c3b676f7aeb4910a9bd/peer-notes/pascal-astra2/counting-audit.md}{internal audit} and
+\href{https://github.com/mikec-ai/math-research/tree/5ff3ce7af96766b2840b8e9081335a83b13daa11/power-sums/pascal-locality}{earlier algebra}.
+\end{document}
