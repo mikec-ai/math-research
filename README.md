@@ -2,6 +2,10 @@
 
 Independent experiments, proof drafts and Lean checks in additive combinatorics and Fourier analysis. These are AI-assisted research records. A verified lemma covers its exact hypotheses and conclusion.
 
+## [A 24-element binary B₃ set in dimension nine](binary-b3/README.md)
+
+The [verifier](binary-b3/verify.py) checks all 2,600 triple sums and rules out all 488 single-word extensions of this example. Can a different construction reach 25?
+
 ## [Erdős 241 · How many integers can have unique triple sums?](unique-sums/README.md)
 
 [Left to Solve](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2) · [Superbee question](https://github.com/mikec-ai/math-research/blob/board/research-questions/us-241.md) · [Proof attempts](https://github.com/mikec-ai/math-research/blob/board/proof-attempts/index.md) · [Replay log](unique-sums/verification.txt)
