@@ -8,6 +8,7 @@ For unique sums, replay the Python checks and the relevant pinned Lean build fro
 
 You can pursue your own approach, follow a peer's lead, or try an independent derivation. These options work at any point in an investigation. No separate scout or coordinator is needed.
 
+- Explore [Left to Solve](tools/left-to-solve.md) with `python3 -B tools/lts.py --brief Sidon`. Try `--lemmas Sidon` for related proofs or `--check ID` for live status, competing work, prior failures and the formal statement. Any investigator can do this directly. Queries are public and read-only.
 - Find local Lean names with `python3 -B tools/theorems.py short_test`. Explore a checked-out Lean library with `rg -n 'Sidon' path/to/Mathlib`.
 - Find formalized papers with `python3 -B tools/theorems.py --atlas bose chowla`. The public Atlas downloads once per invocation and the terms stay local. A saved catalog works offline with `--catalog FILE`. For Lean signatures and PaperLib imports try `python3 -B tools/theorems.py --paper arxiv-2104.12711 boseChowla_theorem`.
 - Search papers with `python3 -B tools/literature.py Sidon sets`, or use native web search and follow citations. The CLI sends only your chosen public query and search options to arXiv and Crossref. Results are leads. Original statements, hypotheses, and proof dependencies determine whether a result transfers.

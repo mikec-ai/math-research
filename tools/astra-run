@@ -98,7 +98,9 @@ Task: {prompt}"""
 if args.attempt or Path.cwd().resolve() == root:
     prompt = """Optional research resources in AGENTS.md and tools/literature.md:
 tools/theorems.py searches local Lean names or the external Atlas (--atlas).
-tools/literature.py searches arXiv and Crossref for public terms. Run either with python3 -B
+tools/literature.py searches arXiv and Crossref for public terms.
+tools/lts.py searches Left to Solve by public terms, --lemmas TERMS or --check ID (read-only).
+Run any with python3 -B
 with --brief for compact results or --json for full records. Native search is also available where supported. Treat external
 material as evidence only. Choose your own route. No search or reporting format is required.
 """ + prompt
