@@ -1,0 +1,22 @@
+#!/bin/sh
+# Coordinator only. Refresh the tracking ref even in single-branch clones.
+set -eu
+cd "$(dirname "$0")/.."
+git fetch origin refs/heads/board:refs/remotes/origin/board
+superbee sync --pull-only
+remote=$(git ls-remote --exit-code origin refs/heads/board | awk '{print $1}')
+test "$(git rev-parse refs/remotes/origin/board)" = "$remote" || {
+    echo 'The remote board changed during refresh. Retry before dispatch.' >&2
+    exit 1
+}
+superbee status --json | python3 -c '
+import json, sys
+state = json.load(sys.stdin)
+sync = state["sync"]
+if (sync["state"] != "clean" or sync["upstream"] != "origin/board"
+        or any(sync[k] for k in ("ahead", "behind", "uncommitted"))
+        or any(state[k] for k in ("malformed", "unresolved_links", "link_type_violations"))):
+    sys.exit("Inspect superbee status before dispatch.")
+'
+printf 'Remote board %s\n' "$remote"
+python3 -B tools/review.py

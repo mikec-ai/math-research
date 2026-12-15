@@ -23,3 +23,5 @@ The proposed maximum Fourier dimension for a compact set with unique unordered s
 With Python 3.10 or newer, run `python3 -B unique-sums/verify.py`. The scripts use only the standard library. See the [verification guide](unique-sums/README.md#replay) for the Lean and manuscript builds.
 
 The [research process](METHOD.md) records how we choose a task, test a proof and distinguish a failed method from a false statement.
+
+See [Delegate a research review](DELEGATION.md) for subscription CLI setup, board refresh and reviewed agent feedback.
