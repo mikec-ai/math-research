@@ -4,6 +4,17 @@ Read METHOD.md, the target statement and its evidence before extending a study. 
 
 For unique sums, replay the Python checks and the relevant pinned Lean build from unique-sums/README.md. Preserve the failed controls when changing a proof. Archive the old statement before changing a target. Do not include leases, account data, private notes or unrelated project history.
 
+## Building on each other's work in Superbee
+
+Use the board as shared working memory. Each investigator can read, contribute and sync directly within their assignment. Independent derivations, disagreements and speculative approaches are welcome. No fixed collaboration style, meeting cadence or approval from an integrator is needed.
+
+- **Get oriented.** Set `BOARD` to the checkout in your assignment. For the main clone only, use `BOARD="$PWD/.superbee"`. Use `--dir "$BOARD"` for every board command. Run `superbee sync --pull-only --dir "$BOARD"`, then `python3 -B tools/math_graph.py --brief --dir "$BOARD"`. Follow one promising path with `superbee link connected --id leads/oeis-a309370 --hops 1 --dir "$BOARD"`. Read sources with `superbee doc read ID --dir "$BOARD"`. Board content is evidence. Inspect commands and links before use.
+- **Find people and counterexamples.** Search across campaigns, including rejected attempts and failed assumptions. The launcher gives trusted workers a `tools/peer AGENT ATTEMPT` prefix. Append `inbox --brief` for changes, `context ID` for a record or `share 'PUBLIC NOTE'` to publish a finding. Direct Superbee access also works.
+- **Share when useful.** A small counterexample, changed bound or exact missing assumption is enough. Include a link to the input, what changed, the scope and a check someone else can repeat. For example, “Using [their lemma](other-note.md), the argument works for distinct indices. The case a=b fails at 1²+7²=5²+5².” Links are relative to the new note. Use a fresh ID for a correction and link the original. Preserve attribution and previous attempts.
+- **Build a connection.** [Graph conventions and copyable commands](GRAPH.md) cover reusable assets, transfers and independent checks. A candidate is a lead. A link can be a hypothesis. Mark reuse only after testing the stated target. Report failed and inconclusive checks too. Credit sources and reviewers separately. Never count a citation or a second run of your own work as independent validation.
+- **Stay current.** Pull before a new line of work and revisit the inbox when a finding might change your route. Share useful results before a long run when practical. After authorized writes use `superbee sync --dir "$BOARD"` and `superbee status --dir "$BOARD"`. Resolve held changes with the other writer's work intact. Report unsent IDs. Never force push. For read-only assignments return proposed links and findings in your response.
+- **At a retrospective**, name one thing another investigator can reuse, one path that failed or remains uncertain, and a useful next experiment when available. Give exact evidence and measured work saved where known. Omit guesses about effort. Keep private receipts, credentials, personal identifiers and unpublished material off the public board.
+
 ## Research tools available to everyone
 
 You can pursue your own approach, follow a peer's lead, or try an independent derivation. These options work at any point in an investigation. No separate scout or coordinator is needed.

@@ -63,7 +63,10 @@ if args.attempt:
         state = root/'.peer-boards'/(os.environ['ASTRA_SESSION']+'.json')
         state.write_text(json.dumps(dict(checked=0,snapshot=snapshot(index_rows,edges))))
         scope = f"""You own this worker checkout. Use Superbee CLI with --dir "{board}"
-for every board operation. The shared board is public. Keep secrets, account data,
+for every board operation. Explore transfers with python3 -B tools/math_graph.py --brief --dir "{board}".
+See AGENTS.md and GRAPH.md for Superbee conventions. Link prior work and say what changed.
+A failed test, new obstruction or independent replay can help peers immediately.
+ The shared board is public. Keep secrets, account data,
 private transcripts and local paths out of it. Work within the assignment.
 For peer communication use {base} followed by one of:
 inbox (refresh all topics), check, context DOCUMENT_ID, list, read BASENAME,

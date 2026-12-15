@@ -1,6 +1,7 @@
 """Read-only campaign briefing. Refresh with tools/refresh-board first."""
 import argparse
 import brief
+import math_graph
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
@@ -56,7 +57,7 @@ def briefing(board):
                               text=True,capture_output=True)
         if refs.returncode or not refs.stdout.strip():
             missing.append(rev)
-    return dict(planned=[{'id':r['id'],'method':r['method']} for r in attempts if r['outcome']=='planned'],
+    return dict(math_graph=math_graph.read(board),planned=[{'id':r['id'],'method':r['method']} for r in attempts if r['outcome']=='planned'],
                 no_fetched_remote_ref=missing,discussion=notes,lesson_records=lessons,
                 participation=summarize(notes,lessons),
                 unreferenced=[r['id'] for r in notes if not r['cited_by']])
@@ -71,5 +72,6 @@ if __name__ == '__main__':
         rows = json.loads(subprocess.check_output(['superbee','list','--dir',str(args.dir),
             '--limit','0','--fields','outcome,generated','--json']))['docs']
         brief.board_view(rows)
+        math_graph.show(math_graph.read(args.dir))
     else:
         print(json.dumps(briefing(args.dir), indent=2, ensure_ascii=False))
