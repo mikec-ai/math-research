@@ -60,6 +60,8 @@ Smaller energy bounds {'mixed': 7500, 'quad': 4118, 'tie': 364}
 Running moments.py
 m=1, four distinct words. Independent signs give 1/4. Pairwise independence gives 1/2.
 96 exact weighted moments through m=12 and L=10000. At L=25, m=2: 152569/9765625
+Running peer.py
+p=7: 119 sums before correction, 120 modulo 400 after. Signed excess 360 for n=10, 210 for n=9.
 Running resilience.py
 9216 retained-subset and difference checks passed
 Running shift.py

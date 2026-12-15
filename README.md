@@ -25,3 +25,5 @@ With Python 3.10 or newer, run `python3 -B unique-sums/verify.py`. The scripts u
 The [research process](METHOD.md) records how we choose a task, test a proof and distinguish a failed method from a false statement.
 
 See [Delegate a research review](DELEGATION.md) for subscription CLI setup, board refresh and reviewed agent feedback.
+
+The [one-third window](unique-sums/short-window.md) preserves the exact collision test for sets with at least four elements. The proof is checked in Lean 4.19.0. For the open size question, see [the obstruction to one smaller-window construction](unique-sums/block-caps.md).

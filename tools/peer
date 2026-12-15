@@ -3,15 +3,19 @@
 import argparse, json, os, re, secrets, subprocess, sys
 from pathlib import Path
 
+MODELS = json.loads(Path(__file__).resolve().with_name('models.json').read_text())
+if not all(re.fullmatch('[a-z0-9-]+', key) and re.fullmatch('(anthropic|google)/[a-z0-9.-]+', value)
+           for key, value in MODELS.items()):
+    sys.exit('Invalid model alias or unsupported provider.')
+
 ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
 BOARD = ROOT/'.peer-boards'/os.environ.get('ASTRA_WORKER','') if os.environ.get('ASTRA_WORKER') else ROOT/'.superbee'
 os.environ['SUPERBEE_NO_AUTOPULL'] = '1'
-MODELS = {'fable':'anthropic/claude-fable-5-2', 'hydrogen':'google/gemini-4-hydrogen-medium'}
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('agent', choices=MODELS)
 p.add_argument('attempt')
-p.add_argument('action', choices=['list','read','post','check','context','pull','sync'])
+p.add_argument('action', choices=['list','read','post','check','context','pull','sync','inbox','share'])
 p.add_argument('value', nargs='?')
 a = p.parse_args()
 if not re.fullmatch('[a-z0-9][a-z0-9-]*', a.attempt) or not BOARD.is_dir():
@@ -37,7 +41,17 @@ if a.action in ('sync','pull'):
 target = 'proof-attempts/' + a.attempt
 record = bee('doc','read',target)
 prefix = 'peer-notes/' + a.attempt + '/'
-if a.action == 'post':
+if a.action == 'inbox':
+    from peers import activity, render
+    bee('sync','--pull-only')
+    render(activity(BOARD))
+elif a.action in ('post','share'):
+    if a.action == 'share':
+        if BOARD != ROOT/'.peer-boards'/a.agent:
+            p.error('Share from the assigned worker checkout.')
+        if bee('status')['sync']['state'] != 'clean':
+            p.error('Pending board edits. Inspect before syncing.')
+        bee('sync','--pull-only')
     if not a.value or not a.value.strip() or len(a.value.encode()) > 12000:
         p.error('Provide a non-empty note up to 12000 bytes.')
     key = prefix + a.agent + '-' + secrets.token_hex(6)
@@ -50,7 +64,11 @@ if a.action == 'post':
     saved = bee('doc','read',key)
     if saved.get('body','').strip() != note.strip():
         raise SystemExit('Readback failed for ' + key)
-    print(key)
+    print(key, flush=True)
+    if a.action == 'share':
+        if bee('status')['sync']['uncommitted'] != 1:
+            sys.exit('Review concurrent edits before sync.')
+        print(bee('sync'))
 elif a.action == 'context':
     if not a.value or not re.fullmatch(r'(?:proof-attempts|research-(?:questions|claims|observations|sources))/[a-z0-9-]+', a.value):
         p.error('Provide a research document ID.')

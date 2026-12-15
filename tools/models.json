@@ -1,0 +1,7 @@
+{
+  "fable": "anthropic/claude-fable-5-2",
+  "carbon": "google/gemini-4-carbon-high",
+  "neon": "google/gemini-4-neon-xhigh",
+  "hydrogen": "google/gemini-4-hydrogen-medium",
+  "hydrogen-xhigh": "google/gemini-4-hydrogen-xhigh"
+}

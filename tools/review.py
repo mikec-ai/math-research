@@ -164,10 +164,14 @@ if __name__ == "__main__":
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
+        from peers import activity, render
         report = review(*read_board(args.dir))
+        report["peer_notes"] = activity(args.dir)
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError) as error:
         parser.exit(1, f"Cannot read research board. {error}\n")
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         print_report(report)
+        print(f"Peer discussion · {len(report['peer_notes'])} notes outside the evidence counts")
+        render(report["peer_notes"])

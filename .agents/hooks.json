@@ -1,0 +1,7 @@
+{
+  "math-peer-notifications": {
+    "PostToolUse": [
+      {"matcher": ".*", "hooks": [{"type":"command","command":"python3 -B tools/notice.py","timeout":18}]}
+    ]
+  }
+}
