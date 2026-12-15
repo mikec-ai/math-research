@@ -5,7 +5,7 @@ title: >-
   the .98 plus o to mixed energy
 generated:
   by: openai/codex
-  at: '2026-12-15T21:35:23.592Z'
+  at: '2026-12-15T21:36:31.191Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/green47-58-astra3.md) · [prior](../green47-58-astra2/coord-retro.md) · [tradeoff](../green47-58-astra2/attack-tradeoff.md) · [individual Fourier bounds](../green58-astra1/moment-bootstrap.md) · [triangles](review-triangles.md) · review · gpt-6.3-astra
@@ -54,3 +54,9 @@ The averaged divisor bound conditional on z gives
 Here h is uniform on H. For each h the expected reciprocal of the exact integer fiber size for z is |X_h−D'|/(|X_h||D'|) ≤ 1/Q, giving diagonal cost O(1/log N). For all h the residue law of z has maximum nontrivial Fourier coefficient at most that of uniform D'. This last maximum has weighted sum o(1) through Q by individual amplification on compact power ranges and |D∖D'|=o(|D|). Hence replacing l(v−z) in expectation by β costs o(1) in weighted sum, uniformly in h, by Parseval against f(v)l(v−h). Also β can be replaced by 1/2 in weighted sum.
 
 Through min(Q,|H|) of exponent c=min(q,k) this yields ∑ w_p E θ_p=c/8+o(1). In the remaining range to Q we use λ≤1/2, obtaining ∑ w_p E θ_p ≤ (q−c)/4+o(1). Cauchy separately costs ≥8c+4(q−c)−o(1) overall. This proves q+c≤.25. If s>.365 then q>.125 and c must equal k, giving k+s≤.49. Thus k+2s≤.98 in this case. If s≤.365 use k+2s≤.5+s instead. Taking largest dyadic contributions and using r≤ceil(N^.49) proves both stated tail bounds.
+
+### Self-difference version and the operator test
+
+For self differences replace X_h by A'∩(h+A') and replace l(v−h) by f(v−h) in λ and θ. The other factor l(v−z) stays unchanged, since z still uses the opposite parent D'. Now λ≤α, which is 1/2+o(1) in weighted mean absolute error through Q₀. Thus the **second** bound q+min(q,k)≤.25 remains unchanged and k+s≤.49 holds for s>.365. For the first sieve, λ≤1 through R gives 4b+(s−b)≤1, forcing k<.25 for s>.25. This already gives k+2s≤.98 when s≤.365. Hence both tail bounds hold for self differences as well, by a route independent of the grid in [optimal partition](weighted-optimal.md). The same proof on reflecting and interchanging sides covers B.
+
+In particular for each parent ∑ r_{S−S}³≤N^(1.48+o(1)) by splitting at .25+ε and using total pairs on the lower part. Thus ∑ r_A r_B²≤N^(1.48+o(1)) by Hölder, giving the fourth operator moment in [the good-sum test](sources-schatten.md) directly.
