@@ -11,6 +11,7 @@
 * [Can fixed shifts alone force the constant?](us-average.md)
 * [Can near equality force a contradiction?](us-stability.md)
 * [Can one third of the span detect every failure?](us-third-window.md)
+* [Can spectral transitions force a strict leading gain?](us-spectrum-r5.md)
 * [Can the construction also pass exact pair uniqueness?](us-sidon-control.md)
 * [Can the extremal rows coexist at the required density?](us-dense.md)
 * [Check the original finite moment](us-moment.md)

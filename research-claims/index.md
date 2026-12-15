@@ -14,5 +14,6 @@
 * [Smaller logarithmic coefficient](us-secondary.md)
 * [Test a quantitative Fourier estimate](us-decay.md)
 * [The original finite estimate](us-moment.md)
+* [The sharp outside-count relaxation without pair uniqueness](us-outside.md)
 * [Unique sums forbid integrable critical moments](us-upper.md)
 * [What remains in H2](us-reduction.md)

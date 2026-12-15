@@ -2,20 +2,18 @@
 type: github.com/holaxis-ai/superbee-plugins/proof-attempts/Proof Attempt
 title: Trace peer notes into reproducible evidence
 target: us-241
-revision: d0dd2709075ae606956142e3a631da128ae1ffb2
+revision: 1f5d98937951607b814d35445e5c5be8610305f2
 method: >-
   Astra, research steward. Audit which peer results have entered typed evidence
   and which revisions readers can replay. No mathematical inference from note
   counts.
-outcome: planned
-replay: >-
-  Read the linked predecessor and reproduce its control before testing the new
-  step.
+outcome: checked
+replay: python3 -B tools/peer_review.py and python3 -B -m unittest discover -s tests
 budget: 'One route, exact control, independent review.'
 revisit_when: Change the tested statistic or hypothesis and keep the prior control.
 generated:
   by: openai/codex
-  at: '2026-12-15T16:58:02.926Z'
+  at: '2026-12-15T17:11:43.425Z'
 superbee_updated_by: openai/codex
 ---
 # Target and assumptions
@@ -28,10 +26,12 @@ Astra, research steward. Audit which peer results have entered typed evidence an
 
 # Result and next test
 
-In progress. Primary test is a strict leading improvement for H2. Keep any relaxation or method limitation separate.
+The initial checkout lacked three files used for the one-third test. The peer branch supplied them. Integrated the two mathematical commits and reproduced all four Short declarations with all eight new residue declarations. The tool detects unreferenced notes and local file gaps only. File presence alone cannot establish successful replay.
 
 [addresses](../research-questions/us-241.md)
 
 [tests claim](../research-claims/us-241.md)
 
 [revises attempt](us-diagonal.md)
+
+[observed result](../research-observations/us-steward-r4.md)
