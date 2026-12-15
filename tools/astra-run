@@ -125,6 +125,14 @@ try:
     meta['exit']=result.returncode
 finally:
     meta['elapsed_seconds']=round(time.time()-meta['started'],2)
+    try:
+        seen=json.loads(state.read_text())
+        for key in ('hook_refreshes','hook_notices'):
+            meta[key]=int(seen.get(key,0))
+        if not meta['hook_refreshes']:
+            print('No automatic Superbee refresh recorded. Check direct inbox activity.', file=sys.stderr)
+    except (OSError, ValueError, TypeError, AttributeError):
+        print('Hook activity unavailable.', file=sys.stderr)
     receipt.write_text(json.dumps(meta))
     state.unlink(missing_ok=True)
 sys.exit(result.returncode)

@@ -18,3 +18,9 @@ class CampaignTests(unittest.TestCase):
         counts=summarize([{'author':'test/v1','cited_by':[('peer-notes/n','disputes')]}],[r,r])
         self.assertEqual(counts['test/v1']['reviewed_observations'],1)
         self.assertEqual(counts['test/v1']['linked_reviews'],0)
+
+    def test_refresh_receipt(self):
+        from notice import refresh_stats
+        seen = refresh_stats({'snapshot': {'private': 'body'}}, [])
+        seen = refresh_stats(seen, ['edited a', 'new b'])
+        self.assertEqual(seen, {'hook_refreshes': 2, 'hook_notices': 1})

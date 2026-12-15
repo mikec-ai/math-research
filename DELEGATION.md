@@ -77,3 +77,7 @@ Run `python3 -B tools/review.py` for a retrospective after a meaningful result o
 Start a separate investigator with [the integration brief](tools/research-integration.md). Use `python3 -B tools/integrate.py` for a local report of planned work, linked reviews, attribution, unresolved references and replay availability. A missing fetched reference warrants a remote check. The report does not rank models or certify mathematics.
 
 Trusted native runs record the exact configured model, random run ID, attempt, code revision, elapsed time and exit status in ignored `.peer-boards/*.run.json` files. No prompt or transcript is stored there. The helper attaches that ID to new contributions. Keep account identity private. An exit code measures execution only. Cite the evidence behind each assessment.
+
+For the handoff, include the [peer review report](tools/peer-review.md) from the parallel team. Run `python3 -B tools/peer_review.py` after refreshing. It audits referenced files and revisions locally. Each publisher owns synchronization of its own checkout. A linked review may cover only part of a note.
+
+After a trusted run, check `hook_refreshes` and `hook_notices` in its local receipt. These count successful hook snapshots and batches of notices produced. They do not establish that an agent read the notes. Zero refreshes means automatic discovery is unconfirmed. Direct `tools/peer` inbox checks and sync remain available. Earlier receipts without counters have unknown coverage.

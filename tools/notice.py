@@ -13,6 +13,11 @@ def response(event, text):
     return {'hookSpecificOutput': {'hookEventName':'PostToolUse', 'additionalContext':text}}
 
 
+def refresh_stats(seen, fresh):
+    return {'hook_refreshes': seen.get('hook_refreshes', 0) + 1,
+            'hook_notices': seen.get('hook_notices', 0) + int(bool(fresh))}
+
+
 def poll(event):
     session = os.getenv('ASTRA_SESSION','')
     worker = os.getenv('ASTRA_WORKER','')
@@ -41,7 +46,7 @@ def poll(event):
         if fresh and 'toolCall' in event and (event.get('error') or not isinstance(event.get('result'),str)):
             return {}
         f.seek(0)
-        json.dump({'checked':time.time(),'snapshot':current},f)
+        json.dump({'checked':time.time(),'snapshot':current,**refresh_stats(seen, fresh)},f)
         f.truncate()
     if not fresh:
         return {}
