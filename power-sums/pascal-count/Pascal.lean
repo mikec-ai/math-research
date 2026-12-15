@@ -12,7 +12,7 @@ lemma falling_nat {h x : ℕ} (hx : h ≤ x) :
   exact Finset.prod_congr rfl (fun k hk =>
     (Nat.cast_sub ((Finset.mem_range.mp hk).le.trans hx)).symm)
 
-private lemma clear_term {j n d h : ℕ} (hd : d ≤ j) (hj : j ≤ n) (hh : h ≤ d) :
+lemma clear_term {j n d h : ℕ} (hd : d ≤ j) (hj : j ≤ n) (hh : h ≤ d) :
     n.choose (j-h) * (j.factorial * (n-j+d).factorial) =
     n.factorial * (j.descFactorial h * (n-j+d).descFactorial (d-h)) := by
   have h₁ := factorial_mul_descFactorial (hh.trans hd)

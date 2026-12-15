@@ -1,4 +1,4 @@
-"""Rational interval tests for page 4. Standard Python, no floating point."""
+"""Rational interval tests for the asymmetric estimate. Standard Python, no floating point."""
 from fractions import Fraction as Q
 from math import comb, prod
 
@@ -50,7 +50,7 @@ def exercise(d, b, c):
     root = bracket(F, scale, d)
     assert rho[0] > Q(1,2) and 1-rho[1] >= Q(1,d*d)
     slope = poly_interval([(d,d-1),(-b,b-1),(-c,c-1)], *rho)
-    assert slope[1] <= -Q(1,d*d)
+    assert slope[1] <= -Q(1,2*d*d)
     gq = poly_interval([(-comb(d,2),d-1),(-comb(d,2),0),
                         (comb(b,2),b-1),(comb(a,2),b),
                         (comb(c,2),c-1),(comb(d-c,2),c)], *rho)
@@ -58,8 +58,8 @@ def exercise(d, b, c):
     # Interval for X - rho*Y, including uncertainty at both endpoints.
     low = Y*(root[0]-rho[1])
     high = Y*(root[1]-rho[0])
-    assert max(abs(low),abs(high)) <= 48*d**4
-    assert max(abs(low-max(shifts)),abs(high-min(shifts)))*Y <= 9604*d**12
+    assert max(abs(low),abs(high)) <= 32*d**4
+    assert max(abs(low-max(shifts)),abs(high-min(shifts)))*Y <= 4356*d**12
     # Negative control. Is the interval with opposite intercept sign disjoint?
     return (low+min(shifts))*Y > 10000*d**12 or (high+max(shifts))*Y < -10000*d**12
 

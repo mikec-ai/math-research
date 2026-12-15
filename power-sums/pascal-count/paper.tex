@@ -8,7 +8,7 @@
 \hypersetup{pdftitle={How many Pascal rows have a repeated pair sum?}}
 \setlength\parindent{0pt}\setlength\parskip{5pt}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{sea}A394957\quad /\quad RESEARCH DRAFT 02}
+\fancyhead[L]{\small\sffamily\color{sea}A394957\quad /\quad RESEARCH DRAFT 03}
 \fancyhead[R]{\small\sffamily\color{ink}15 DECEMBER 2026}
 \fancyfoot[L]{\small\sffamily\color{ink}Pascal pair sums\quad /\quad Counting exceptional rows}
 \fancyfoot[R]{\sffamily\thepage}
@@ -22,181 +22,209 @@
 \newcommand{\sd}{\sqrt{N}}
 \begin{document}
 \titleline{How many Pascal rows have a repeated pair sum?}
-For $n\ge0$, put $B_k=\bin nk$ for $0\le k\le n/2$. These are precisely the distinct entries in row $n$. Let $A(N)$ be the number of rows $n\le N$ in which two different unordered pairs of entries have the same sum. A pair may use an entry twice.
-
-\sub{Question and proposed theorem}
-Huber's \href{https://oeis.org/A394957}{OEIS A394957} conjecture [1] predicts exactly the rows
+For $n\ge0$, write $B_i=\bin ni$ for $0\le i\le n/2$. These are the distinct values in row $n$ of Pascal's triangle. Define
 \[
- \{6,7,19,52\}\ \cup\ \{z^2-2,z^2-3,z^2-4:\ z\in\Z,\ z\ge4\}.
+ A(N)=\#\left\{0\le n\le N:
+ \#\{B_i+B_j:0\le i\le j\le n/2\}<\bin{\lfloor n/2\rfloor+2}{2}\right\}.
 \]
-For every fixed $\eta>0$ the argument below gives
+Thus $A(N)$ counts rows where two different unordered pairs have equal sums. Both pairs may use repeated entries. Huber's \href{https://oeis.org/A394957}{OEIS A394957} conjecture [1] predicts exactly
 \[
-  \boxed{\displaystyle A(N)=3\sqrt{N}+
-  O_\eta\!\left(\exp\big((\log N)^{2/3+\eta}\big)\right).}
+ \{6,7,19,52\}\ \cup\ \{k^2-2,k^2-3,k^2-4:\ k\in\Z,\ k\ge4\}.
 \]
-In particular, the error is $O_\eps(N^\eps)$ for every $\eps>0$. We bound even the number of individual equalities outside the three standard patterns by the same error. This allows infinitely many extra rows. A single extra row would refute the conjecture.
-
-\sub{What counts as an equality}
-The $B_k$ strictly increase on the indicated half. A shared member of two pairs forces equality of the other members. Otherwise the smallest and largest entries must occur together, giving exactly one ordering
+\sub{Proposed partial result}
+For every fixed $\eta>0$, the argument in this draft gives
 \[
- B_i+B_j=B_r+B_s,\qquad 0\le i<r\le s<j\le n/2.
+ \boxed{\displaystyle A(N)=3\sqrt{N}+
+ O_\eta\!\left(\exp\big((\log N)^{2/3+\eta}\big)\right).}
 \]
-Write $d=j-i$, $b=j-r$, $c=j-s$, $a=d-b$ and $t=n-2j$. Then $1\le c\le b<d$. The span is $d$ and the two endpoint gaps are $a,c$.
+The error is $O_\eps(N^\eps)$ for every $\eps>0$. The same error bounds the number of individual equalities on rows outside the square families and $\{6,7\}$. In particular 19 and 52 are charged to the error. This estimate allows infinitely many further rows. A single further row would refute the conjecture.
 
-The three standard patterns have $j=z(z-1)/2$ and $(d,b,c)=(2,1,1),(3,2,1),(4,2,2)$ respectively with $n=z^2-d$. Page 3 verifies the identity. They apply when $z\ge4$, and the first two also give 7 and 6 at $z=3$. The other witnesses $(n,i,r,s,j)$ are $(19,4,6,6,7)$ and $(52,16,19,20,21)$. Disjointness gives $3\sqrt N+O(1)$ rows.
+\sub{Verification status}
+The main formal theorem, \texttt{error\_of\_rectangles}, gives for each positive integer $k$ and all sufficiently large $N$
+\[
+ \big|A(N)-3\lfloor\sqrt N\rfloor\big|^k\le N
+\]
+under one explicit hypothesis on residues of primes. Page 2 states this hypothesis and gives a hand argument using Matomäki et al.\ [2]. The application of [2] and the sharper exponential rate await review. The lower bound $3\lfloor\sqrt N\rfloor\le A(N)+9$ is unconditional in Lean.
 
-\sub{Strategy}
-Primes that divide just one of two short products force an upper bound on $d$. An increment comparison and a balanced expansion then leave only $a>c$ for large exceptional rows. At fixed gaps those solutions lie close to a line. Integer points in a short part of this strip must be collinear, and a rational line of the relevant slope meets the collision equation at most $d$ times.
+The theorem \texttt{listed\_defective} proves unconditionally that every listed row has a repeated sum. Under the same prime hypothesis, \texttt{few\_counterexamples} gives $B(N)^k\le N$ eventually for each $k\ge1$, where $B(N)$ counts failures of the exact equivalence in [1] through row $N$.
 
-\sub{Status}
-This is a hand proof for review. Pages 4 and 5 isolate the precise input to a Lean-checked counting theorem. Page 6 lists the verification boundary, computational controls and references. No claim of external acceptance or priority is made.
+\sub{The variables}
+The $B_i$ strictly increase on this half. If two different pairs have equal sums they cannot share a member, and the smallest and largest entries must be paired. Consequently
+\[
+ B_{j-d}+B_j=B_{j-b}+B_{j-c},\qquad 1\le c\le b<d\le j\le n/2.
+\]
+Call $(d,b,c)$ the shape, $d$ the span, $a=d-b$ and $c$ the endpoint gaps. Put $t=n-2j$, $X=j$, $Y=j+t+d=n-j+d$, $z=Y-X=t+d$, $m=X+Y=n+d$. Write $(x)_h=\prod_{i<h}(x-i)$ for falling factorials. Clearing denominators gives
+\[
+ F(X,Y)=(X)_d+(Y)_d-(X)_b(Y)_{d-b}-(X)_c(Y)_{d-c}=0.
+\]
+Prime residues control the span. For a bounded span, integer points can be counted along lines when $a\ne c$ and along parabolas when $a=c$.
 \newpage
-\titleline{1\quad A uniform bound for the span}
-Set $X_h=j-h$, $Y_h=j+t+1+h$ and $X_{u:v}=\prod_{u\le h<v}X_h$, similarly for $Y$. Then $R_h=B_{j-h}/B_j=X_{0:h}/Y_{0:h}$, and $1+R_d=R_b+R_c$. Thus $2R_1>1$, so $3j>n+1$. For $x_k=(t+2k+1)/(n+1)$,
+\titleline{1\quad The analytic input}
+Set $g_d=1+\lfloor\log_2 d\rfloor$. The following is the entire extra assumption in the main formal theorem. It mentions only integers, residues and primes.
+
+\sub{Prime rectangles}
+For each positive integer $w$ there exist positive integers $C,L,d_0$ such that whenever
 \[
- R_h=\prod_{k<h}\frac{1-x_k}{1+x_k}\le e^{-2h(t+h)/(n+1)}.
+ d\ge d_0,\qquad C(t+d)\le Z\le d^w,\qquad d/g_d^2\le\ell\le d,
 \]
-We have $R_b>1-R_1\ge1/n$. Also $R_dY_{0:b}$ is a positive integer by the equality and $c\le b$, so $R_d\ge n^{-b}$. Hence $b(t+b)\le n\log n$ and $d(t+d)\le nb\log n$. These imply $d\le(n\log n)^{3/4}$ and, by multiplication, $t\le n\log n/\sqrt d$. Clearing denominators gives
+at least $\ell/(L g_d)$ distinct primes $p$ satisfy
+\[
+ \boxed{10d\le p\le 2000d,\qquad Z\bmod p<\ell,\qquad 2(t\bmod p)\le p.}
+\]
+Here $Z,t,d,\ell$ are nonnegative integers. Lean permits $C,d_0=0$ in the existential statement, equivalently since either may be increased.
+
+\sub{Hand argument from the equidistribution estimate in [2]}
+We give the stronger version with $Z\le\exp((\log d)^{1/\beta})$ for fixed $2/3<\beta<1$. This subsumes every fixed polynomial range for sufficiently large $d$. Choose $P=10d$ if $t\ge100d$ and $P=1000d$ otherwise. Let $\delta=\ell/(2P)$. Scale a fixed nonzero smooth bump taking values in $[0,1]$ and supported inside $(0,1)$ to $(0,\delta)$, then periodize it to obtain $f_\delta$. In the first case take another fixed periodic bump $h$, supported modulo one in $(1/4,1/2)$. In the second case set $h=1$ since $t<P/10$.
+
+For primes $P\le p\le2P$ the weight $f_\delta(Z/p)h(t/p)$ is at most one and vanishes unless both residue conditions hold. Proposition 1.12(ii) of [2] gives the sum of weights as
+\[
+ \int_P^{2P}f_\delta(Z/x)h(t/x)\,\frac{dx}{\log x}
+ +O_\beta(\delta^{-3}P\log^{-14}P).
+\]
+Use reciprocal exponent one, $A=14$, and $0<\eps<3/2-1/\beta$. Both frequencies are bounded by $\exp((\log P)^{3/2-\eps})$, and the $C^3$ norm is $O(\delta^{-3})$.
+
+Substituting $v=P/x$ and using nonnegativity bounds the integral below by a constant times $P/\log P$ times
+\[
+ I=\int_{1/2}^1 f_\delta(Zv/P)h(tv/P)\,dv .
+\]
+The mean $\mu$ of $f_\delta$ is $\asymp\delta$. The mean-zero part has a periodic primitive bounded by $2\mu$. Integration by parts gives
+\[
+ I=\mu\int_{1/2}^1h(tv/P)\,dv+O\big(\mu(P+t)/Z\big).
+\]
+The last integral has a fixed positive lower bound since $h=1$ or $t/P\ge10$. Choose $C$ large enough that the error absorbs at most half the main term, using $(P+t)/Z\le1000/C$. The error from [2] relative to $\delta P/\log P$ is $O(\delta^{-4}\log^{-13}P)=o(1)$ uniformly since $\delta\gg(\log d)^{-2}$. This yields the claimed lower bound.
+\newpage
+\titleline{2\quad From prime residues to a span bound}
+\sub{The centers are sufficiently far out}
+For $0<h\le d$ we have $B_{j-h}/B_j=(j)_h/(j+t+h)_h$. The equality on page 1 gives $B_j<B_{j-b}+B_{j-1}$, while $B_{j-1}/B_j=j/(n-j+1)\le 1-1/(n+1)$. Consequently
+\[
+ (j+t+b)_b\le(n+1)(j)_b,\qquad (j+t+d)_d\le n^b(j)_d.
+\]
+The second inequality follows from $(Y)_{d-b}\mid (X)_d$ by $F=0$, with the remaining $b$ factors each at most $n$.
+
+Take a positive integer $q$ with $n<2^q$. If $j\le M(t+h)$ for $M\ge1$, then
+\[
+ \frac{(j+t+h)_h}{(j)_h}\ge (1+(t+h)/j)^h,\qquad
+ (1+(t+h)/j)^M\ge 2 .
+\]
+Thus a ratio at most $2^r$ forces $h\le Mr$. If $j<C(t+d)$, first take $h=d$ to get $d\le Cqb$. Now $j\le C^2q(t+b)$, so $h=b$ gives $b\le C^2q^2$. In particular $d\le(Cq)^3$. For $n\le d^w$ take $q=w g_d$. For large $d$ we have $d>(Cq)^3$ and hence $C(t+d)\le X\le Y\le n$.
+
+\sub{Two short windows and a long one}
+Let $k=\lfloor d/g_d^2\rfloor+1$. Eventually $2k\le d$. A prime from page 2 for a window of length $\ell$ at $Z$ divides $(Z)_\ell$. It cannot divide both $(X)_d$ and $(Y)_d$. Otherwise it divides a difference $t+u$ with $1\le u<2d$, whereas $0<(t\bmod p)+u<p$.
+
+Taking $\ell=k$ at each center gives $(X)_k\nmid(Y)_d$ and $(Y)_k\nmid(X)_d$. Since $F=0$ also gives $(X)_c\mid(Y)_d$ and $(Y)_a\mid(X)_d$, we get $c,a<k$, so $b>d/2$. Finally use $\ell=\lfloor d/2\rfloor$ at $X$. The primes obtained divide $(X)_b$ and miss $(Y)_d$. The cleared equality rearranges as
+\[
+ (Y)_{d-c}\big((j+t+c)_c-(X)_c\big)
+  =(X)_b\big((Y)_a-(X-b)_a\big).
+\]
+Hence every one of these primes divides the positive difference on the left, which is at most $n^k$. But their number is at least $\lfloor d/2\rfloor/(L g_d)>wk$ for $g_d>6Lw$ and $d\ge g_d^2$. Their product exceeds $d^{wk}\ge n^k$, a contradiction.
+
+\sub{Sharper range by hand}
+If $d\ge\exp((\log n)^\beta)$, take $q=1+\lfloor\log_2 n\rfloor=O(g_d^{1/\beta})$. Still $(Cq)^3=o(d)$. The same argument applies using the stronger range on page 2. The prime product has logarithm $\gg d$ while $k\log n=O(d\,g_d^{1/\beta-2})=o(d)$. Thus $d<\exp((\log n)^\beta)$ for all sufficiently large rows.
+\newpage
+\titleline{3\quad Unequal gaps and a uniform line estimate}
+Let $x=X/Y$, $q=1/Y$, $G(q,x)=q^dF(x/q,1/q)$ and $g(x)=G(0,x)=1+x^d-x^b-x^c$, extending $G$ as a polynomial. Each product in $G$ has $d$ factors of the form $x-iq$ or $1-iq$ with $0\le i<d$. At a solution $dq\le x$ and $x+dq\le1$.
+
+\sub{Control of the linear terms}
+Write $L(r)=G_x(0,r)$, $Q(r)=-G_q(0,r)$. For $0\le r\le1$ and $R=|x-r|+dq$,
 \begin{align*}
- Y_{0:d}+X_{0:d}&=X_{0:c}Y_{c:d}+X_{0:b}Y_{b:d},\\
- X_{0:c}\mid Y_{0:d},\qquad Y_{b:d}&\mid X_{0:d},\\
- Y_{c:d}(Y_{0:c}-X_{0:c})&=X_{0:b}(Y_{b:d}-X_{b:d}).
+ |G(q,x)-g(r)|&\le4dR,\\
+ |G(q,x)-g(r)-L(r)(x-r)+Q(r)q|&\le2(dR)^2.
 \end{align*}
+Indeed all factors at both endpoints have absolute value at most one. With changes bounded by $R$, the difference of products through $i$ factors is at most $iR$ by telescoping. Appending a factor multiplies the old nonlinear remainder by the old factor and adds the old product difference times the factor change. Thus the new contribution is at most $iR^2$, giving a total at most $(dR)^2/2$ per product. In particular $|g(x)|\le4d^2q$.
 
-Fix $2/3<\beta<1$. Suppose $d\ge\exp((\log n)^\beta)$ along an unbounded sequence. Then $t+d=o(n)$ and $\log n\le(\log d)^{1/\beta}$.
+Write $g(x)=(1-x)(H(x)-T(x))$ with $H(x)=\sum_{i<c}x^i$ and $T(x)=\sum_{i<a}x^{b+i}$. When $a<c$, pair the terms of $T$ with the powers $x^1,\ldots,x^a$ to see $H-T\ge1$. Therefore $z\le4d^2$.
 
-\sub{Primes in one product only}
-Set $P=10d$ if $t\ge100d$ and $P=1000d$ otherwise. For $Z=j$ or $Z=j+t+d$ and $d/\log^2 d\le\ell\le d$ we claim that $\gg\ell/\log d$ primes in $[P,2P]$ divide a number in $(Z-\ell,Z]$ but no number in the opposite product.
+\sub{When $a>c$}
+At $r=1$, $L(1)=d-b-c\ge1$, $Q(1)=b(d-b)+c(d-c)\ge0$. Since $R\le2(1-x)$, the second bound gives $1-x\le8d^2(1-x)^2$, so $1-x\ge1/(8d^2)$.
 
-Put $w=\ell/(2P)$. Scale a fixed nonzero smooth bump valued in $[0,1]$ supported inside $(0,1)$ to $(0,w)$ and periodize it to obtain $f_w$. For $t\ge100d$ take a fixed such periodic bump $g$ supported modulo 1 in $(1/4,1/2)$, otherwise $g=1$. Positive weight $f_w(Z/p)g(t/p)$ forces $Z\bmod p<\ell$. A common prime would divide $t+u$ for $1\le u<2d$. If $t\ge100d$ this requires $\{t/p\}\ge4/5$, and otherwise $t+u<P$.
-
-By Matomäki et al.\ [2], the sum of weights over primes $P\le p\le 2P$ equals
+There is a $\rho\in(0,1)$ with $H(\rho)=T(\rho)$ by the endpoint signs. We have $1\le T(\rho)\le a\rho$, and $c\ge T(\rho)\ge a(1-d(1-\rho))$. Hence $\rho,1-\rho\ge d^{-2}$. If $v=x/\rho\le1$, then $T(x)\le v^c T(\rho)\le vH(x)$. Both inequalities reverse for $v\ge1$. It follows that
 \[
- \int_P^{2P} f_w(Z/x)g(t/x)\,\frac{dx}{\log x}
- +O_\beta(w^{-3}P\log^{-14} P).
+ |g(x)|\ge(1-x)|x-\rho|,\qquad |x-\rho|\le32d^4 q.
 \]
-Indeed choose $0<\eps<3/2-1/\beta$, so $Z,t\le n\le\exp((\log P)^{3/2-\eps})$. The $C^3$ norm is $O(w^{-3})$. With $v=P/x$, nonnegativity bounds the integral below by a constant times $P/\log P$ times the unweighted integral over $[1/2,1]$. The mean $\mu$ of $f_w$ is $\asymp w$. Its mean-zero part has a periodic primitive bounded by $2\mu$. Thus integration by parts replaces $f_w(Zv/P)$ by $\mu$ at cost $O(\mu(P+t)/Z)=o(\mu)$ in the unweighted integral. The integral of $g(tv/P)$ is bounded below since $g=1$ or $t/P\ge10$. Relative to $wP/\log P$ the error is $O(w^{-4}\log^{-13}P)=o(1)$.
+This also proves uniqueness. Apply the two bounds on $g(\rho-h)$, with $q=0$, $h=\min(\rho,(1-\rho)/(4d^2))$, to get $1-\rho\le |L(\rho)|+2d^2h$. Hence $|L(\rho)|\ge1/(2d^2)$.
 
-The endpoint divisibilities force $c,a<d/\log^2d$. Now $b>d/2$. Applying the claim at $j$ to length $b$ forces $\gg d/\log d$ distinct primes into $Y_{0:c}-X_{0:c}>0$ by the last identity. Its logarithm is at most $c\log n=o(d)$, a contradiction. Thus $d<\exp((\log n)^\beta)$ eventually.
+Finally take $r=\rho$ with $R\le33d^4q$ in the second product bound. With the single intercept $w=Q(\rho)/L(\rho)$ for this shape we obtain
+\[
+ \boxed{\displaystyle Y|X-\rho Y-w|\le4356d^{12}.}
+\]
 \newpage
-\titleline{2\quad Unequal increments and the balanced case}
-The increments $B_{j-h}-B_{j-h-1}$ are proportional to $(t+2h+1)w_h$, where $w_h=\prod_{k<h}(j-k)/(j+t+k+2)$. This follows by taking successive ratios. The sum over $b\le h<d$ equals that over $0\le h<c$. Every weight in the first sum is strictly smaller than every weight in the second, so removing them yields a positive integer
-\[
- 1\le I=a(t+2d-a)-c(t+c)\le a(t+2d-a)\max_{h<d}(1-w_h)
- \le 12d^2(t+d)^2/n .
-\]
-Indeed $1-w_h\le 3d(t+2d)/n$ by summing the losses in each factor and using $j>n/3$. If $a<c$, then $I>0$ gives $t<2d^2$, whence $n\ll d^6$, impossible for large $n$ by page 2. If $a>c$, then $I\ge t+d$ since $2ad-a^2-c^2=ad+ab-c^2\ge d$. Hence $n\le12d^2(t+d)$.
+\titleline{4\quad Balanced gaps and a family of parabolas}
+Assume $a=c$, so $d=b+c$. Set $u=z^2-m$. For $b\le2$, the shapes $(d,b,c)$ are $(2,1,1),(3,2,1),(4,2,2)$. Direct expansion gives $F$ equal to $u$, $(m-2)u$, $(m-2)(m-3)u$ respectively. Thus $n=z^2-d$ and $j=z(z-1)/2$. These yield all three families for $z\ge4$ and rows $7,6$ for $z=3$. The other witnesses $(n,j,d,b,c)$ are $(19,7,3,1,1)$ and $(52,21,5,2,1)$.
 
-\sub{Equal gaps $a=c$}
-If $(t+2)^2>n+2$, the second difference $B_j-2B_{j-1}+B_{j-2}$ is positive by the binomial ratios, as are those at all smaller indices down to 2. Strictly decreasing increments in $h$ contradict equality for two blocks of the same length. Thus $t\le\sqrt{n+2}$.
-
-Set $m=n+d$, $z=m-2j=t+d$, $u=z^2-m$. Write $(m)_h$ for the falling factorial. Define
+\sub{A finite error bound}
+For any balanced shape, $g(x)=(1-x^c)(1-x^b)\ge(1-x)^2$. The previous page gives $z^2\le4d^2Y\le4d^2m$. We claim $|u|\le256d^8$. For $m<16d^4$ this already follows by $0\le z\le m$. Otherwise set
 \[
- P_h=h![y^h](1+y)^{m-j}(1-y)^j,\qquad
- W_h=\frac{1}{ab}\sum_{\substack{k+l=h\\k,l\ \mathrm{odd}}}\bin ak\bin bl .
+ \tau=z/m,\qquad q'=2/m,\qquad R=4d^2/m,\qquad \tau^2\le R,\quad 4d^2R\le1.
 \]
-The collision is $[x^j](1+x)^n(1-x^a)(1-x^b)=0$. Expand each difference by $2^a(1-x^a)=((1+x)+(1-x))^a-((1+x)-(1-x))^a$, and similarly for $b$. The coefficient of $(1+x)^{m-h}(1-x)^h$ at $x^j$ divided by $\bin mj$ is $P_h/(m)_h$, by counting the intersection of a random $j$-set and a random $h$-set in either order. Cancelling common factors yields
-\[
- 0=\sum_{\substack{2\le h\le d\\ h\ \mathrm{even}}} W_hP_h/(m-2)_{h-2}.
-\]
-Logarithmic differentiation gives $P_0=1,P_1=z,P_2=u$ and $P_{h+1}=zP_h-h(m-h+1)P_{h-1}$. As $W_2=1$, for $b\le2$ only $u=0$ remains. This is precisely the square condition, with $j=z(z-1)/2$.
+For each $h=d,b$ consider $(X)_h(Y)_{d-h}(q')^d$. Factor $i$ for $0\le i<d$ is $1-v_i+\sigma_i\tau$. For $i<h$ take $(\sigma_i,v_i)=(-1,iq')$ and for $i\ge h$ take $(1,(i-h)q')$. Thus $0\le v_i\le R$. Replacing $\tau$ by $-\tau$ swaps $X,Y$.
 
-Suppose $b\ge3$ and $n$ tends to infinity. Then $z\le2\sqrt m$ eventually. Induction gives $|P_h|\le3^hh!m^{h/2}$. Also $(m-2)_{h-2}\ge m^{h-2}/2$ since $d^2=o(m)$, and $W_h\le d^{h-2}/(h-2)!$ by bounding binomials termwise. For fixed even $r\ge4$, summing this majorant from $h=r$ costs $O_r(d^{r-2}m^{2-r/2})$ since $3d/\sqrt m=o(1)$. Thus $u=O(d^2)$.
-
-Let $A=W_4$, $B=W_6$, taking absent terms as zero. Substitution of the recurrence through order six with the tail from eight gives
+After $i$ factors let $P,Q$ be the half-sum and half-difference of the two products, $S$ the sum of the signs, $K$ the sum of the losses $v_i$. Start at $(1,0,0,0)$. A step gives
 \[
- (1-4A/m)(u-2A)=8(A^2+A-2B)/m+O(d^6/m^2).
+ P'=(1-v)P+\sigma\tau Q,\qquad Q'=(1-v)Q+\sigma\tau P.
 \]
-The algebra is detailed on page 6. The numerator on the right is positive of order $d^4$ since $b\ge d/2$ and $b\ge3$. Therefore $u-2A$ is eventually positive and tends to zero, contradicting $u-2A\in\tfrac13\Z$.
-\newpage
-\titleline{3\quad A line for every asymmetric shape}
-For large rows outside the standard patterns, $a>c$. Let $X=j$, $Y=n-j+d$, $x=X/Y$, $q=1/Y$. We have $n/2\le Y\le n$, $X\ge d$ and $1-x=(t+d)/Y\ge 1/(12d^2)$ by page 3. Multiplication of the binomial equality by $j!(n-j+d)!/n!$ gives
-\[
- F(X,Y)=(X)_d+(Y)_d-(X)_b(Y)_a-(X)_c(Y)_{d-c}=0 .
-\]
-The polynomial $G(q,x)=q^d F(x/q,1/q)$ extends to $q=0$. Define $S_k(x)=1+x+\cdots+x^{k-1}$. Then
-\[
- g(x)=G(0,x)=1+x^d-x^b-x^c=(1-x^c)(1-H(x)),\quad
- H(x)=x^b S_a(x)/S_c(x).
-\]
-Because $a>c$, each additional term $x^i/S_c(x)$ for $i\ge c$ increases on $(0,1]$. Hence $H(x)/x$ is nondecreasing. As $H(1)=a/c>1$ and $g(1/2)>0$, there is a unique $\rho\in(1/2,1)$ with $H(\rho)=1$, and $|x-\rho|\le\rho|H(x)-1|$.
-
-The identity $c\ge S_c(\rho)=\rho^b S_a(\rho)\ge a\rho^{d-1}\ge a(1-(d-1)(1-\rho))$ implies $1-\rho\ge d^{-2}$. Also $H'(\rho)\ge1/\rho$ by monotonicity of $H(x)/x$. Hence
-\[
- |g'(\rho)|=(1-\rho^c)H'(\rho)\ge 1-\rho\ge d^{-2}.
-\]
-
-\sub{A finite product estimate}
-Consider two lists of $d$ factors with absolute values at most one. If each change has size at most $R$, the products differ by at most $dR$. After subtracting the linear terms the error is at most $(dR)^2$. Indeed, on appending a factor, the first bound follows by telescoping. The remainder for $m+1$ factors equals the old appended factor times the remainder for $m$ factors plus the change in that factor times the product difference for the first $m$. Thus the new bound is at most $(mR)^2+mR^2$.
-
-Each of the four products in $G$ has factors $x-kq$ or $1-kq$ for $0\le k<d$, all in $[0,1]$ at the solution. First compare to $(0,x)$ with $R=d/Y$. Then
-\[
- |g(x)|\le4d^2/Y,\qquad |x-\rho|\le |g(x)|/(1-x^c)\le48d^4/Y.
-\]
-Next compare to $(0,\rho)$ with $R=49d^4/Y$. By the linear terms in the four products,
-\[
- |g'(\rho)(x-\rho)+G_q(0,\rho)/Y|\le4(49d^5/Y)^2.
-\]
-Thus, for an intercept $w=-G_q(0,\rho)/g'(\rho)$ depending only on the gaps,
-\[
- \boxed{\quad |X-\rho Y-w|\,Y\le 9604d^{12}.\quad}
-\]
-In particular the weaker constant $10000$ used on the next page is uniform over all asymmetric shapes. The finite product estimate is verified separately in Lean. Applying it to these products and deriving the slope estimates are hand arguments.
-\newpage
-\titleline{4\quad From a thin strip to a global count}
-\sub{Finite counting theorem}
-Consider a finite set of distinct tuples $(d,b,c,n,j)$ giving binomial equalities as on page 1, with $n\le N$ and $d\le D$ for a positive integer $D$. Assume that for each shape $(d,b,c)$ there are reals $\rho,w$ such that all its points $(X,Y)=(j,n-j+d)$ satisfy
-\[
- \rho d^2\ge1,\quad(1-\rho)d^2\ge1,\quad
- Y>40000d^{14},\quad |X-\rho Y-w|Y\le10000d^{12}.
-\]
-Then the number of tuples is at most
-\[
- \boxed{\quad (D+1)^3 \big(1+\lfloor\log_2 N\rfloor\big) \cdot 40001D^{13}.\quad}
-\]
-Here $N\ge1$. This conditional theorem is formalized as \texttt{PascalCount.count\_of\_fit}. No distributional or independence assumption on the points is needed.
-
-\sub{Proof}
-Fix the shape and a nonempty band $T\le Y<2T$, where $T=2^k$. Put $E=10000d^{12}/T$. Then $|X-\rho Y-w|\le E$. The height threshold implies $2E<d^{-2}\le\min(\rho,1-\rho)$. Divide the band into $K=40001D^{12}$ half-open intervals of length $L=T/K$. This ensures $4EL<1$.
-
-In one interval take any three points and subtract $\rho Y+w$ from their $X$ coordinates. This preserves doubled signed area. Each of the two determinant products has magnitude at most $2EL$. The original doubled area is an integer and has absolute value less than one, so all points of the interval are collinear.
-
-Two points with the same $Y$ have the same $X$, since their integer difference has magnitude at most $2E<1$. For any two distinct points the secant slope $v=\Delta X/\Delta Y$ is rational and differs from $\rho$ by at most $2E$, so $0<v<1$. Such a slope cannot be a root of the monic integer polynomial $g$. Restricting $F$ to the line $X=vY+u$ gives a polynomial in $Y$ of degree exactly $d$, with leading coefficient $g(v)\ne0$. Thus at most $d$ points occur in one interval. The same bound holds trivially for zero or one point. At fixed $d$, $X,Y$ recover $j,n$ uniquely.
-
-There are at most $(D+1)^3$ shapes, at most $1+\lfloor\log_2 N\rfloor$ bands since $1\le Y\le N$, and at most $KD$ points per shape and band. Multiplication proves the finite theorem.
-
-\sub{Conclusion of the asymptotic argument}
-Fix $2/3<\beta<\min(1,2/3+\eta)$. By pages 2 and 3, all but finitely many nonstandard collisions have $a>c$, $d<\exp((\log n)^\beta)$ and $Y\ge n/2>40000d^{14}$. Page 4 supplies the remaining hypotheses. With $D=\lceil\exp((\log N)^\beta)\rceil$, the logarithm of the finite bound is at most $16(\log N)^\beta+O(\log\log N)$, eventually smaller than $(\log N)^{2/3+\eta}$. Adding back the finitely many exceptions and counting the disjoint standard rows proves the proposed theorem.\hfill$\square$
-\newpage
-\titleline{5\quad Checks and references}
-\sub{Expansion used on page 3}
-For $v=a,b$ put $A_v=(v-1)(v-2)/6$ and $B_v=(v-1)(v-2)(v-3)(v-4)/120$. Then $A=A_a+A_b$ and $B=B_a+B_b+A_aA_b$. The recurrence gives
+Induction yields
 \begin{align*}
- P_4&=-2m^2+(2-4u)m+u^2+8u,\\
- P_6&=16m^3+(18u-80)m^2+(-12u^2-130u+64)m+u^3+40u^2+184u.
+ |P-1|&\le4i^2R,& |Q|&\le2i\tau,\\
+ |Q-S\tau|&\le6i^3 R\tau,&
+ |P-1+K-(S^2-i)\tau^2/2|&\le10i^4R^2 .
 \end{align*}
-For $u=O(d^2)$, expansion of the denominators yields
+Indeed $|P|\le2$ gives the first two steps by substitution. The last two signed remainders change by $-vQ+\sigma\tau(P-1)$ and $-v(P-1)+\sigma\tau(Q-S\tau)$ respectively, which give the displayed bounds using $\tau^2\le R$.
+
+At length $d$, the two values of $P$ for $h=d,b$ agree by $F=0$. Their $K$ values differ by $bcq'$ and their $S^2$ values by $4bc$. Subtracting gives $|2\tau^2-q'|\le20d^4R^2/(bc)$, hence $|u|\le160d^8$ in this range.
+
+\sub{No whole parabola for $b\ge3$}
+For fixed $u$, substitute $X=(z^2-z-u)/2$, $Y=X+z$ in $F$, of resulting degree at most $2d$. If it vanished identically, at both complex roots of $X=0$ we would have $(z)_d=0$. Both $z,1-z$ must then be nonnegative integers, forcing $u=0$. At $X=2$ we now require
 \[
- \frac{P_4}{(m-2)_2}=-2-\frac{4u+8}{m}+O(d^4/m^2),\qquad
- \frac{P_6}{(m-2)_4}=\frac{16}{m}+O(d^2/m^2).
+ (Y)_b\big((Y-b)_c-(2)_c\big)=0.
 \]
-Consequently $u-2A=(4Au+8A-16B)/m+O(d^6/m^2)$. Subtracting $4A(u-2A)/m$ from each side yields the formula on page 3. Direct expansion gives
+This forces integral $Y$ since $(2)_c=0$ for $c\ge3$ and the cases $c=1,2$ are linear or quadratic with integral roots. Then $z=Y-2$ is integral, impossible since $z^2-z=4$. Thus at most $2d$ points occur for each $u$.
+\newpage
+\titleline{5\quad Counting the integer points}
+\sub{One bound for all shapes}
+Let $N,D\ge1$. Count distinct tuples $(d,b,c,n,j)$ from page 1 with $n\le N$ and $d\le D$, omitting rows 6, 7 and the three square families. Their number is at most
+\begin{align*}
+ E(N,D)=(D+1)^3\Big[&(40000D^{14}+1)D\\
+ &+(1+\lfloor\log_2 N\rfloor)\,40001D^{13}\\
+ &+(512D^8+1)\,2D\Big].
+\end{align*}
+There are at most $(D+1)^3$ shapes. At a fixed shape $X,Y$ recover $j,n$ uniquely. The three terms in brackets come from the following counts.
+
+\sub{Short diagonals}
+If $a<c$ or $Y\le40000d^{14}$ then $d\le z\le40000D^{14}$ by page 4. At fixed $z$, substitute $X=Y-z$ into $F$. The resulting polynomial in $Y$ has degree at most $d$. At $Y=z$ its value is $(z)_d\ne0$. This gives at most $d$ points per diagonal.
+
+\sub{Long asymmetric strips}
+Suppose $a>c$ and $Y>40000d^{14}$. In a band $T\le Y<2T$ with $T$ a power of two, page 4 gives $|X-\rho Y-w|\le E_0=10000d^{12}/T$. The height cutoff gives $2E_0<d^{-2}\le\min(\rho,1-\rho)$. Divide the band into $K=40001D^{12}$ half-open intervals of length $T/K$.
+
+Within one interval, subtract $\rho Y+w$ from the $X$ coordinate. The doubled signed area of any triangle is unchanged, and its absolute value is at most $4E_0T/K<1$. The original area doubled is an integer, hence the points are collinear. Equal $Y$ forces equal $X$ since $2E_0<1$. The secant slope $v=\Delta X/\Delta Y$ through any two distinct points differs from $\rho$ by at most $2E_0$, so $v$ is rational and $0<v<1$.
+
+Restricting $F$ to this line $X=vY+w'$ gives leading coefficient $g(v)$ in degree $d$. This is nonzero by the rational root theorem since $g$ is monic with integer coefficients. Each interval therefore gives at most $d$ points. There are at most $1+\lfloor\log_2 N\rfloor$ bands because $1\le Y\le N$.
+
+\sub{Balanced shapes}
+The three shapes with $b\le2$ give only omitted rows. By page 5 each remaining balanced shape has at most $512D^8+1$ integer values of $u$, each giving at most $2D$ points. This proves the bound on tuples, and hence on the number of represented rows outside the omitted set.
+\newpage
+\titleline{6\quad What follows and what remains open}
+\sub{From the tuple bound to rows}
+For any positive $D$ bounding the spans on the retained rows through $N$,
 \[
- 90(A^2+A-2B)=(a^2-1)(a^2-4)+(b^2-1)(b^2-4).
+ 3\lfloor\sqrt N\rfloor-9\ \le\ A(N)\ \le\
+ 3\lfloor\sqrt N\rfloor+2+E(N,D).
 \]
+For the lower bound take the three disjoint families with $4\le z\le\lfloor\sqrt N\rfloor$ in the formulas on page 5. For the upper bound each family has $z\le\lfloor\sqrt N\rfloor+1$, and the two small rows cost at most two. Repeated representations on omitted rows never need to be counted.
 
-\sub{What is verified}
-Lean 4.19 with the pinned Mathlib checks the finite theorem on page 5 from its stated assumptions. This includes the factorial conversion for genuine binomial equalities, collinearity, the nonvanishing leading coefficient on a rational secant, the root bound, the band partition and the sum over shapes. Separate Lean results verify the product estimate on page 4 and the divisibility bound $P^{\#S}\le Y_{0:c}-X_{0:c}$ for a set $S$ of unmatched primes of size at least $P$ dividing $X_{0:b}$. The pinned sources and build instructions accompany this draft.
+Under the prime rectangle assumption, fix $k\ge1$, put $w=19k$ and take $D$ with $D^w\le N<(D+1)^w$. For all sufficiently large $N$, any $d>D$ has $n\le N<d^w$ and is excluded by page 3. Also $\lfloor\log_2 N\rfloor\le Dw\le D^2$ eventually, since $D+1\le2^D$. For $D\ge10^6$, the explicit formula gives $E(N,D)+9\le10^6 D^{18}\le D^{19}$ under that log bound. Raising the absolute error to power $k$ gives at most $D^w\le N$. The same holds for $B(N)$ since $B(N)\le E(N,D)$.
 
-The distribution estimate from [2], the application to shrinking windows, the increment and balanced arguments, the derivation of the line parameters and the asymptotic passage remain hand proofs. Lean does not establish either the asymptotic count or the conjecture here.
+For the sharper hand estimate fix $2/3<\beta<\min(1,2/3+\eta)$. By page 3 take $D=\lceil\exp((\log N)^\beta)\rceil$ for sufficiently large $N$, absorbing finitely many initial spans. Then $\log E(N,D)\le18(\log N)^\beta+O(\log\log N)$, which is eventually less than $(\log N)^{2/3+\eta}$. This proves the claimed estimate subject to the analytic argument.\hfill$\square$
 
-A separate \href{https://github.com/mikec-ai/math-research/blob/435517dc6247228757f0f3cb336911e167008c2a/connections/pascal-replay-100000.md}{finite computation} through row 100,000 found 943 equalities on 943 predicted rows. It is unnecessary for this proof.
+\sub{Review boundary}
+The Lean 4.19 sources check the implication from \texttt{PrimeRectangles} to the integer error bound on page 1. They include the row definition, extraction of an equality, all the shape estimates, the prime divisibility argument and the growth calculation. The prime rectangle assertion is a hypothesis of a theorem. Its derivation from [2] on page 2 remains a hand proof. The sharper rate also uses the wider frequency range by hand.
+
+The \href{https://lefttoask.com/p/oeis-a394957}{Left to Ask problem} still asks for an exact classification, including the two sporadic rows 19 and 52. The separate \href{https://github.com/mikec-ai/math-research/blob/435517dc6247228757f0f3cb336911e167008c2a/connections/pascal-replay-100000.md}{computation through 100,000} reported 943 equalities on 943 predicted rows. The proof uses no such search. No submission or independent acceptance is claimed.
 
 \sub{References and provenance}
 [1] F. Huber, \href{https://oeis.org/A394957}{OEIS A394957}, 2026, with \href{https://oeis.org/A394957/a394957.txt}{supporting note}. See also the \href{https://lefttosolve.com/p/oeis-a394957}{formal problem statement}. The three families and sporadic rows are from that question.
 
 [2] K. Matomäki, M. Radziwiłł, X. Shao, T. Tao and J. Teräväinen,
-\href{https://arxiv.org/pdf/2106.03335\#page=6}{\emph{Singmaster's conjecture in the interior of Pascal's triangle}}, preprint Proposition 1.12(ii), exponent 1, $A=14$. See also \href{https://doi.org/10.1093/qmath/haac006}{journal version}, Proposition 1.13(ii). Section 5 uses related prime windows. Page 2 adapts this to a difference of products.
+\href{https://arxiv.org/pdf/2106.03335\#page=6}{\emph{Singmaster's conjecture in the interior of Pascal's triangle}}, preprint Proposition 1.12(ii), exponent 1, $A=14$. See also \href{https://doi.org/10.1093/qmath/haac006}{journal version}, Proposition 1.13(ii). Section 5 uses related prime windows. Pages 2 and 3 adapt this to a difference of products.
 
 [3] This AI-assisted draft develops the project's \href{https://github.com/mikec-ai/math-research/blob/79e96434f3a5eb9759bc6c3b676f7aeb4910a9bd/peer-notes/pascal-astra1/coord-count.md}{counting argument},
 \href{https://github.com/mikec-ai/math-research/blob/79e96434f3a5eb9759bc6c3b676f7aeb4910a9bd/peer-notes/pascal-astra1/coord-window.md}{prime estimate},

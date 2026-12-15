@@ -1,46 +1,51 @@
 # How many Pascal rows have a repeated pair sum?
 
-[OEIS A394957](https://oeis.org/A394957) · [Question on Left to Solve](https://lefttosolve.com/p/oeis-a394957) · [Paper source](paper.tex) · [Prior work check](prior-work.md)
+[OEIS A394957](https://oeis.org/A394957) · [Left to Ask](https://lefttoask.com/p/oeis-a394957) · [Left to Solve](https://lefttosolve.com/p/oeis-a394957) · [Paper](paper.tex) · [Source audit](prior-work.md)
 
-**Internal partial result.** The original conjecture remains open. The argument concerns the number of exceptional rows, and permits even an infinite sparse sequence of them. There has been no external referee decision or submission.
+**Partial result for review.** The exact classification remains open. There is no external acceptance or submission. The proposed estimate permits even an infinite sparse sequence of extra rows.
 
-Let A(N) count rows through N in which two different unordered pairs of entries have equal sums. The available values are the distinct entries in that row. Either pair may repeat a value. The proposed estimate for every fixed η > 0 is
+Let $A(N)$ count rows $0\le n\le N$ where two different unordered pairs of entries have equal sums. Both pairs may use a repeated entry. Let $B(N)$ count failures through $N$ of the exact equivalence in the [indexed statement](https://github.com/lefttosolve2/open-math-agents/blob/89dcb9557f66fad3a4939dee43b144a16acdf7b1/statements/oeis-a394957.lean#L30-L40).
 
-$$
-A(N)=3\sqrt N+O_\eta\!\left(\exp((\log N)^{2/3+\eta})\right).
-$$
+## What Lean checks
 
-The main term comes from Felix Huber's three square-offset patterns. The argument bounds the number of **individual equalities** outside those patterns by the error term. This implies a bound of order $N^\varepsilon$ for every fixed positive ε. The previous [proof draft and finite replay](https://github.com/mikec-ai/math-research/blob/435517dc6247228757f0f3cb336911e167008c2a/connections/pascal-replay-100000.md) remain archived.
-
-## Formal result
-
-The main Lean theorem is [count_of_fit](Fit.lean). A hit is a tuple (d,b,c,n,j) with 1 ≤ c ≤ b < d ≤ j ≤ n/2 and
+1. [Statement.lean](Statement.lean) checks the sumset definition by reflexivity. The theorem "listed_defective" proves the known direction unconditionally. Rows 6, 7, 19, 52 and every $z^2-d$ with $z\ge4$ and $d\in\{2,3,4\}$ have a repeated sum. Thus $B(N)$ counts precisely the extra rows.
+2. [Total.lean](Total.lean) proves $3\lfloor\sqrt N\rfloor\le A(N)+9$ unconditionally. Its upper bound for an arbitrary span cutoff uses the explicit polynomial in [Exceptions.lean](Exceptions.lean). The finite count bounds individual equalities outside the square families and rows 6 and 7, so it includes the two further sporadic rows in the error.
+3. With **one explicit prime distribution hypothesis**, [few_counterexamples](Statement.lean) and [error_of_rectangles](Residues.lean) give, for each positive integer $k$ and all sufficiently large $N$,
 
 $$
-\binom n{j-d}+\binom n j=\binom n{j-b}+\binom n{j-c}.
+ B(N)^k\le N,\qquad \left|A(N)-3\lfloor\sqrt N\rfloor\right|^k\le N.
 $$
 
-Consider a finite set of distinct hits, n ≤ N, d ≤ D, D positive. Set X = j and Y = n−j+d. Assume that for each shape (d,b,c) there is **one** slope ρ and intercept w for all its hits, satisfying
+This gives an error of order $N^\varepsilon$ for every fixed $\varepsilon>0$. It does not give $B(N)=0$.
+
+## The remaining hypothesis
+
+[PrimeRectangles](Residues.lean) uses only integers and primes. Write $g=1+\lfloor\log_2 d\rfloor$. For each positive integer $w$ there must be constants $C,L$ such that for sufficiently large $d$, whenever $C(t+d)\le Z\le d^w$ and $d/g^2\le\ell\le d$, there are at least $\ell/(Lg)$ distinct primes satisfying
 
 $$
-\rho d^2\ge1,\qquad(1-\rho)d^2\ge1,\qquad Y>40000d^{14},\qquad
- Y|X-\rho Y-w|\le10000d^{12}.
+ 10d\le p\le2000d,\qquad Z\bmod p<\ell,\qquad 2(t\bmod p)\le p .
 $$
 
-Lean proves the cardinality is at most $(D+1)^3(1+\lfloor\log_2 N\rfloor)40001D^{13}$ for N ≥ 1. The hypothesis is called Fit in the code. It contains neither a count bound nor a bound on the number of points on a line.
+The assumption is a premise of the theorems. Page 2 of the draft argues for it by applying [Matomäki et al., Proposition 1.12(ii)](https://arxiv.org/pdf/2106.03335#page=6). That application, including the uniform lower bound for the integral, still needs verification. The stronger proposed rate for every $\eta>0$,
 
-| Checked component | Source |
+$$
+ A(N)=3\sqrt N+O_\eta\!\left(\exp((\log N)^{2/3+\eta})\right),
+$$
+
+uses a larger range of frequencies on pages 2 and 3 by hand. Neither the published analytic theorem nor its application has been formalized here.
+
+## Proof map
+
+| Step | Lean sources |
 |---|---|
-| Integer area and a rational secant strictly between slopes zero and one | [Strip](Strip.lean) |
-| Rational root obstruction and root count for the falling factorial equation | [Section](Section.lean) |
-| Genuine binomial equalities imply that equation | [Pascal](Pascal.lean) |
-| Partition a dyadic band and pull the bound back to distinct (n,j) pairs | [Band](Band.lean) |
-| Sum over all shapes and bands with no duplicate tuples | [Count](Count.lean) |
-| Explicit constants and the conditional finite theorem | [Fit](Fit.lean) |
-| Separate first- and second-order finite product bounds | [Products](Products.lean) |
-| Separate bound for the product of unmatched primes | [Primes](Primes.lean) |
+| Extract a tuple, clear denominators, exhibit the three square families | [Rows](Rows.lean), [Pascal](Pascal.lean), [Families](Families.lean) |
+| Force one line per large asymmetric shape with error at most $4356d^{12}/Y$ | [Products](Products.lean), [Blocks](Blocks.lean), [Expansion](Expansion.lean), [Slope](Slope.lean), [Line](Line.lean), [Asymmetric](Asymmetric.lean) |
+| Bound intersections with lines and diagonals, then sum over bands | [Strip](Strip.lean), [Section](Section.lean), [Band](Band.lean), [Count](Count.lean), [Fit](Fit.lean), [Diagonal](Diagonal.lean), [Unequal](Unequal.lean) |
+| Pair opposite products, bound the integer $u=(Y-X)^2-(X+Y)$ and rule out whole parabolas | [Parity](Parity.lean), [Centered](Centered.lean), [Balanced](Balanced.lean), [Nonzero](Nonzero.lean), [Parabola](Parabola.lean), [CountBalanced](CountBalanced.lean) |
+| Count all shapes and the actual rows | [Exceptions](Exceptions.lean), [Total](Total.lean) |
+| Deduce a span bound and the two asymptotic statements from prime residues | [Primes](Primes.lean), [Windows](Windows.lean), [Magnitudes](Magnitudes.lean), [Growth](Growth.lean), [Residues](Residues.lean), [Statement](Statement.lean) |
 
-The last two results are standalone lemmas. The hand argument applies them. The prime equidistribution step, uniformity of the integral, bound on d, balanced expansion, derivation of Fit and the asymptotic conclusion remain outside the main Lean proof. The specific next target for formalization is the implication from the normalized polynomial equation and the asymmetric increment bound to Fit, for sufficiently large height. The external analytic theorem is not assumed as a Lean axiom.
+The [earlier finite search through row 100,000](https://github.com/mikec-ai/math-research/blob/435517dc6247228757f0f3cb336911e167008c2a/connections/pascal-replay-100000.md) is independent of these proofs. The [previous formalization](https://github.com/mikec-ai/math-research/tree/428a2f8b608ae57f35b5d597b2c66dae253a2f6a/power-sums/pascal-count) assumed a strip condition called Fit. The present proof derives it wherever needed.
 
 ## Reproduce
 
@@ -51,6 +56,6 @@ Use a Mathlib checkout at c44e0c8ee63ca166450922a373c7409c5d26b00b with its pinn
     pdflatex -halt-on-error paper.tex
     pdflatex -halt-on-error paper.tex
 
-[Reference output](replay.txt) records the clean build and tests. The script builds all eight local modules into a fresh temporary directory, treats warnings as errors and verifies the printed dependencies of seven theorems against the three standard Lean axioms.
+[Reference output](replay.txt) records the clean build and tests. The script builds all 30 local modules into a fresh temporary directory, treats warnings as errors and verifies the printed dependencies of 34 theorem outputs against the three standard Lean axioms.
 
-The [controls](controls.py) test the analytic estimate without assuming any new integer collision exists. They bracket a real root of the scaled falling-factorial polynomial and the limiting slope by exact rational bisection at Y = 40001 d^14. They bound the intercept and the error on the resulting intervals, then deliberately reverse the intercept sign. There are 161 asymmetric shapes through span 13 and 12 stress cases at spans 16, 32 and 64. These tests check selected real roots, so they cannot establish the universal assertion or provide a counterexample to the original question.
+The [controls](controls.py) test the asymmetric line estimate without assuming any new integer collision exists. They bracket a real root of the scaled falling-factorial polynomial and the limiting slope by exact rational bisection at Y = 40001 d^14. They bound the intercept and the error on the resulting intervals, then deliberately reverse the intercept sign. There are 161 asymmetric shapes through span 13 and 12 stress cases at spans 16, 32 and 64. These tests check selected real roots, so they cannot establish the universal assertion or provide a counterexample to the original question.

@@ -25,11 +25,11 @@ lemma linear_insert {k : ℕ} {s : Finset ℕ} (hk : k ∉ s) (x a : ℕ → ℝ
 
 /-- Explicit first and second order bounds with no differentiability hypotheses.
 All factors at both endpoints have modulus at most one. -/
-theorem product_bounds (s : Finset ℕ) (x a : ℕ → ℝ) {R : ℝ} (hR : 0 ≤ R)
+theorem product_bounds_sharp (s : Finset ℕ) (x a : ℕ → ℝ) {R : ℝ} (hR : 0 ≤ R)
     (h : ∀ i ∈ s, |x i| ≤ 1 ∧ |a i| ≤ 1 ∧ |x i-a i| ≤ R) :
     |(∏ i ∈ s, a i)| ≤ 1 ∧
     |(∏ i ∈ s, x i) - ∏ i ∈ s, a i| ≤ s.card*R ∧
-    |(∏ i ∈ s, x i) - (∏ i ∈ s, a i) - linear s x a| ≤ (s.card*R)^2 := by
+    |(∏ i ∈ s, x i) - (∏ i ∈ s, a i) - linear s x a| ≤ (s.card*R)^2 / 2 := by
   induction s using Finset.induction_on with
   | empty => simp [linear]
   | @insert i s hi ih =>
@@ -54,7 +54,16 @@ theorem product_bounds (s : Finset ℕ) (x a : ℕ → ℝ) {R : ℝ} (hR : 0 �
       rw [abs_mul, abs_mul]
       refine (add_le_add (mul_le_mul ha h₂ (abs_nonneg _) zero_le_one)
         (mul_le_mul hr h₁ (abs_nonneg _) hR)).trans ?_
-      nlinarith [show 0 ≤ (s.card : ℝ)*R^2 by positivity]
+      nlinarith [sq_nonneg R]
 
+theorem product_bounds (s : Finset ℕ) (x a : ℕ → ℝ) {R : ℝ} (hR : 0 ≤ R)
+    (h : ∀ i ∈ s, |x i| ≤ 1 ∧ |a i| ≤ 1 ∧ |x i-a i| ≤ R) :
+    |(∏ i ∈ s, a i)| ≤ 1 ∧
+    |(∏ i ∈ s, x i) - ∏ i ∈ s, a i| ≤ s.card*R ∧
+    |(∏ i ∈ s, x i) - (∏ i ∈ s, a i) - linear s x a| ≤ (s.card*R)^2 := by
+  obtain ⟨hu,hl,hr⟩ := product_bounds_sharp s x a hR h
+  exact ⟨hu, hl, hr.trans (by linarith [sq_nonneg ((s.card:ℝ)*R)])⟩
+
+#print axioms product_bounds_sharp
 #print axioms product_bounds
 end PascalCount
