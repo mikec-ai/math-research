@@ -6,11 +6,15 @@ revision: 9872193cf82b904d6bef60f4e418921d957c6ea8
 method: >-
   Local affine symmetries with unrelated shifts, common lists and signed prime
   constraints
-outcome: planned
+outcome: inconclusive
 generated:
   by: openai/codex
-  at: '2026-12-15T23:11:05.794Z'
+  at: '2026-12-15T23:32:53.091Z'
 superbee_updated_by: openai/codex
+revisit_when: >-
+  A lower bound for actual pairs giving one interval of candidate centers, an
+  empirical affine gain across all the required scales, or a direct
+  contradiction using the unanchored prime sums.
 ---
 # Target and assumptions
 [Green 47](../leads/green47-green-47-variants-finite-exceptions.md) and [Green 58](../leads/green58-green-58.md) remain open. This tests the [common-input criteria](../peer-notes/green47-58-astra6/coord-retro.md) against the [new short-slope and prime-square controls](green47-58-short-slopes.md). See [stopping points](https://github.com/mikec-ai/math-research/blob/9872193/STOPPING-POINTS.md). No further pure sumset estimates.
@@ -23,4 +27,5 @@ Green 58. A collision between a parent and the reflected trimmed opposite parent
 Independent alternatives include defeating the short-slope barrier by using the natural large quadratic multipliers, a construction of dense finite blocks at every fixed deficit, and direct exploitation of the prime values on a complete rectangle. Check sharp prime-square and wrong-center examples, malicious shifts and logarithmic lists. Midpoint decisions prioritize removal of a missing implication or a control that changes the argument.
 
 # Result and next test
-Record surviving implications and the exact test needed to reopen a failure. Preserve any counterexamples, checks and independent review. No inference of a resolution without fresh adversarial verification.
+Both original claims remain open. See the [synthesis and factor-interval test](../peer-notes/green47-58-astra7/coord-retro.md). The [sparse pair argument](../peer-notes/green47-58-astra7/coord-sparse.md) strengthens the [new shared-prime criterion](green47-58-rank-labels.md) to allow a shrinking proportion of pairs and a growing error. The first gap is to force enough of the same integer pairs to admit compatible factors in one interval. A [fixed origin](../peer-notes/green47-58-astra7/coord-origin.md) can fail on a whole family of dense shifted squares at a single scale.
+For Green 47 the [short affine list](../peer-notes/green47-58-astra7/coord-short.md) uses actual frequencies, correcting the initial support proposal. A [fixed gain across scales](../peer-notes/green47-58-astra7/coord-gain.md) also suffices subject to the linked transfers. Neither estimate has been deduced from the hypotheses. For Green 58 [partial prime rectangles](../peer-notes/green47-58-astra7/phase-anchors.md) require use of the remaining cells or other constraints. The [rational table proof](../peer-notes/green47-58-astra7/falsify-rational.md) remains a proposal for separate audit. No resolution or external submission.
