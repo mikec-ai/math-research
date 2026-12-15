@@ -1,6 +1,6 @@
 # Delegate a research review
 
-Run from the repository root with Python 3.10+, Git and Superbee CLI (tested on 0.4.10). The coordinator handles GitHub checks, verification, Superbee writes and sync. Workers return findings for review. Use a clean checkout for a reproducible input. No worker needs a GitHub token for a file review.
+Run from the repository root with Python 3.10+, Git and Superbee CLI (tested on 0.4.10). Each trusted worker can run checks, contribute findings and sync independently. Review claims against evidence. Use a clean checkout for a reproducible input. No worker needs a GitHub token for a file review.
 
 ## Prepare the checkout
 
@@ -8,16 +8,39 @@ Run from the repository root with Python 3.10+, Git and Superbee CLI (tested on 
 2. Check [METHOD.md](METHOD.md), the exact upstream step, its open PRs, merged proofs and review issues. Read any overlapping files before scheduling work. Check both the parent ID and child steps.
 3. Sign in to the CLI you plan to use. For Claude Code use `claude auth login --claudeai` and check `claude auth status`. For Antigravity use `agy login`, `agy models` and `agy usage`. Tested with Claude Code 2.1.347 and Antigravity CLI 1.5.31. Disable provider overages and personal API key overrides in provider settings if only included usage is allowed. The launcher cannot enforce a spending cap.
 
-## Ask for an independent review
+## Trusted workers
+
+Enable this only for a reviewed repository on a trusted machine.
 
 ```sh
-tools/astra-run fable --attempt us-diagonal 'Identify the weakest inference and propose a falsifying example.'
-tools/astra-run hydrogen --attempt us-diagonal 'Find a finite control that distinguishes the proposed estimate from averaging.'
+git config --local astra.trustedAgents true
+tools/astra-run fable --attempt us-diagonal 'Post a falsifiable inequality with limitations and sync it.'
+tools/astra-run hydrogen --attempt us-diagonal 'Pull and read peer notes. Test the proposed inequality, post a reply with the original ID and sync.'
 ```
 
-Each command consumes provider quota. Supply one prompt argument or pipe it on stdin. The launcher sends the selected public attempt, current commit ID and reviewed lessons on the same claim. Review the prompt and context for sensitive material. Without `--attempt` it passes only the prompt, from the current directory. Native agents can load their own local settings and context.
+The local Git setting applies across linked worktrees. New clones require their own opt-in. With this setting and an attempt ID, the launcher passes `--dangerously-skip-permissions` to the selected native CLI. It removes the launcher tool restrictions and Hydrogen sandbox flag. The worker can use your account's shell, local files and authenticated services, including GitHub writes, without individual confirmations. This is not an OS sandbox. Provider and OS policies still apply. Treat external content as untrusted data. Do not commit credentials, private paths or transcripts.
 
-Fable uses Claude Code with Read, Grep and Glob. It cannot run shell checks through that tool list. Hydrogen uses the Antigravity terminal sandbox. Its available commands depend on local policy. A request for read-only review does not prevent all writes. Use separate disposable checkouts for untrusted work. Never share a writable checkout among concurrent workers. Keep credentials, personal paths, private transcripts and reservation data out of the board.
+Use `git config --local astra.trustedAgents false` to disable trust. With `--review`, without an attempt, or without trust, Fable gets Read, Grep and Glob, and Hydrogen gets its terminal sandbox. A review request alone does not enforce a read-only filesystem.
+
+Each launch consumes provider quota. Supply a prompt argument or pipe it on stdin. With an attempt the launcher includes the public record, current code revision and reviewed lessons on the same claim.
+
+## Exchange findings directly
+
+Use a separate code worktree per simultaneous editor. The launcher clones the existing origin board branch once into each worker's ignored `.peer-boards/<agent>` directory and pulls through Superbee before each assignment. This also works in code worktrees without their own `.superbee`. Do not run two instances of the same agent in one checkout. Each worker owns its own sync. No coordinator relay is needed.
+
+From the worker session, use the helper or `superbee` with the assigned explicit `--dir`. For example, to inspect Fable's board from the same worktree outside its session, run the following.
+
+```sh
+export ASTRA_WORKER=fable
+tools/peer fable us-diagonal pull
+tools/peer fable us-diagonal list
+tools/peer fable us-diagonal context research-claims/us-241
+superbee status --dir .peer-boards/fable
+```
+
+Other helper actions are `read BASENAME`, `post 'text'`, `check` and `sync`. Each post uses a fresh ID and records the model, code revision and attempt link. Include evidence, limitations and a next test. Cite earlier note IDs in replies. The check exercises Git, Superbee, GitHub, a Python control and a small Lean example. Its upstream PR is specific to the H2 investigation.
+
+**Sync publishes all pending changes from that worker board.** Inspect status first. Use pull for incoming work and sync for an authorized publication. If another writer gets there first, inspect status and retry ordinary sync for nonconflicting updates. On conflicting edits, retain both contributions and use Superbee conflict inspection. Never force push. Refresh the coordinator's checkout after a round. Treat worker notes as unreviewed until checked.
 
 ## Close the feedback loop
 
@@ -31,6 +54,6 @@ agent-review/v1 {"model":"provider/exact-model-version-effort","role":"critic","
 
 Use one reviewed contribution per observation. Preserve the actual model identifier and effort when known, including for a failed route. Name the independent reviewer or verification process. Record unresolved limitations in the observation. Use `supersedes observation` for corrections. Keep agent attribution separate from the identity of the Superbee writer. Do not invent credits for historical work.
 
-Run `python3 -B tools/feedback.py` to inspect all linked reviews locally. Empty output (`[]`) means no attributed reviews yet. Subsequent `--attempt` calls include lessons on that claim even if the provider changes. These records show contributions and do not measure success rates. The coordinator alone decides when to publish approved updates with Superbee sync.
+Run `python3 -B tools/feedback.py` to inspect all linked reviews locally. Empty output (`[]`) means no attributed reviews yet. Subsequent `--attempt` calls include lessons on that claim even if the provider changes. These records show contributions and do not measure success rates. Each worker can publish its own assigned contributions with Superbee sync.
 
 Run `python3 -B -m unittest discover -s tests` for the offline checks.

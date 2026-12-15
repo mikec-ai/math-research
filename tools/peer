@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Local, create-only peer notes and reproducible access checks."""
+import argparse, json, os, re, secrets, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+os.chdir(ROOT)
+BOARD = ROOT/'.peer-boards'/os.environ.get('ASTRA_WORKER','') if os.environ.get('ASTRA_WORKER') else ROOT/'.superbee'
+os.environ['SUPERBEE_NO_AUTOPULL'] = '1'
+MODELS = {'fable':'anthropic/claude-fable-5-2', 'hydrogen':'google/gemini-4-hydrogen-medium'}
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument('agent', choices=MODELS)
+p.add_argument('attempt')
+p.add_argument('action', choices=['list','read','post','check','context','pull','sync'])
+p.add_argument('value', nargs='?')
+a = p.parse_args()
+if not re.fullmatch('[a-z0-9][a-z0-9-]*', a.attempt) or not BOARD.is_dir():
+    p.error('Use a short attempt ID in a prepared checkout.')
+
+
+def run(*cmd, body=''):
+    return subprocess.check_output(cmd, text=True, input=body, timeout=120).strip()
+
+
+def bee(*args, body=''):
+    return json.loads(run('superbee', *args, '--dir', str(BOARD), '--json', body=body))
+
+
+if a.action in ('sync','pull'):
+    if BOARD != ROOT/'.peer-boards'/a.agent:
+        p.error('Sync from your assigned worker checkout only.')
+    cmd = ['superbee','sync','--dir',str(BOARD)]
+    if a.action == 'pull':
+        cmd.append('--pull-only')
+    sys.exit(subprocess.call(cmd))
+
+target = 'proof-attempts/' + a.attempt
+record = bee('doc','read',target)
+prefix = 'peer-notes/' + a.attempt + '/'
+if a.action == 'post':
+    if not a.value or not a.value.strip() or len(a.value.encode()) > 12000:
+        p.error('Provide a non-empty note up to 12000 bytes.')
+    key = prefix + a.agent + '-' + secrets.token_hex(6)
+    rev = run('git','rev-parse','HEAD')
+    actor = MODELS[a.agent]
+    note = (f'Unreviewed contribution by {actor} at {rev}.\n\n'
+            f'[attempt](../../{target}.md)\n\n{a.value}\n')
+    bee('doc','write',key,'--create-only','--actor',actor,'--type','Note',
+        '--title',f'{a.attempt} · {a.agent} · {key[-12:]}',body=note)
+    saved = bee('doc','read',key)
+    if saved.get('body','').strip() != note.strip():
+        raise SystemExit('Readback failed for ' + key)
+    print(key)
+elif a.action == 'context':
+    if not a.value or not re.fullmatch(r'(?:proof-attempts|research-(?:questions|claims|observations|sources))/[a-z0-9-]+', a.value):
+        p.error('Provide a research document ID.')
+    print(json.dumps(bee('doc','read',a.value), ensure_ascii=False))
+elif a.action == 'read':
+    if not a.value or not re.fullmatch('[a-z0-9-]+', a.value):
+        p.error('Provide a note basename.')
+    print(bee('doc','read',prefix+a.value)['body'])
+elif a.action == 'list':
+    for row in bee('list','--limit','0')['docs']:
+        if row['id'].startswith(prefix):
+            print(row['id'][len(prefix):])
+else:
+    print('Git',run('git','rev-parse','HEAD'))
+    print('Superbee',record['id'],record['head_version'])
+    print('GitHub',run('gh','repo','view','mikec-ai/math-research','--json','nameWithOwner'))
+    print('Upstream',run('gh','pr','view','287157','--repo','lefttosolve2/open-math-agents','--json','state,headRefOid'))
+    print('Python',run('python3','-I','-B','unique-sums/tests/averages.py').splitlines()[0])
+    lean = ('lean','+leanprover/lean4:v4.19.0')
+    run(*lean,'--stdin',body='example : 2 + 2 = 4 := by decide\n')
+    print('Lean',run(*lean,'--version'))

@@ -35,8 +35,7 @@ def lessons(docs, edges, attempt=None):
                    **{key: data[key] for key in keys})
 
 
-def report(attempt=None):
-    directory = ROOT / ".superbee"
+def report(attempt=None, directory=ROOT / ".superbee"):
     docs, edges = read_board(directory)
     def cli(*args):
         return json.loads(subprocess.check_output(

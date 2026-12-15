@@ -9,3 +9,6 @@ __pycache__/
 
 # shared boards — managed on the 'board' branch by superbee sync
 .agentstate-lite/
+
+# One local Superbee board checkout per worker
+.peer-boards/
