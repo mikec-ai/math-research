@@ -3,7 +3,7 @@ type: Note
 title: A level-density penalty saves another log log on rough self and mixed energies
 generated:
   by: openai/codex
-  at: '2026-12-15T21:22:31.835Z'
+  at: '2026-12-15T21:23:11.880Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/green47-58-astra2.md) · [edge switch for Green 47](moment-rough.md) · [Green 58 transfer](moment-58.md) · [joint costs](attack-self.md) · [conditional collisions](../green58-astra1/attack-growth.md) · moment, gpt-6.3-astra
@@ -40,7 +40,7 @@ Each actual pair in the experiment has probability at most 1/(m|H|). Counting pa
 
 ### Dyadic summation without losing the gain
 
-Write V for X or N and T=V^.25 L^γ, with γ=1 for Green 47 and 25/23 for Green 58. Use the small and intermediate level eliminations of the linked edge-switch notes. In the Green 58 self case one can argue by contradiction with **both full energies** ≫M²T/(log L) if both parents fail the simultaneous claim (failure of the rough claim alone also gives exponent 1.23 in the full energy). Only this exponent is used to eliminate small levels. For precision, it suffices that each full energy is ≥M²T/(L log L) along the contradicting sequence.
+Write V for X or N and T=V^.25 L^γ, with γ=1 for Green 47 and 25/23 for Green 58. Use the small and intermediate level eliminations of the linked edge-switch notes. In the Green 58 self case a sequence violating the simultaneous claim for both parents would force both full energies to have exponent at least 1.23, even if just the rough bound failed on one or both parents. Only this exponent is used to eliminate small levels. For precision, it suffices that each full energy is ≥M²T/(L log L) along the contradicting sequence.
 
 For remaining levels the endpoint calculation applies to the actual averaged collision cost through any cutoff R≤V^.26. Through Z=L^(2γ) we have the local gain. Above Z keep the same tangent baseline. Choose the parent by its integrated baseline through T as before, so this sum is ≥L−O(1). Consequently through T the expected cost is ≥L+c₁ρ log L−O(1). The exact fiber upper budget through T is ≤L+O(T/m), so m≪T by the previous proof (or by extending the cutoff above T, using at least one per prime). Restrict the budget to R=min(T,m). Removing the piece above R from the baseline loses at most O(1+log₊(T/m)), since the baseline is bounded. If R<Z, the trivial bound O(1+log₊(T/m)) already dominates ρ log L. Thus for all remaining levels,
 
