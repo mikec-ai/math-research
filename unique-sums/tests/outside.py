@@ -14,19 +14,22 @@ def check(B):
     Q = Counter(a+b-c-d for a,b,c,d in product(B, repeat=4))
     h = max(v for t,v in Q.items() if t not in X)
     assert sum(Q[t] for t in X) == sum(w[x]*w[y] for x in X for y in X if x-y in X)
-    for K in sorted({w[t] for t in X if t}):
-        H = {t for t in X if t and w[t] >= K}
-        mass = sum(w[t] for t in H)
+    # Run both the original threshold argument and its weighted refinement.
+    thresholds = sorted({w[t] for t in X if t})
+    for K in thresholds + [None]:
+        weights = Counter({t:(w[t] if K is None else int(w[t] >= K)) for t in X if t})
+        mass = sum(w[t]*weights[t] for t in X)
         delta = Fraction(mass, n*n)
+        scale = K or 1
         def edges(U):
-            return sum(a-b in H for a in U for b in U)
+            return sum(weights[a-b] for a in U for b in U)
         def score(U):
             return Fraction(edges(U),len(U)) - delta*len(U)/2
         S = max((U for s in range(1,n+1) for U in combinations(B,s)), key=score)
         assert score(S) >= delta*n/2
         r = hist(S)
-        t = max(H, key=lambda d: r[d])
-        assert 4*r[t] >= delta*K
+        t = max((d for d in X if weights[d]), key=lambda d: r[d])
+        assert 4*r[t] >= delta*scale
         z = B[0]
         while all(z+t-a in X for a in S):
             z += t
@@ -34,10 +37,10 @@ def check(B):
         A = {a for a in S if z+t-a in X}
         C = set(S)-A
         assert C and len(A) >= r[t]
-        assert 2*sum(a-c in H for a in A for c in C) >= delta*len(A)*len(C)
+        assert 2*sum(weights[a-c] for a in A for c in C) >= delta*len(A)*len(C)
         for c in C:
-            assert K*sum(a-c in H for a in A) <= Q[z+t-c] <= h
-        assert (delta*K)**2 <= 8*h
+            assert scale*sum(weights[a-c] for a in A) <= Q[z+t-c] <= h
+        assert (delta*scale)**2 <= 8*h
     return h <= 2*n-2, len(X) < n*(n-1)+1
 
 
