@@ -2,6 +2,8 @@
 
 [Left to Solve](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i) asks whether the least diameter of k integers missing a class at every prime is asymptotic to k log k. The [remaining interval step](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i.R1.H1.R1.H2) asks for uniform control over shifts. All three parent questions remain open in this work. These are informal arguments with no Lean certification or claim of priority.
 
+**A deterministic implication.** If part (i) holds, [the least populated nonzero class at each prime](prime-deficit.md) must have small aggregate shortfall across prime moduli from √H to H^(2/3). A fixed positive shortfall in the stated normalization would disprove part (i) by adding semiprimes in complementary ranges. No such shortfall is known here. [Sparse changes sharing random shifts](sparse-shifts.md) cannot give an excess in expectation if the sum of the selected prime reciprocals is at most 1/10, even with arbitrary fixed omissions at small primes. [Finite replay](check_prime_deficit.py) checks the constructions and identities.
+
 **Counterexample tests.** [Common shifts on different prime ranges](centres.md) would disprove part (i) if one explicit integral exceeds one. No winning profile was found. [Independent nonzero omissions](factor-masks.md) cannot do it by expectation, even with arbitrary choices of which prime factors to permit. The [two-class test](coins.md) includes a heuristic and is separate from the rigorous calculations.
 
 **Earlier draft.** The [distance profile](profile.md) gives a simultaneous bound on large-prime bins at every member of an arbitrary admissible set. It still allows the uniform profile at constant two.
