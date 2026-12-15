@@ -3,7 +3,7 @@ type: Note
 title: 'Corrected binary CRT proof and finite replay, keep first and even coefficients'
 generated:
   by: openai/codex
-  at: '2026-12-15T20:55:46.540Z'
+  at: '2026-12-15T20:56:14.368Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/green58-astra1.md) · [prior](../../proof-attempts/green58-inverse.md) · [near fourth moment](paired-near.md) · [converse](outside-sharp.md) · outside · gpt-6.3-astra
@@ -23,7 +23,7 @@ This is a relaxation of actual integer sampling. Neither a small sample space no
 
 Assign each prime p a distinct monic irreducible f_p over F₂ with degree d_p≤log₂p+C for an absolute C. With C large, degree ⌈log₂p⌉+C alone suffices for each dyadic bin. Indeed there are ≥(2^d−2^(d/2+1))/d monic irreducibles of degree d by counting elements of F_(2^d) outside all proper subfields, and O(2^k/k) primes up to 2^k by Chebyshev. Choose H as the largest sum of d_p over subsets of product ≤D. Then H≤log₂ D+O(log D/log log D), since k distinct primes have product ≥k!.
 
-For each p let v_p be the vector of coefficients of z^(−j), for j=1 and positive even j≤H, in the Laurent series at infinity of f'_p(z)/f_p(z). Every subset of product ≤D indexes independent vectors. Indeed any nonempty dependency inside it gives a squarefree product F of degree h≤H with all those odd coefficients zero in F'/F. This series is a sum of 1/(z−a) over distinct roots. Its coefficient at 2j−1 is the square of that at j. Hence its first H coefficients vanish. But F' is nonzero and deg F'≥0, so the leading term occurs by j=h. Contradiction.
+For each p let v_p be the vector of coefficients of z^(−j), for j=1 and positive even j≤H, in the Laurent series at infinity of f'_p(z)/f_p(z). Every subset of product ≤D indexes independent vectors. Indeed any nonempty dependency inside it gives a squarefree product F of degree h≤H with all those selected coefficients zero in F'/F. This series is a sum of 1/(z−a) over distinct roots. Its coefficient at 2j−1 is the square of that at j. Hence its first H coefficients vanish. But F' is nonzero and deg F'≥0, so the leading term occurs by j=h. Contradiction.
 
 Choose independent fair bits b and vector u of length (1+⌊H/2⌋). Set c_p=b+⟨u,v_p⟩ over F₂. These colors are jointly fair independent on every allowed subset. Both all-zero and all-one have probability ≥2^(−(1+⌊H/2⌋)−1), by taking u=0. Given the colors, sample residues independently by using the unused residue with probability 1/p at each odd p and otherwise sampling uniformly in S_p or T_p according to c_p. Use the chosen singleton at 2. This proves the first claim. The probability of no unused residue is ∏_{2<p≤P}(1−1/p)=N^(−o(1)) by Mertens, proving the second. On the two explicit events u=0, b fixed and no unused residue, all designated residues are independently uniform within their sides.
 
