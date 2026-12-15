@@ -1,0 +1,14 @@
+<!-- agentstate-lite:generated-index:v1 -->
+# research-claims
+
+# github.com/holaxis-ai/superbee-plugins/deep-research/Research Claim
+
+* [Can triple uniqueness force constant one?](us-241.md)
+* [Displacement outside the difference set](us-drift.md)
+* [Independence needed by the shorter construction](us-tables.md)
+* [Is the compact maximum d/h?](us-maximum.md)
+* [One compact example at the sharp dimension](us-exist.md)
+* [Recover the paths with one bit per level](us-rigid.md)
+* [Test a quantitative Fourier estimate](us-decay.md)
+* [The original finite estimate](us-moment.md)
+* [Unique sums forbid integrable critical moments](us-upper.md)
