@@ -29,6 +29,9 @@ t=3, m=8, 73920 pairs
 Full prefix control separates the crossed pair at 27
 Wider tags, depth 64 block finishes at 157
 Wider tags, depth 4096 block finishes at 23021
+Running dense.py
+p=23 collision ((2, 8, 14), (3, 3, 18), (24, 21, 20, 1, 0))
+736 sets and 4416 exact energy checks
 Running design.py
 n=4..64, 766465 unordered triples, all saturated, 30 drift equalities
 p=257, L=3, n=108, t=2, Q=152, guaranteed 144
@@ -46,7 +49,11 @@ Shift inequality, B3 sets in [0,15] of sizes 1..6: 736
 Coefficient 3 fails. Four-letter family has ratio 4 - 5/N.
 Distinct two-cell witnesses: 43680
 Running smoothing.py
-558 13392 7280
+558 sets, 13392 checks, 7280 failures without correction, 0 failures with full lattice
+236 sets, 4956 checks, 1974 failures without correction, 3304 failures with full lattice
+Running stability.py
+(0, 12, 13, 22, 26), Q(0)=49 against 45, scalar pass, 0 of 2952 smoothed tests fail
+(0, 1, 2, 8, 9), Q(0)=65 against 45, scalar pass, 60 of 2952 smoothed tests fail
 Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -76,5 +83,6 @@ mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonEnergy.triple_cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonEnergy.sidon_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonEnergy.two_tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_compulsoryExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
-28 reports verified against the allowlist.
+29 reports verified against the allowlist.

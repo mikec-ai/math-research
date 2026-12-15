@@ -4,9 +4,11 @@ Independent experiments, proof drafts and Lean checks in additive combinatorics 
 
 ## [Erdős 241 · How many integers can have unique triple sums?](unique-sums/README.md)
 
-[Left to Solve task](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2) · [Finite proof](unique-sums/lean/Drift.lean) · [Averaging experiment](unique-sums/averages.md) · [Replay log](unique-sums/verification.txt)
+[Left to Solve](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2) · [Superbee question](https://github.com/mikec-ai/math-research/blob/board/research-questions/us-241.md) · [Proof attempts](https://github.com/mikec-ai/math-research/blob/board/proof-attempts/index.md) · [Replay log](unique-sums/verification.txt)
 
-We proved an inequality for counting quadruples. The coefficient is sharp for the finite problem. The asymptotic question is open. A small experiment shows why one approach stalls. All 276 sets pass the tests on average, yet **every one of them** fails when the test uses that set’s own differences.
+**The conjecture is open.** Our [three-page draft](unique-sums/Secondary.pdf) halves the coefficient of the logarithmic correction in a December 13 preprint from about 0.15238 to 0.07619. The factor on the leading cube-root term stays about 1.51546. The conjectured value is 1. The [source comparison](unique-sums/sources241.md) and [second derivation](unique-sums/dilation-check.md) explain the evidence and scope. This estimate is a written argument under review.
+
+[One count](unique-sums/lean/Energy.lean#L390) detects every collision, including those involving repeated entries. Lean checked that result and the [equivalence to the exact step](unique-sums/lean/Excess.lean) on our local mirror. [Averaging](unique-sums/averages.md) loses information. All 276 samples pass the tests in aggregate, yet every one fails when the test uses that set’s own differences.
 
 ## [What a sum remembers](unique-sums/Unique.pdf)
 

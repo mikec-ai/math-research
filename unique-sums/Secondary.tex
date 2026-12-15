@@ -1,0 +1,117 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1in,vmargin=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{slate}{HTML}{344963}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={A smaller secondary term for integer B3 sets}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\note}[1]{\smallskip\noindent\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\sect}[1]{\medskip\noindent{\large\bfseries\color{slate}#1}\par\smallskip}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\coby}{\href{https://github.com/cobybAI/erdos-241-autoconvolution/blob/70bdabadae4f68a93487c831921d021bf4167cd9/erdos_241_revised_paper.tex\#L103-L116}{13 December preprint}}
+\newcommand{\ors}{\href{https://arxiv.org/abs/2612.21879v1}{Ortega-Cerd\`a, Radchenko and Seip}}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{Additive combinatorics \quad / \quad Erd\H{o}s 241}}
+\fancyhead[R]{\small\textcolor{sea}{\textsc{Research draft}}}
+\fancyfoot[L]{\footnotesize\textcolor{slate}{AI-assisted \quad / \quad 15 December 2026 \quad / \quad Unrefereed}}
+\fancyfoot[R]{\textcolor{sea}{\thepage}}
+\begin{document}
+{\LARGE\bfseries A smaller secondary term for integer $B_3$ sets}\par
+\medskip
+Let $A\subset [0,N]\cap\Z$ have $n\ge1$ elements with distinct unordered triple sums, allowing repetitions. Write $Q(t)$ for the number of ordered quadruples with $a+b-c-d=t$ and $m(t)$ for the number of ordered pairs with $a-b=t$. For an integer $q\ge1$ set
+\[
+ v_d=\sum_{t\equiv d\pmod q}m(t),\quad
+ E_q=\sum_{d\bmod q}v_d^2=\sum_{q\mid t}Q(t),\quad
+ s=\sqrt{qn/N}.
+\]
+Put $\kappa=\min_\mu\int_{\R}|\widehat\mu(x)|^4\,dx$, over probability measures on a unit interval, using the character $e^{-2\pi i tx}$. Put $c=(2/\kappa)^{1/3}$. All logarithms are natural.
+
+\note{Proposition.} Uniformly as $s\to0$,
+\begin{equation}
+\boxed{\displaystyle
+\frac{\kappa qE_q}{2nN}
+\le 1+\frac{2}{\pi\sqrt3}\,\frac{v_0}{\sqrt{E_q}}\,s\log(1/s)+O(s).}
+\label{res}
+\end{equation}
+In particular, as $N\to\infty$,
+\begin{equation}
+\boxed{\displaystyle
+ n\le cN^{1/3}+\frac{2\sqrt{2/\kappa}}{9\pi\sqrt3}\log N+O(1).}
+\label{size}
+\end{equation}
+The coefficients here are half those in Theorem 1.1 of the \coby{} when $v_0=\sqrt{E_q}$, in particular at $q=1$. For other moduli the factor $v_0/\sqrt{E_q}\le1$ records the contribution of pairs in the same residue class. The leading constant $c\approx1.51546$ is unchanged. The conjecture asks for~$1$.
+
+\sect{1 \quad The discrete input}
+Write $R(u)=\#\{(a,b,c)\in A^3:a+b-c=u\}$. Pair uniqueness follows by padding. Thus $R(u)=2n-1$ on $A$. Outside $A$ a collision gives $a+b+c'=a'+b'+c$. Since $c$ equals neither $a$ nor $b$, triple uniqueness forces $c=c'$, leaving at most two orders. Hence
+\begin{equation}
+Q(t)=\sum_{d\in A}R(t+d)\le 2n+(2n-3)m(t)\le 2n(1+m(t)).
+\label{cap}
+\end{equation}
+This familiar estimate is the only combinatorial input to (\ref{res}). We will pair it with a continuous lower bound that retains a square in the residue class $d=0$. This square absorbs the error in testing the singularity of the minimizing autocorrelation at the origin.
+
+\newpage
+\sect{2 \quad A logarithmic test for the minimizing autocorrelation}
+Center the unit interval at zero. The sharp input below is a consequence of the 14 December preprint by \ors{} (ORS). For $p=4$, their extremal value $M_4$ is $\kappa$. Indeed each probability with finite energy gives an entire function of exponential type at most $\pi$ in $L^4$, with value one at zero. Conversely, by ORS Theorem 1.3 and (1.7), their even minimizer $F=\varphi_4$ has a positive integrable Fourier transform in their convention $e^{-ix\xi}$ on $(-\pi,\pi)$, zero outside. Inversion shows that $t\mapsto\widehat{\varphi}_4(2\pi t)$ is a probability density with Fourier transform $F$ in our convention.
+
+By ORS (6.1), $\ell_4=3\pi^2/8$. In (6.5) the analytic remainder $R$ vanishes for $p=4$ and $K(x)=O(1/x)$, $K'(x)=O(1/x^2)$ on the positive ray by the integral representation. Thus $\varrho_4(x)=x+1/4+O(1/x)$ and $\varrho_4'(x)=1+O(1/x^2)$. Substitution into ORS (7.3) yields
+\[
+ F(x)=a x^{-1/2}\sin(\pi x+\pi/4)+O(x^{-3/2}),\qquad
+ a^4=\frac{\kappa}{4\ell_4}=\frac{2\kappa}{3\pi^2}\quad(x\to+\infty).
+\]
+Translate the minimizing law $\mu$ to $[0,1]$. Its autocorrelation $H=\mu*\widetilde\mu$ has squared $L^2$ norm $\kappa$ by Plancherel, where a tilde denotes reflection. Let $u_l=\mathbf1_{[0,l]}/l$ and $\rho_l=u_l*\widetilde u_l$. For $T\ge2$,
+\begin{equation}
+ b_*(T)=\ip{H}{\rho_{1/T}}=\int_{\R}|F(x)|^2|\widehat u_{1/T}(x)|^2\,dx
+ = a^2\log T+O(1).
+\label{log}
+\end{equation}
+Indeed the square of the sine averages to $1/2$, with bounded oscillatory integral against $dx/x$ from $1$ to $T$. The two frequency halves contribute equally. The multiplier differs from one by $O(x^2/T^2)$ on this interval and is $O(T^2/x^2)$ above it. Both errors integrate to $O(1)$ since $|F(x)|^2\ll 1/x$ there.
+
+\note{A supporting inequality.} For any bounded probability density $g$ on $[0,1]$,
+\begin{equation}
+\ip{H}{g*\widetilde g}\ge\kappa.
+\label{var}
+\end{equation}
+Differentiate the energy of $(1-t)\mu+tg$ at $t=0$ from the right. H\"older justifies the polynomial expansion. Minimality and Cauchy give
+\[
+ \kappa\le\Re\int |\widehat\mu|^2\overline{\widehat\mu}\,\widehat g
+ \le\sqrt{\kappa}\left(\int|\widehat\mu|^2|\widehat g|^2\right)^{1/2}.
+\]
+Plancherel proves (\ref{var}). Only an upper estimate in (\ref{log}) is needed below.
+
+\newpage
+\sect{3 \quad Retaining the residue information}
+Choose $L=q\lceil Ns/q\rceil$, $M=N+L$ and $H_M(x)=H(x/M)/M$. For indices modulo $q$ write $n_r=\#\{a\in A:a\equiv r\pmod q\}$ and
+\[
+ f_r(x)=\sum_{a\in A,\ a\equiv r\pmod q}u_L(x-a),\quad
+ V_d=\sum_r f_r*\widetilde f_{r+d},\quad g_j=\sum_r n_{r+j} f_r .
+\]
+The masses of $V_d,g_j$ are $v_d,v_j$ respectively. Expanding the coefficients gives $\sum_j g_j*\widetilde g_j=\sum_d v_d V_d$, because $\sum_j n_{r+j}n_{r+d+j}=v_d$. Apply (\ref{var}) on $[0,M]$ after normalizing each nonzero $g_j$. This gives $\sum_d v_d\ip{H_M}{V_d}\ge\kappa E_q/M$. Since $\|H_M\|_2^2=\kappa/M$,
+\begin{equation}
+\frac{\kappa E_q}{M}+\sum_d\|V_d-v_dH_M\|_2^2
+ \le \sum_d\|V_d\|_2^2.
+\label{lower}
+\end{equation}
+Set $K=\rho_L*\rho_L$. The translates of $u_L$ by multiples of $q$ sum to $1/q$ almost everywhere since $L/q$ is integral. Convolution with the remaining three probability kernels yields $\sum_j K(jq)=1/q$. Pairing two differences in the same residue class and using (\ref{cap}),
+\[
+ \sum_d\|V_d\|_2^2=\sum_{q\mid t}Q(t)K(t)
+ \le\frac{2n}{q}+2n\ip{V_0}{\rho_L}.
+\]
+Keep the $d=0$ square in (\ref{lower}). With $W=V_0-v_0 H_M$ use
+$2n\ip{W}{\rho_L}-\|W\|_2^2\le n^2\|\rho_L\|_2^2=2n^2/(3L)$. Hence
+\[
+ \frac{\kappa E_q}{M}\le\frac{2n}{q}+\frac{2n^2}{3L}+
+ \frac{2nv_0}{M} b_*(M/L).
+\]
+Write $Y=\kappa qE_q/(2nN)$ and $r=v_0/\sqrt{E_q}$. Since $s\le L/N\le s+s^2$, substitution of (\ref{log}) gives
+\[
+ Y\le1+O(s)+r s\sqrt{2Y/\kappa}\left(a^2\log(1/s)+O(1)\right).
+\]
+First $Y=O(1)$ by the quadratic in $\sqrt{Y}$, then $\sqrt Y\le1+O(s\log(1/s))$. Substitution proves (\ref{res}) since $s^2\log^2(1/s)=O(s)$.
+
+At $q=1$, $E_1=n^4$ and $r=1$. Counting unordered triples gives $n=O(N^{1/3})$. It suffices to treat $n\ge cN^{1/3}$, in which case (\ref{res}) first gives $n=cN^{1/3}+O(\log N)$. Thus $s=\sqrt c\,N^{-1/3}+O(N^{-2/3}\log N)$. Taking cube roots in (\ref{res}) and using $\log(1/s)=\tfrac13\log N+O(1)$ yields (\ref{size}). \hfill$\square$
+\end{document}

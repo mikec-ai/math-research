@@ -6,14 +6,17 @@ import argparse, os, re, shutil, subprocess, sys
 
 HERE = Path(__file__).resolve().parent
 PIN = 'c44e0c8ee63ca166450922a373c7409c5d26b00b'
-ORDER = ["Moment", "Drift", "Energy", "Target241", "Compare"]
+ORDER = ["Moment", "Drift", "Energy", "Target241", "Excess", "Compare"]
 
 def require(condition, message):
     if not condition:
         raise SystemExit(message)
 
 def read(args, cwd, env):
-    return subprocess.check_output(args, cwd=cwd, env=env, text=True).strip()
+    proc = subprocess.run(args, cwd=cwd, env=env, stdout=subprocess.PIPE, text=True)
+    if proc.returncode:
+        raise SystemExit(proc.stdout or f"Process exited with status {proc.returncode}")
+    return proc.stdout.strip()
 
 def rebuild(root):
     env = os.environ.copy()
@@ -44,10 +47,11 @@ def rebuild(root):
                 reports.add(ident)
         expected = set((HERE/'declarations.txt').read_text().splitlines())
         require(expected==reports,"Unexpected declarations "+str(reports^expected))
-        require({"SidonMoment.frequency_union","SidonEnergy.two_tests_iff","SidonDrift.off_difference","OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift"}<=reports, "Missing endpoint")
+        require({"SidonMoment.frequency_union","SidonEnergy.two_tests_iff","SidonEnergy.difference_test_iff","OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_compulsoryExcess","SidonDrift.off_difference","OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift"}<=reports, "Missing endpoint")
         print(f"{len(reports)} reports verified against the allowlist.")
 
 def main():
+    require(__debug__, "Run without -O so that all assertions are active.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mathlib', type=Path, help='pinned mathlib checkout with compiled cache')
     args = parser.parse_args()

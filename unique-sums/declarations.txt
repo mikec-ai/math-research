@@ -1,3 +1,4 @@
+OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_compulsoryExcess
 OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift
 SidonDrift.missing_mass
 SidonDrift.off_difference

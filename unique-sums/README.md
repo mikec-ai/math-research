@@ -6,7 +6,17 @@ Two questions share a rule. Given the sum, recover the unordered list, including
 
 ## Left to Solve · Erdős 241
 
-We took [R3.H4.R1.H2](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2), a step toward [Erdős 241](https://lefttosolve.com/p/Erdos241.erdos_241). Write $N=p^3$, $n=|B|$, $\Delta=B-B$. The target is an eventual $n\le(1+o(1))p$ on primes for normalized sets in $[0,N]$ satisfying the stated uniqueness and representation constraints. **The step is open.** We obtained two results about the proposed route.
+We took [R3.H4.R1.H2](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2), a step toward [Erdős 241](https://lefttosolve.com/p/Erdos241.erdos_241). Write $N=p^3$, $n=|B|$, $\Delta=B-B$. The target is an eventual $n\le(1+o(1))p$ on primes for normalized sets in $[0,N]$ satisfying the stated uniqueness and representation constraints. **The step is open.** The [three-page draft](Secondary.pdf) and [source](Secondary.tex) give our current quantitative result.
+
+| What changed | Result and scope |
+|---|---|
+| Exact task | [Excess.lean](lean/Excess.lean) proves the local H2 mirror equivalent to forcing a strict excess on the set’s own nonzero differences for every oversized normalized set. The upstream H1 implication is retained. |
+| Single test | [Energy.lean](lean/Energy.lean#L390) needs no separate pair uniqueness test. For every finite $B\subseteq\mathbb N$, unique triple sums are equivalent to $\sum_{t\in\Delta\setminus\{0\}} Q(t)\le(4n-4)\lvert\Delta\setminus\{0\}\rvert$. This is an equivalence. The size estimate still requires a proof. |
+| Large shifts | [A necessary multiple](joint.md) restricts the two highest counts to $O(n^{3/2})$ shifts at cubic scale. [Constructions](design.md) achieve exact saturation for all sizes at quartic scale. [Compression tests](dense.md) show where a particular construction fails. |
+| Modular energy | [The retained square](frontier.md), [source check](sources241.md), [alternative dilation proof](dilation-check.md) and [width check](residue-review.md) lead to a smaller logarithmic coefficient. The leading factor remains about 1.51546. |
+| Limit of that route | [A stress test across moduli](stability.md) distinguishes what smoothing detects from what is lost. The examples have pair collisions and cannot serve as counterexamples to H2. |
+
+### Starting point
 
 * **A sharp finite bound, verified in Lean.** Let $Q(t)$ count ordered quadruples in $B^4$ with $a+b-c-d=t$. Outside $\Delta$ the supplied triple cap implies
   $$(2N+|t|)Q(t)\le4Nn.$$
@@ -33,13 +43,15 @@ From this directory use Python 3.10+ with assertions enabled. For Lean use Lean 
 python3 -B verify.py
 python3 -B verify.py --mathlib /path/to/mathlib4
 pdflatex -halt-on-error Unique.tex
+pdflatex -halt-on-error Secondary.tex
+pdflatex -halt-on-error Secondary.tex
 ```
 
-The second command reruns the finite experiments and builds four files from scratch in a temporary directory. Fourteen axiom reports are checked against the declaration list. Each report lists the dependencies of one declaration. The site uses a separate Lean version. The small finite examples, the formal conditional lemmas and the asymptotic questions have separate scopes.
+The second command reruns the finite experiments and builds six files from scratch in a temporary directory. Twenty-nine axiom reports are checked against the declaration list. Each report lists the dependencies of one declaration. The site uses a separate Lean version. The small finite examples, the formal conditional lemmas and the asymptotic questions have separate scopes.
 
 ### Separate check on the site's Lean version
 
-The displacement lemma also passes Lean 4.33.1 and kernel replay with the dependencies of [Formal Conjectures at 9097e2f](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53). With that checkout and toolchain available, run the following from this directory. The checker replays the local module using its imports. This checks the finite lemma alone.
+The displacement and energy files also pass Lean 4.33.1 and kernel replay with the dependencies of [Formal Conjectures at 9097e2f](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53). With that checkout and toolchain available, run the following from this directory. The checker replays both local modules using their imports. The [kernel log](kernel.txt) covers these two finite files only.
 
 ```sh
 bash check-drift.sh /path/to/formal-conjectures
