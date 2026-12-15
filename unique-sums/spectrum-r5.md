@@ -75,3 +75,5 @@ Write $q(t)=|X(t)|^2-2$. For each unmatched nonreal zero $\lambda$, $R_+(\lambda
 The parallel team has [proposed an intensity bound](https://github.com/mikec-ai/math-research/blob/board/peer-notes/us-spectrum-r5/codex-zero-intensity.md) using the eigenfunctions above and the [atom estimate](packing-r4.md). The proposed lower bound on pole intensity exceeds 0.6892. This is a lead pending independent review of the operator argument. A separate [quadratic variation test](https://github.com/mikec-ai/math-research/blob/board/peer-notes/us-spectrum-r5/astra-integration-variation.md) constrains the spectral primitive of the same process.
 
 See also the [conditional boundary energy certificate](boundary-r5.md) for an independent exclusion of the two-tone model.
+
+For a reformulation using one-point Sidon extensions, see [the insertion criterion](insertion-r6.md).
