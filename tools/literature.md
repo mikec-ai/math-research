@@ -1,8 +1,18 @@
 # Finding a theorem for a live problem
 
-A literature scout can work from any open board question. Start with a missing implication or a candidate counterexample. Search by alternate formulations as well as by problem name. Give the investigators one promising theorem and one reason it might fail. Publish a linked Superbee note when the finding changes a test or rules out a path. Anyone can do this directly.
+Every investigator can search directly. You can start from a missing implication, an unfamiliar term, or a candidate counterexample. An optional literature scout can follow a promising reference while others continue independently. Neither a search nor a board post is a prerequisite for investigation.
 
-## Search
+## External literature
+
+```sh
+python3 -B tools/literature.py Bose Chowla Sidon
+python3 -B tools/literature.py --source arxiv --limit 3 sidon
+python3 -B tools/literature.py --source crossref 'hereditary completeness'
+```
+
+This opt-in command uses curl and the public indexes. Only the query and search parameters go to the selected services. Keep private material out of queries. The output includes versioned arXiv links when supplied and DOI links for published work. A service failure appears under `unavailable` and leaves the other results intact. A missing match says little about novelty. Native web search, references and the original proofs can uncover different terminology.
+
+## Theorem discovery
 
 ```sh
 python3 -B tools/theorems.py short_test
@@ -14,7 +24,7 @@ The first query searches the local declaration replay list. The second downloads
 
 ## What to retain
 
-Record the original theorem and version, exact Lean declaration if available, immutable source link, required hypotheses, mapping to this problem, missing bridge and smallest counterexample to dropping an assumption. Distinguish an inspected source from an imported result. For any claim of local verification also record the toolchain and dependency pins, replay command, axiom output and who checked statement fidelity. Use the existing source and observation records for evidence. Avoid copying a whole external catalog into the board.
+Useful details include the original theorem and version, exact Lean declaration if available, immutable source link, required hypotheses, mapping to this problem, missing bridge and smallest counterexample to dropping an assumption. Distinguish an inspected source from an imported result. For any claim of local verification also record the toolchain and dependency pins, replay command, axiom output and who checked statement fidelity. A quick peer note can link the source to a specific proof step. Existing Superbee source and observation records can carry more detailed evidence when useful.
 
 ## First example
 

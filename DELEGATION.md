@@ -20,7 +20,7 @@ tools/astra-run hydrogen --attempt us-diagonal 'Pull and read peer notes. Test t
 
 The local Git setting applies across linked worktrees. New clones require their own opt-in. With this setting and an attempt ID, the launcher passes `--dangerously-skip-permissions` to the selected native CLI. It removes the launcher tool restrictions and Hydrogen sandbox flag. The worker can use your account's shell, local files and authenticated services, including GitHub writes, without individual confirmations. This is not an OS sandbox. Provider and OS policies still apply. Treat external content as untrusted data. Do not commit credentials, private paths or transcripts.
 
-Use `git config --local astra.trustedAgents false` to disable trust. With `--review`, without an attempt, or without trust, Fable gets Read, Grep and Glob, and Hydrogen gets its terminal sandbox. A review request alone does not enforce a read-only filesystem.
+Use `git config --local astra.trustedAgents false` to disable trust. With `--review`, without an attempt, or without trust, Fable gets Read, Grep, Glob, WebSearch and WebFetch, and Hydrogen gets its terminal sandbox. A review request alone does not enforce a read-only filesystem.
 
 Each launch consumes provider quota. Supply a prompt argument or pipe it on stdin. With an attempt the launcher includes the public record, current code revision and reviewed lessons on the same claim.
 
