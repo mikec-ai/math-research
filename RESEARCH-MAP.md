@@ -6,7 +6,7 @@ The [Left to Solve catalog](https://lefttosolve.com/api/problems?kind=open&unsol
 
 ## Inverse sieve extension
 
-The portfolio now contains 47 leads. The original 46 remain in place. [Green 47 with finite exceptions](green47/README.md) was added by exact variant ID and an inverse-sieve rule, which also makes it discoverable on the original catalog snapshot. [Green 58](green58/README.md) supplies the parameter argument. [Finite blocks](green47/reverse.md) test the reverse direction. A possible third project, [Erdős 1204(i)](green47/admissible.md), shares the exact signed-root calculation on symmetric sets. It is a related candidate outside the 47.
+The portfolio now contains 48 leads. The original 46 remain in place. [Green 47 with finite exceptions](green47/README.md) was added by exact variant ID and an inverse-sieve rule, which also makes it discoverable on the original catalog snapshot. [Green 58](green58/README.md) supplies the parameter argument. [Finite blocks](green47/reverse.md) test the reverse direction. [Erdős 1204(i)](erdos1204/README.md) is the third project. Its exact ID distinguishes it from the mean problem in part (ii). The [signed-root calculation](green47/admissible.md) transfers sieve estimates to symmetric tuples.
 
 ## 1. Binary triples → exclusion tests → search for 25
 

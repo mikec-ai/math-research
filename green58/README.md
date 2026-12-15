@@ -42,3 +42,7 @@ Run `python3 -OB green58/check.py` from the repository root. It certifies the ro
 Run `python3 -OB green58/check_h3.py` for finite controls on the second round. Run `python3 -OB green58/check_inverse.py` for the one-sided arithmetic controls. A next test is to bound how many integers in [1,N] simultaneously realize independently translated half-size supports when neither side has a large quadratic subset. Even full within-side congruence data may miss the relative placement. The [Croot–Mao–Pohoata–Yip inverse theorem](https://arxiv.org/abs/2607.15311) gives intersections at other scales. Its logarithmic prime-range result does not provide the fixed power needed here.
 
 Codex investigators worked on reciprocal overlaps, stability, energy and the literature. Fable 5.2 proposed the quadratic case. Neon xhigh examined scale losses in the Ostmann argument. The integrated argument includes a smaller trimming cutoff and interpolation for varying coefficients. Superbee attempt `green58-sieve` records the handoff.
+
+## Joint follow-up
+
+[Multiple shifts](primes58.md) gives a weighted bound on extra missing classes used in the [symmetric diameter problem](../erdos1204/gap.md).

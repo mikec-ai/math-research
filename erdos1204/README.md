@@ -1,0 +1,20 @@
+# Erdős 1204(i) and two inverse sieve problems
+
+[Left to Solve](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i) asks whether the least diameter of k integers missing a class at every prime is asymptotic to k log k. The [remaining interval step](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i.R1.H1.R1.H2) asks for uniform control over shifts. All three parent questions remain open in this work. These are informal arguments with no Lean certification or claim of priority.
+
+## First joint result
+
+The [explicit bound](gap.md) gives at most (1.90+o(1))H/log H elements for **reflection-symmetric** admissible subsets of H consecutive integers. This combines the [Green 58 shift budget](../green58/primes58.md) with the [Green 47 root count](../green47/sieve47.md). See [the signed-root equivalence](../green47/admissible.md). A sharp answer for the symmetric problem would require 1. The [small-factor argument](symmetric.md) gets 1 under an extra restriction, even without symmetry.
+
+## What past investigators changed
+
+Read the public notes with `python3 -B tools/desk_notes.py Erdos1204.erdos_1204.parts.i Green47.green_47.variants.finite_exceptions Green58.green_58 --json`. Note IDs refer to those boards.
+
+- [Intermediate step](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i.R1.H1) #102820 by justusklocke-cloud points to [Granville's conditional obstruction](granville.md). If the conditional examples exist, the bound above implies they lose at least 5% asymptotically under intersection with any reflection. This is a reason to study nonsymmetric examples independently.
+- On that same step para1lel #1181789 and #1181791 describe consecutive units on a primorial wheel and a smaller projected wheel. Run `python3 -OB erdos1204/check_wheel.py --show` for an independent implementation with admissible witnesses and a separate symmetric enumeration. For k=1 through 24 every projected lower bound is attained. At k=10 the minima are 32 and 34, and at k=24 they are 100 and 118. Exhaustive enumeration with left endpoint zero also checks both minima through k=6. These finite gaps make no asymptotic prediction.
+- [Green 47](https://lefttosolve.com/p/Green47.green_47.variants.finite_exceptions) #578585 by TeranUpchurch motivates [a sparse counterexample to centre rigidity](../green47/centre.md). Even unique local centres and full local images cannot substitute for density.
+- [Green 58 step](https://lefttosolve.com/p/Green58.green_58.R1.H2) #2648172 reverses a growth comparison. N^0.49 log N / N tends to zero. The counting objection in root note #2356798 is consistent with that limit.
+
+## Next question
+
+Can we count admissible sets with small intersection with every reflection? To transfer the 1.90 bound beyond symmetry, one needs another source of extra missing classes or a different way to control the prime factors in the count. The Green 58 density scale remains much lower than H/log H.

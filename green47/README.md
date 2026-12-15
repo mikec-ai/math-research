@@ -27,3 +27,7 @@ The missing input is obtaining the seeds and controlling their heights or spacin
 ## Checks and provenance
 
 Run `python3 -OB green47/check_glue.py` and `python3 -OB green47/check_roots.py` from the repository root. These check finite invariants only. The three Astra tracks covered the frontier and prefix estimates, propagation and density, and the reverse construction. The coordinator integrated the six-point argument, the chain test and the symmetric admissible link. Superbee attempt `green47-58` records the transfer hypotheses.
+
+## Joint follow-up
+
+[Local centre obstruction](centre.md) · [Two root tests](sieve47.md) · [Explicit symmetric estimate](../erdos1204/gap.md).
