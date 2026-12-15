@@ -1,0 +1,13 @@
+N,rule,kept,conflicts,greedy_disjoint
+256,Thue-Morse even,127,37,10
+256,Rudin-Shapiro even,136,13,7
+512,Thue-Morse even,255,96,18
+512,Rudin-Shapiro even,272,44,19
+1024,Thue-Morse even,511,226,42
+1024,Rudin-Shapiro even,528,121,43
+2048,Thue-Morse even,1023,519,90
+2048,Rudin-Shapiro even,1056,307,90
+4096,Thue-Morse even,2047,1272,207
+4096,Rudin-Shapiro even,2080,772,191
+8192,Thue-Morse even,4095,3052,448
+8192,Rudin-Shapiro even,4160,2019,421

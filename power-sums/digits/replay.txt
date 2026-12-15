@@ -1,0 +1,18 @@
+Three noncommutative models passed padding and separated-product checks.
+free: 1296 joint labels on a cube collision, last witness 17345
+sign: 162 joint labels on a cube collision, last witness 1046
+memory: 1296 joint labels on a cube collision, last witness 18100
+Control with multipliers 7 and 21 gave 6 labels instead of 36.
+free: 82944 exact block replacements with arbitrary incoming carry
+sign: 5184 exact block replacements with arbitrary incoming carry
+memory: 82944 exact block replacements with arbitrary incoming carry
+free: 1296 distinct joint labels from full multiplications
+sign: 81 distinct joint labels from full multiplications
+memory: 1296 distinct joint labels from full multiplications
+1560 two-point grid comparisons passed, including negative displacements.
+800 distinct clustered square and cube shapes passed.
+'DigitSupports.cube_shape' depends on axioms: [propext, Quot.sound]
+'DigitSupports.params' depends on axioms: [propext, Quot.sound]
+'DigitSupports.square_shape' depends on axioms: [propext, Quot.sound]
+'DigitSupports.cancel_compare' depends on axioms: [propext]
+'DigitSupports.chain' depends on axioms: [propext]
