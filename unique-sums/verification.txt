@@ -47,6 +47,15 @@ t=3, m=8, 73920 pairs
 Full prefix control separates the crossed pair at 27
 Wider tags, depth 64 block finishes at 157
 Wider tags, depth 4096 block finishes at 23021
+Running bridge_r6.py
+Three-tone sign and its reversal checked
+H, Lip, norm^2, a, b, y 0.2335118648370056 1.8060225806338166 0.0054091905735832784 0.030468097537368576 0.005482523249479974 0.5959573100266257
+Lower certificate 0.1092411211910982
+Running combined_r6.py
+Conditional pole interval (0.69018, 0.89069), real (0.48967, 0.88629)
+Running current_r6.py
+Conditional lower bounds for gradient energy and leakage 0.010206667151076666 0.00244
+Conditional unmatched intensity exceeds 0.101077
 Running dense.py
 p=23 collision ((2, 8, 14), (3, 3, 18), (24, 21, 20, 1, 0))
 736 sets and 4416 exact energy checks
@@ -55,15 +64,26 @@ n=4..64, 766465 unordered triples, all saturated, 30 drift equalities
 p=257, L=3, n=108, t=2, Q=152, guaranteed 144
 p=257, L=5, n=60, t=6, Q=96, guaranteed 96
 p=509, L=8, n=32, t=2, Q=56, guaranteed 56
+Running extensions_r6.py
+2103 B3 sets across widths 1 to 14 passed the insertion and coverage identities
 Running fractional.py
 Five triangular profiles satisfy the fractional gates. None permits an integral mask.
+Running inertia_r6.py
+Full-band four-tone test: 1 positive, 2 negative, 0 neutral. Real and upper-half-plane pole densities both 1/3.
 Running joint.py
 3994 sets, positive shifts allowed by drift 102136, plus parity 60624
 Retained by the multiple test 12594, attained 1670
 Smaller energy bounds {'mixed': 7500, 'quad': 4118, 'tie': 364}
+Running lag_r6.py
+26 half-unit lags separate the spectrum with gap 1/8 by > 0.01
 Running lift_r4.py
 p=11 n=12 short Q=[44, 44, 44] off peak=20 first excess=19
 p=11 n=12 short Q=[44, 52, 44] off peak=20 first excess=3
+Running moment_r6.py
+Two-site obstruction to squared cap 2.26 at separations in (0,1/10000]
+Certified conditional Pr(U > 2.25) > 0.00062
+Certified conditional Pr(U > 2.26) > 0.000018
+One-site control at 9/4 and localizer inequalities at 8/3 checked
 Running moments.py
 m=1, four distinct words. Independent signs give 1/4. Pairwise independence gives 1/2.
 96 exact weighted moments through m=12 and L=10000. At L=25, m=2: 152569/9765625
@@ -71,14 +91,20 @@ Running outside.py
 637 sets, 42 non-Sidon sets passing the outside cap, and a periodic obstruction checked
 Running packing_r4.py
 310 witness and resolution choices checked by direct integration
-energy, y0, L0, residual squared 0.5746422457303891 0.5959573100266257 0.21884680670638598 0.0017776126788699334
+energy, y0, L0, residual squared 0.5746422457303891 0.5959573100266257 0.218846806706386 0.0017776126788699338
 Certified range for the conditional atom mass: 0.1008 < p < 0.3108
 Running peer.py
 p=7: 119 sums before correction, 120 modulo 400 after. Signed excess 360 for n=10, 210 for n=9.
+Running periodic_r6.py
+Seven full-band templates and eight corners certified. 0.175 < p < 0.180.
+Profile enclosed in the target box.
 Running poles.py
 Two periodic residual checks. Full-band p=c=1/2, narrower p=2/5 but c=0.
 Running process_r4.py
 177 B3 coefficient checks, 51 repeated-gap controls, one exterior example and two perturbations passed
+Running real_r6.py
+Squared norms of R0, V and difference 0.4023324188015562 0.40110799639659855 0.0012244224049576375
+Conditional upper bounds for s = 0 and general s 0.849732118367347 0.893877322154784
 Running resilience.py
 9216 retained-subset and difference checks passed
 Running shift.py
@@ -129,9 +155,15 @@ p=29, first excess=8125 of span 24375, outside peak=12
 p=31, first excess=9930 of span 29790, outside peak=12
 p=37, first excess=16880 of span 50640, outside peak=12
 p=41, first excess=22970 of span 68910, outside peak=12
+Running trace_r6.py
+Uniform-law weighted hats and moments checked at four resolutions.
+Residual, HS, W, weighted square, tangent norms 0.024857066607108576 0.6342967907861085 0.09858178213667856 0.07605910514268091 0.04219043826363259
+Witness D, m, t, compressed C and L 0.40404268997337434 0.24828496896860372 0.178349095126947 0.02235828598807297 0.21886187232011267
+Z residual 0.0008712190128966091
+C, gain, cost, old and new endpoints 0.021699747363882218 0.005372460896662707 0.019706481802339894 0.3106949538528765 0.3099626228265757
 Running windows.py
 29566 signed sliding-window checks
-Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonMoment.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]

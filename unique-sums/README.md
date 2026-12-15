@@ -10,6 +10,8 @@ We took [R3.H4.R1.H2](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2),
 
 | What changed | Result and scope |
 |---|---|
+| Testing equality | The [joint estimate](combined-r6.md) would force between 0.48967 and 0.88629 real zeros per unit on average. [26 short lags](lag-r6.md) reject an entire class of [periodic mixtures](periodic-r6.md) that can fool aggregate tests. |
+| Arithmetic alternative | [Sidon insertions](insertion-r6.md) relate equality at the leading bound to the scarcity of legal one-point extensions. The finite count was checked in 2,103 cases. |
 | Fourier tests | [Two sharp relaxation limits](positivity-r5.md) separate cyclic from full Fourier positivity. [Spectral obstructions](spectrum-r5.md) restrict a conditional equality process. H2 remains open. |
 | Exact task | [Excess.lean](lean/Excess.lean) proves the local H2 mirror equivalent to forcing a strict excess on the set’s own nonzero differences for every oversized normalized set. The upstream H1 implication is retained. |
 | Single test | [Energy.lean](lean/Energy.lean#L398) needs no separate pair uniqueness test. For every finite $B\subseteq\mathbb N$, unique triple sums are equivalent to $\sum_{t\in\Delta\setminus\{0\}} Q(t)\le(4n-4)\lvert\Delta\setminus\{0\}\rvert$. This is an equivalence. The size estimate still requires a proof. |

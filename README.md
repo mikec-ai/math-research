@@ -14,7 +14,7 @@ Independent experiments, proof drafts and Lean checks in additive combinatorics 
 
 [The outside counts alone](unique-sums/outside.md) now have a proposed sharp bound even without pair uniqueness. [One third of the interval](unique-sums/short-window.md) suffices to detect every collision for sets with at least four elements. The [new Lean estimates](unique-sums/residue.md) rule out a particular way of concentrating letters. [Prescribed short gaps](unique-sums/lift-r4.md) show how an oversized set can still deceive shorter tests. The asymptotic constructions are written proofs.
 
-A [proposed identity](unique-sums/poles.md) relates the spectral mass at 2 to the number of cancelled zeros. Under the hypotheses of the equality process from the December preprint, the expected pole count per horizontal unit must lie between 0.6892 and 0.8992. An independent bound contradicting that interval would rule out saturation. The [two linear relaxations](unique-sums/positivity-r5.md) lose too much information to do so.
+[Counting real zeros](unique-sums/combined-r6.md) gives a conditional test of equality at the leading bound. We find that the proposed process would need between 0.48967 and 0.88629 real zeros per unit on average. A [mixture of seven signals](unique-sums/periodic-r6.md) passes several aggregate checks but a [finite covariance test](unique-sums/lag-r6.md) rejects it. A separate [arithmetic criterion](unique-sums/insertion-r6.md) asks how many integers could be added individually while keeping pair sums unique. These are written arguments under review.
 
 ## [What a sum remembers](unique-sums/Unique.pdf)
 
