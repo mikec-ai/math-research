@@ -28,6 +28,8 @@ p=7, first excess at 103, both off-difference controls pass (9, (0, 338, 338), (
 101 109 8 5050 (0, 30750, 30750) (10150, 10150, 41200)
 149 161 12 11026 (0, 66822, 66822) (22126, 22126, 89392)
 197 213 16 19306 (0, 116718, 116718) (38710, 38710, 156016)
+Running boundary_r5.py
+R5 conditional residual energy < 0.4421 < 4/9
 Running bridge.py
 h=2, n=1..8, 43945 multisets, 510 with repeats
 h=3, n=1..6, 52704 multisets, 5460 with repeats
@@ -69,7 +71,7 @@ Running outside.py
 637 sets, 42 non-Sidon sets passing the outside cap, and a periodic obstruction checked
 Running packing_r4.py
 310 witness and resolution choices checked by direct integration
-energy, y0, L0, residual squared 0.5746422457303891 0.5959573100266257 0.218846806706386 0.0017776126788699338
+energy, y0, L0, residual squared 0.5746422457303891 0.5959573100266257 0.21884680670638598 0.0017776126788699334
 Certified range for the conditional atom mass: 0.1008 < p < 0.3108
 Running peer.py
 p=7: 119 sums before correction, 120 modulo 400 after. Signed excess 360 for n=10, 210 for n=9.
@@ -83,6 +85,8 @@ Running shift.py
 Shift inequality, B3 sets in [0,15] of sizes 1..6: 736
 Coefficient 3 fails. Four-letter family has ratio 4 - 5/N.
 Distinct two-cell witnesses: 43680
+Running shifted_r5.py
+R5 positive weighted cubic norm checked on 382 small Sidon sets and four controls.
 Running short.py
 disjoint equal-sum pairs through span 36: 59487
 (5, 7, 10, 2) (12, 8)
@@ -127,7 +131,7 @@ p=37, first excess=16880 of span 50640, outside peak=12
 p=41, first excess=22970 of span 68910, outside peak=12
 Running windows.py
 29566 signed sliding-window checks
-Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonMoment.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
