@@ -13,7 +13,7 @@ budget: 'One route, exact control, independent review.'
 revisit_when: Change the tested statistic or hypothesis and keep the prior control.
 generated:
   by: openai/codex
-  at: '2026-12-15T17:21:28.587Z'
+  at: '2026-12-15T17:22:25.588Z'
 superbee_updated_by: openai/codex
 ---
 # Target and assumptions
@@ -37,3 +37,5 @@ The initial checkout lacked three files used for the one-third test. The peer br
 [observed result](../research-observations/us-steward-r4.md)
 
 [observed result](../research-observations/us-signs-review.md)
+
+[observed result](../research-observations/us-r5-handoff.md)

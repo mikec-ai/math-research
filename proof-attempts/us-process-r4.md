@@ -12,7 +12,7 @@ budget: 'One route, exact control, independent review.'
 revisit_when: Change the tested statistic or hypothesis and keep the prior control.
 generated:
   by: openai/codex
-  at: '2026-12-15T17:11:22.928Z'
+  at: '2026-12-15T17:22:18.138Z'
 superbee_updated_by: openai/codex
 ---
 # Target and assumptions
@@ -34,3 +34,5 @@ Under the cited saturation process law, the spectral mass of V−ΛU in [−d,d]
 [revises attempt](us-diagonal.md)
 
 [observed result](../research-observations/us-process-r4.md)
+
+[observed result](../research-observations/us-moments-audit.md)

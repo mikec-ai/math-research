@@ -40,6 +40,7 @@
 * [Seven positive and two negative controls](us-sctest.md)
 * [Sharp limit from outside counts alone](us-unrestricted-r4.md)
 * [Signed residue windows in Lean](us-bin-r4.md)
+* [Sixth moment and cubic spectral density in the December preprint](us-moments-audit.md)
 * [Testing the nonintegral width convention](us-width.md)
 * [The displacement proof](us-drift.md)
 * [The modular energy estimate](us-residues.md)

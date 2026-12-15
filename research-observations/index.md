@@ -9,6 +9,7 @@
 * [A more recent paper preempts both error orders](us-prior.md)
 * [A smaller window preserves the residue bound despite integer rounding](us-peer-window.md)
 * [A weighted cut for all multiplicities](us-outside-refine.md)
+* [An equality and a regularity requirement for the next spectral test](us-moments-audit.md)
 * [At p=7 the eight-letter witness passes both off-difference caps and the first positive excess is at 103](us-first-gap.md)
 * [Carbon correction at p=7 and independent check of the duplicated bases](us-peer-replay.md)
 * [Exceptional counts via common neighbors](us-tail-r4.md)
@@ -43,3 +44,4 @@
 * [The upper-only LP with circle positivity has sharp asymptotic n³/N of 4](us-circle-r5.md)
 * [Two checks on the peer examples](us-signs-review.md)
 * [What averaging obscures](us-energy.md)
+* [Which collaborations changed the argument](us-r5-handoff.md)

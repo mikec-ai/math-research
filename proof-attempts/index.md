@@ -15,6 +15,7 @@
 * [Can spectral transitions force a strict leading gain?](us-spectrum-r5.md)
 * [Can the construction also pass exact pair uniqueness?](us-sidon-control.md)
 * [Can the extremal rows coexist at the required density?](us-dense.md)
+* [Can the full moment law exclude the required pole interval?](us-pole-test.md)
 * [Check the original finite moment](us-moment.md)
 * [Connect the single test to the exact H2 text](us-exact.md)
 * [Does a dense set have to leave an extra row at a short difference?](us-diagonal.md)
