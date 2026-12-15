@@ -7,6 +7,7 @@ okf_version: '0.3'
 # Subdirectories
 
 * [conventions](conventions/index.md)
+* [peer-notes](peer-notes/index.md)
 * [proof-attempts](proof-attempts/index.md)
 * [references](references/index.md)
 * [research-claims](research-claims/index.md)

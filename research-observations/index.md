@@ -6,6 +6,8 @@
 * [276 examples fool the averaged tests](us-average.md)
 * [A displacement inequality for the extremal profile](us-peak.md)
 * [A more recent paper preempts both error orders](us-prior.md)
+* [A smaller window preserves the residue bound despite integer rounding](us-peer-window.md)
+* [Carbon correction at p=7 and independent check of the duplicated bases](us-peer-replay.md)
 * [Few shifts at the top two counts](us-joint.md)
 * [Finite inequality and target comparison](us-drift.md)
 * [Full prefix questions separate the test paths](us-prefix.md)
