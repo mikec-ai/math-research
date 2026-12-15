@@ -16,6 +16,7 @@
 * [Checking the coefficient a second way](us-dilation.md)
 * [Clean replay of the second round](us-newlog.md)
 * [Comparison with the two December preprints](us-prior.md)
+* [Conditional boundary certificate and weighted cubic controls](us-sidebands-replay-r5.md)
 * [Cyclic Sidon labels and independent heights](us-lift.md)
 * [Earlier coefficient](us-dec13.md)
 * [Eight-path integer checker](us-cells.md)
