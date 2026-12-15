@@ -57,8 +57,10 @@ elif a.action in ('post','share'):
     key = prefix + a.agent + '-' + secrets.token_hex(6)
     rev = run('git','rev-parse','HEAD')
     actor = MODELS[a.agent]
+    run_id = os.environ.get('ASTRA_SESSION','')
+    stamp = f'Run `{run_id}`\n\n' if re.fullmatch('[0-9a-f]{16}',run_id) else ''
     note = (f'Unreviewed contribution by {actor} at {rev}.\n\n'
-            f'[attempt](../../{target}.md)\n\n{a.value}\n')
+            f'{stamp}[attempt](../../{target}.md)\n\n{a.value}\n')
     bee('doc','write',key,'--create-only','--actor',actor,'--type','Note',
         '--title',f'{a.attempt} · {a.agent} · {key[-12:]}',body=note)
     saved = bee('doc','read',key)

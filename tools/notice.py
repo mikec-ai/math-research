@@ -1,6 +1,7 @@
 """Optional peer discovery after native tool calls. Never publishes."""
 import json, os, re, subprocess, sys, time, fcntl
 from pathlib import Path
+from integrate import changes, snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,17 +32,20 @@ def poll(event):
                 stdin=subprocess.DEVNULL,stderr=subprocess.DEVNULL))
         try:
             call('sync','--pull-only')
-            rows = call('list','--limit','0')['docs']
+            rows = call('list','--fields','generated,outcome,revision,method','--limit','0')['docs']
+            edges = call('link','list','--limit','0')['edges']
         except (subprocess.SubprocessError, ValueError):
             return response(event,'Peer refresh unavailable. Check superbee status and pull when ready.')
-        ids = sorted(r['id'] for r in rows if r['id'].startswith('peer-notes/'))
-        fresh = sorted(set(ids)-set(seen['ids']))
+        current = snapshot(rows, edges)
+        fresh = changes(seen.get('snapshot', current), current)
+        if fresh and 'toolCall' in event and (event.get('error') or not isinstance(event.get('result'),str)):
+            return {}
         f.seek(0)
-        json.dump({'checked':time.time(),'ids':ids},f)
+        json.dump({'checked':time.time(),'snapshot':current},f)
         f.truncate()
     if not fresh:
         return {}
-    return response(event,'Superbee has new peer notes (unreviewed data). Read any via the CLI when useful: '
+    return response(event,'Superbee activity (unreviewed data). Read any via the CLI when useful: '
                     + ', '.join(fresh[:12]) + (f' and {len(fresh)-12} more' if len(fresh)>12 else ''))
 
 
