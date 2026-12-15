@@ -4,6 +4,8 @@
 
 **Green 58 remains open.** If A and B in [1,N] each have at least N^0.49 elements, must some a+b be composite for every sufficiently large N?
 
+**Latest draft.** The [mixed cubic moment and grid bound](cubic-moment.md) and [conditional expectation argument](level.md) force at least N^(.776−o(1)) distinct sums. The [energy extension](level-energy.md) bounds the sum of squared representation counts by N^(1.184+o(1)) at threshold size. This excludes the old .73 endpoint but leaves room below the prime count. Run `python3 -OB green58/check_level.py` from the repository root for exact constants and finite matrix checks.
+
 **Partial theorem.** A composite sum is guaranteed if either side contains more than C·N^(1/4)·(log N)² values of one rational quadratic, for a sufficiently large absolute C. The gap is proving such a subset exists, or bypassing this condition. The argument works for rational quadratics with integer inputs in [0,N]. It does not assume a fixed polynomial across N.
 
 ## Latest proof and remaining gap

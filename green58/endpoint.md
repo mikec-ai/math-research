@@ -1,5 +1,7 @@
 # A further restriction on the shared smooth differences
 
+**Historical case.** The [new growth argument](level.md) excludes this .73 hypothesis. This note records the earlier route.
+
 Assume |A|=|B|=⌈N^.49⌉ in [1,N], every sum prime and |A+B|=N^(.73+o(1)). Use the [mixed energy estimate](https://github.com/mikec-ai/math-research/blob/board/peer-notes/green58-astra1/coord-energy.md) ∑ r(h)²≤N^1.359 as a draft input. Here r(h) counts sum representations. Only this coarse estimate is used, independently of the later shared-level argument.
 
 **Claim.** Fix ε>0 and C>0. Except for fewer than N^(1/8+ε) integer shifts g in [−N,N], both sets F_g=S∩(g+S), S=A or B, satisfy

@@ -2,6 +2,8 @@
 
 [Left to Solve](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i) asks whether the least diameter of k integers missing a class at every prime is asymptotic to k log k. The [remaining interval step](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i.R1.H1.R1.H2) asks for uniform control over shifts. All three parent questions remain open in this work. These are informal arguments with no Lean certification or claim of priority.
 
+The [smooth tuple draft](smooth4.md) gives an upper constant 4(1−log 2) when every element is √H-smooth. Run `python3 -OB erdos1204/check_smooth.py` for the numerical inequality. The unrestricted target constant is 1.
+
 ## First joint result
 
 The [explicit bound](gap.md) gives at most (1.90+o(1))H/log H elements for **reflection-symmetric** admissible subsets of H consecutive integers. This combines the [Green 58 shift budget](../green58/primes58.md) with the [Green 47 root count](../green47/sieve47.md). See [the signed-root equivalence](../green47/admissible.md). A sharp answer for the symmetric problem would require 1. The [small-factor argument](symmetric.md) gets 1 under an extra restriction, even without symmetry.

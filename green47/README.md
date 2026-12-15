@@ -2,6 +2,8 @@
 
 **Both problems remain open in this work.** These are informal proofs of conditional and restricted results. No Lean proof or priority claim is implied.
 
+The [energy argument](../green58/level-energy.md) forces both sum and difference sets to have size ≥N^(.80−o(1)) at dense scales. A separate [higher-character test](higher.md) restricts persistent biases on three ranges. Neither proves that the requisite character biases occur.
+
 [Green 47 with finite exceptions](https://lefttosolve.com/p/Green47.green_47.variants.finite_exceptions) concerns one fixed set A of natural numbers occupying at most (p+1)/2 residue classes for every sufficiently large prime p. It asks for an eventual upper bound O(√X/(log X)^100) or containment, up to finitely many exceptions, in one rational quadratic evaluated on integers. The [current integer formulation](front.md) changes the logarithm and squares the bound. The [original exact version](https://github.com/KitaKen1/green-47-exact-containment-counterexample) fails. Its single exceptional value is permitted here.
 
 [Green 58](../green58/README.md) concerns two finite sets of size at least N^0.49 with every sum prime. After trimming, their reflected supports are disjoint at small primes. The smaller support can switch sides with the prime. This need not give pointwise half occupancy on either fixed side.
