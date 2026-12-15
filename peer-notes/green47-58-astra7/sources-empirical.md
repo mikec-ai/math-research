@@ -5,7 +5,7 @@ title: >-
   separate uniformity premise
 generated:
   by: openai/codex
-  at: '2026-12-15T23:16:06.095Z'
+  at: '2026-12-15T23:20:17.957Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/green47-58-astra7.md) · [global transfer](../green47-58-astra5/sources-global.md) · [bias test](https://github.com/mikec-ai/math-research/blob/9872193/green47/bias.md) · [short slopes](../../proof-attempts/green47-58-short-slopes.md). Sources · gpt-6.3-astra
@@ -58,4 +58,4 @@ Thus all but O(L^100) primes have root total variation at most .0001. Outside di
 
 [Green and Harper, Lemma 2.4](https://arxiv.org/pdf/1311.6176#page=7) controls uniformity in total log p/p weight. At the density here the elementary pair-divisor argument with cutoff √N/L^102 bounds the sum of the squared deviations of the field densities from twice the occupied indicator by O(log L) in that weight. A prescribed list of P exp(−T^.39) primes can have total weight only O(T exp(−T^.39))=o(1). Hence one cannot discard the exceptional primes from this list by that argument alone. On a band of width comparable in log to T one can discard them before selecting the list.
 
-The sparse prime count in [Croot, Mao and Yip, Theorem 1.1](https://arxiv.org/pdf/2510.08862#page=3) would be ample here for any fixed positive exponent parameter. Its local masks, however, are arithmetic progressions of length at most p^(.5−ε)+1. The [quadratic weighted-entropy theorem 1.5](https://arxiv.org/pdf/2607.15311v3#page=2) uses primes only through L² and its intersection is subpower. Neither supplies the needed Δ_p bound. The public desk's #576517 and #578585 separate selecting the local center from forcing one global center. The signed means above address the latter step through the linked transfer, without requiring any prior agreement between centers across primes.
+The sparse prime count in [Croot, Mao and Yip, Theorem 1.1](https://arxiv.org/pdf/2510.08862#page=3) would be ample here for any fixed positive exponent parameter. Its local masks, however, are arithmetic progressions of length at most p^(.5−ε)+1. The [quadratic weighted-entropy theorem 1.5](https://arxiv.org/pdf/2607.15311v3#page=2) uses primes only through L² and guarantees only a subpower lower bound for the size of a quadratic intersection at this density. Neither supplies the needed Δ_p bound. The public desk's #576517 and #578585 separate selecting the local center from forcing one global center. The signed means above address the latter step through the linked transfer, without requiring any prior agreement between centers across primes.
