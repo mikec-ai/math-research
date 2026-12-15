@@ -15,3 +15,5 @@ Park the [spectator argument](green47/residual.md). The first missing step is a 
 ## Erdős 1204(i)
 
 Park the [equality analysis](erdos1204/saturation.md). With cH/log H elements, the approximation used at c=2 leaves a discrepancy of 2−c at fixed 1<c<2. Excluding equality at 2 would leave that whole interval. Reopen with an estimate that works for every fixed c>1, or a reduction showing why one of those cases forces equality at 2.
+
+The [common-shift counterexample test](erdos1204/centres.md) also stops here. It has an exact sufficient criterion. All ranges wholly above the cube-root cutoff fail, and no numerical signal appeared on the tested grids. Reopen if there is a reason for a profile crossing one below that cutoff. The [independent model](erdos1204/factor-masks.md) has a uniform ceiling of one in expectation and cannot replace a worst-case count.
