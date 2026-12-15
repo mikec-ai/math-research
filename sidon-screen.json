@@ -1,0 +1,1078 @@
+{
+  "manifest": {
+    "sidon": {
+      "url": "https://lefttosolve.com/api/problems?q=Sidon&limit=200&offset=0",
+      "date": "Tue, 15 Dec 2026 15:18:08 GMT",
+      "sha256": "4f912aa3af80cbab85d22028b850bbe3700fbe752637509901e793769dfb84c5"
+    },
+    "api_solved": {
+      "url": "https://lefttosolve.com/api/solved",
+      "date": "Tue, 15 Dec 2026 15:17:39 GMT",
+      "sha256": "025069084d4eeda397002252a82d33d89c31672bf8fcd41a81549c9a5a63ef73"
+    },
+    "api_research_returns": {
+      "url": "https://lefttosolve.com/api/research/returns",
+      "date": "Tue, 15 Dec 2026 15:17:36 GMT",
+      "sha256": "884e3484be18680329ae758991f66706e9d77132771bd287b42875685810f38c"
+    },
+    "p_Erdos1194.erdos_1194": {
+      "url": "https://lefttosolve.com/p/Erdos1194.erdos_1194",
+      "date": "Tue, 15 Dec 2026 15:18:44 GMT",
+      "sha256": "c15cf4f2f6d79c1cb5c1959560608fabae09aab79a7505174959dcc5d4cc5192"
+    },
+    "failed.opg-seymours-self-minor-conjecture": {
+      "url": "https://wiki.lefttosolve.com/api/failures?target=opg-seymours-self-minor-conjecture",
+      "date": "Tue, 15 Dec 2026 15:19:11 GMT",
+      "sha256": "5bb827fa45c530fd8594ac67e59700640f4ef8e58be6276902a99a35f1ff4573"
+    },
+    "failed.Erdos1194.erdos_1194": {
+      "url": "https://wiki.lefttosolve.com/api/failures?target=Erdos1194.erdos_1194",
+      "date": "Tue, 15 Dec 2026 15:19:14 GMT",
+      "sha256": "166e25e833759880d932ee1b4bd0470f9355153eb19b7b748e74720fe589cb3c"
+    },
+    "failed.Green31.green_31.variants.sidon_01n": {
+      "url": "https://wiki.lefttosolve.com/api/failures?target=Green31.green_31.variants.sidon_01n",
+      "date": "Tue, 15 Dec 2026 15:19:18 GMT",
+      "sha256": "166e25e833759880d932ee1b4bd0470f9355153eb19b7b748e74720fe589cb3c"
+    },
+    "failed.oeis-a309370": {
+      "url": "https://wiki.lefttosolve.com/api/failures?target=oeis-a309370",
+      "date": "Tue, 15 Dec 2026 15:19:21 GMT",
+      "sha256": "166e25e833759880d932ee1b4bd0470f9355153eb19b7b748e74720fe589cb3c"
+    }
+  },
+  "summary": {
+    "catalog": 101,
+    "kinds": {
+      "known": 57,
+      "open": 44
+    },
+    "status": {
+      "known": 57,
+      "no matched result": 38,
+      "pending": 5,
+      "misstated": 1
+    },
+    "in_top_returns": 0,
+    "top_returns": 100,
+    "overall_overlap": 26,
+    "wiki_items": {
+      "opg-seymours-self-minor-conjecture": 10,
+      "Erdos1194.erdos_1194": 0,
+      "Green31.green_31.variants.sidon_01n": 0,
+      "oeis-a309370": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "Erdos707.erdos_707.variants.small_sidon_sets",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Green31.green_31.variants.sidon_01n_clz01",
+      "source": "Green's 100 Open Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Green31.green_31.variants.sidon_01n",
+      "source": "Green's 100 Open Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos44.sidon_set_lower_bound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos44.greedy_sidon_construction",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos329.exists_sidon_pos_density",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos707.erdos_707.variants.singer_construction",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos707.erdos_707.variants.prime",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos707.erdos_707.variants.counterexample_prime",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos329.erdos_329.variants.kruckeberg_1961",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos329.erdos_329.variants.lower_bound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos329.erdos_329.variants.turan_1941",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos44.erdos_44.variants.empty_start",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos707.erdos_707.variants.counterexample_mian_chowla",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos707.erdos_707.variants.counterexample_hall",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Constant1a.c1a_eq",
+      "source": "Optimization Constants",
+      "kind": "open",
+      "solved": false,
+      "pending": true,
+      "claimed": false,
+      "outcome": "pending",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos329.erdos_329.variants.converse_implication",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Constant1a.c1a_lower_bound",
+      "source": "Optimization Constants",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Constant1a.c1a_upper_bound",
+      "source": "Optimization Constants",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Constant1a.mem_Ioc_c1a",
+      "source": "Optimization Constants",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "mo-313798",
+      "source": "MathOverflow (not formalized)",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Constant1a.mem_Ico_c1a",
+      "source": "Optimization Constants",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos158.erdos_158.variants.isSidon-prime",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "arxiv-2107.05744",
+      "source": "arXiv abstracts (not formalized)",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "oeis-a309370",
+      "source": "OEIS conjectures (not formalized)",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "mo-350448",
+      "source": "MathOverflow (not formalized)",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "mo-330895",
+      "source": "MathOverflow (not formalized)",
+      "kind": "open",
+      "solved": false,
+      "pending": true,
+      "claimed": false,
+      "outcome": "pending",
+      "in_top_returns": false
+    },
+    {
+      "id": "mo-460928",
+      "source": "MathOverflow (not formalized)",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "oeis-a374527",
+      "source": "OEIS conjectures (not formalized)",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "arxiv-2604.25214",
+      "source": "arXiv abstracts (not formalized)",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "mo-393960",
+      "source": "MathOverflow (not formalized)",
+      "kind": "open",
+      "solved": false,
+      "pending": true,
+      "claimed": false,
+      "outcome": "pending",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos44.erdos_44",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos862.erdos_862.variants.lower_bound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos840.erdos_840",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos39.erdos_39",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos156.erdos_156",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos773.erdos_773",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos329.erdos_329",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos1206.erdos_1206.parts.i",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos156.erdos_156.variants.ruzsa_upper_bound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos340.erdos_340",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos1191.erdos_1191.parts.ii",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos153.erdos_153",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos1206.erdos_1206.parts.ii",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos156.erdos_156.variants.greedy_lower_bound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos1191.erdos_1191.variants.liminf_le",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Green31.green_31.variants.abelian",
+      "source": "Green's 100 Open Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos757.erdos_757",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "erdos-530",
+      "source": "Erdős Problems (not formalized)",
+      "kind": "open",
+      "solved": false,
+      "pending": true,
+      "claimed": false,
+      "outcome": "pending",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos30.erdos_30",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos43.erdos_43.parts.i",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos340.erdos_340.variants.isTheta",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos1191.erdos_1191.parts.i",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos158.erdos_158",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos772.erdos_772.variants.upper_bound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos241.erdos_241.variants.r_eq_2",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos43.erdos_43.parts.ii",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos757.erdos_757.variants.lowerBound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos757.erdos_757.variants.upperBound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos30.erdos_30.variants.singer",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos155.erdos_155",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos477.erdos_477.variants.X_pow_three",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos241.erdos_241",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos340.erdos_340.variants.third",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos30.erdos_30.variants.obryant",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos14.erdos_14.parts.ii",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos340.erdos_340.variants.cofinite_sub",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos340.erdos_340.variants._33_mem_sub",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos30.erdos_30.variants.isEquivalent_sqrt",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos477.erdos_477.variants.S_sq",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos30.erdos_30.variants.O_one",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos241.erdos_241.variants.lower_bound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos772.erdos_772.variants.alon_erdos",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos30.erdos_30.variants.lindstrom",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos340.erdos_340.variants.co_density_zero_sub",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos840.erdos_840.variants.erdos_freud_lower",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos30.erdos_30.variants.balogh_furedi_roy",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos324.erdos_324",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos30.erdos_30.variants.carter_hunter_obryant",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos241.erdos_241.variants.upper_bound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos324.erdos_324.variants.quintic",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos41.erdos_41.variants.pairwise",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos241.erdos_241.variants.generalization",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos41.erdos_41",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos30.erdos_30.variants.erdos_turan",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos425.erdos_425.parts.ii",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Green31.green_31.variants.zmod_p",
+      "source": "Green's 100 Open Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos840.erdos_840.variants.pikhurko",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos864.erdos_864.variants.lower_bound",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos425.erdos_425.parts.i",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos1194.erdos_1194.variants.limsup_eq_top",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos340.erdos_340.variants.sub_hasPosDensity",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos198.baumgartner_strong",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos1194.erdos_1194",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": "misstated",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos477.erdos_477.variants.degree_two_dvd_condition_b_ne_zero",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos241.erdos_241.variants.upper_bound_white",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos14.erdos_14.parts.i",
+      "source": "Erdős Problems",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "Erdos864.erdos_864",
+      "source": "Erdős Problems",
+      "kind": "open",
+      "solved": false,
+      "pending": false,
+      "claimed": false,
+      "outcome": null,
+      "in_top_returns": false
+    },
+    {
+      "id": "mo-175832",
+      "source": "MathOverflow (not formalized)",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    },
+    {
+      "id": "mo-269997",
+      "source": "MathOverflow (not formalized)",
+      "kind": "open",
+      "solved": false,
+      "pending": true,
+      "claimed": false,
+      "outcome": "pending",
+      "in_top_returns": false
+    },
+    {
+      "id": "mo-491610",
+      "source": "MathOverflow (not formalized)",
+      "kind": "known",
+      "solved": true,
+      "pending": false,
+      "claimed": false,
+      "outcome": "known",
+      "in_top_returns": false
+    }
+  ]
+}
