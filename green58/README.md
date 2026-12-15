@@ -15,6 +15,8 @@
 - [Cubic images](cubic.md). A separate argument excludes N^(71/354+ε) distinct values of one rational cubic on either side. It also gives a general compression lemma for rational polynomials.
 - [What local tests miss](local-null.md). Even retaining exact within-side collision patterns can leave residue assignments with no small integer realizing them. The [fourth-moment test](phase.md) isolates one possible way to use compatible integer representatives.
 
+The [three-label determinant bound](alignment.md) gives another sufficient target. Assign distinct fixed integer labels up to √N to a threshold-size subset. If at each of N^(0.49−o(1)) primes near N^0.49 an affine map of the squared labels fits N^(1/3) points modulo that prime, a composite sum follows. Existence of such labels is open.
+
 Three Astra investigators independently identified propagation. One supplied the reverse step, another the elementary replacement, and a third audited the proof. See Superbee attempt `green58-inverse`. All results here are informal.
 
 ## Earlier results

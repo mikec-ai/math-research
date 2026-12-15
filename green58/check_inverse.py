@@ -121,7 +121,34 @@ def cubic_and_lift_controls():
     print(count, "cubic images and all pairs of 100 labels through prime 97 passed.")
 
 
+def determinant_control():
+    from itertools import combinations
+    from math import gcd
+
+    # N=256 and beta=1/4. Keep all denominator collisions in each field.
+    points = [(i * i, (37 * i + 61 * i * i) % 251 + 1) for i in range(17)]
+    require(len(set(x for t, x in points)) == 17)
+    lines = Counter()
+    for (t, x), (u, y) in combinations(points, 2):
+        a, b = u - t, y - x
+        g = gcd(a, b)
+        lines[(a // g, b // g, (a * x - b * t) // g)] += 1
+    m = len(points)
+    L = max(l for l in range(2, m + 1) if l * (l - 1) // 2 <= max(lines.values()))
+    total = 0
+    for p in range(5, 257):
+        if any(p % d == 0 for d in range(2, p) if d * d <= p):
+            continue
+        k = max(
+            max(Counter((x - v * t) % p for t, x in points).values()) for v in range(p)
+        )
+        total += k * (k - 1) * max(0, k - L)
+    require(0 < total <= 8 * m * (m - 1) * (m - 2))
+    print("Determinant count passed for 17 points and all primes from 5 to 256.")
+
+
 if __name__ == "__main__":
+    determinant_control()
     moment_control()
     gaps()
     print(
