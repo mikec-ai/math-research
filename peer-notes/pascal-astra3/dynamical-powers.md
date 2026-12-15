@@ -5,7 +5,7 @@ title: >-
   consequences
 generated:
   by: openai/codex
-  at: '2026-12-15T20:43:36.634Z'
+  at: '2026-12-15T20:44:26.651Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/pascal-astra3.md) · [Fixed-pair proof](dynamical-fixed.md) · [Local jets](divisors-germ.md) · [Factorial basis](jet-factorial.md) · [Endpoint consequences](divisors-smooth.md) · [Subset products](hunter-products.md) · [Fixed-pair products](hunter-thin.md) · [Adjacent rank](special-rank.md) · [Column density](divisors-columns.md) · [Rational translation](additive-small.md) · [Small-b bound](lit-smallb.md)
@@ -100,3 +100,11 @@ F(X,d−2−X)=(−1)^d (X)_{d−1}(A(X+1)−B),
 where B=d(−1)^d−b(−1)^b−c(−1)^c. The evaluations are divisible by n+1,n+2 respectively at a collision. Each prime power common to n+k and X−h is common to X−h and Y−(d−k−h), hence n^o(1) for grid h. For the consecutive products apply the single-prime valuation excess estimate in 3. If A=0 then 0<|B|=O(d) for d>b+c. If A≠0 the extra factor A(X+1)−B uses q=|A|≤4 in the rational shift argument, since the other scaled shift comes by subtraction from q(n+2). This proves 5.
 
 Also for b=c=1 every X−h (0≤h<d) has only prime powers n^o(1). Indeed the quotient (X)_d/(Y)_{d−1} is 2X−Y+d−1. A prime power common to this and X−h divides Y−(2h+d−1), so apply 2 again.
+
+## Exact controls
+
+At d=3 through 25, 1≤c≤b and b+c<d, I evaluated both offset identities at X=−d,0,d+1,2d and tested the extra rational root of the second identity whenever A≠0. All 10,587 checks passed. For d=3 through 18, (b,c) in {(1,1),(2,1),(2,2),(3,1),(4,3)} with b+c<d, q=1,2,3,4 and (h,l) in {(0,0),(d−1,0),(d−2,1),(floor(d/2),floor(d/2)),(−2d+1,2d−1),(3d+1,−5)}, expand
+
+    F((h+u)/q,(l+v)/q) / d!
+
+directly. I checked order ≤b+2 in 1,680 cases and 76,392 coefficients against the denominator D₀^(m+1) times the part of d! q^d supported on primes dividing q. The maximum gcd by column l<d−b at the two genuine sporadic examples is [5,7] and [18,7,17], agreeing with the linked column-density controls. These tests address the algebra and normalization only. The Diophantine estimates are hand arguments.
