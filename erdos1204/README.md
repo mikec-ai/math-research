@@ -2,6 +2,14 @@
 
 [Left to Solve](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i) asks whether the least diameter of k integers missing a class at every prime is asymptotic to k log k. The [remaining interval step](https://lefttosolve.com/p/Erdos1204.erdos_1204.parts.i.R1.H1.R1.H2) asks for uniform control over shifts. All three parent questions remain open in this work. These are informal arguments with no Lean certification or claim of priority.
 
+## A construction below k log k
+
+[Four-page draft](Admissible.pdf) · [LaTeX](Admissible.tex) · [Replay and scope](kakeya.md). We derive A(k) ≤ k log k · (1−c f(k)) eventually for each fixed c<log 2, with f(k) = log₄ k / (log₂ k log₃ k) and subscripts counting iterations of the natural logarithm. This implies [Gordon and Rodemich, Dense admissible sets](https://doi.org/10.1007/BFb0054864), §2.4, Conjecture 1. Its proof only needs a bound for the largest admissible subset. The statement about a specific sieve in the discussion there is separate. No priority claim. The draft has not been formally verified or refereed.
+
+**The requested asymptotic remains open.** The relative saving tends to zero. Theorem 2 gives a sufficient route to refutation at a fixed proportion via overlaps of arithmetic progressions with prime steps. We obtain those overlaps only for a shrinking range.
+
+## Other tests
+
 **A deterministic implication.** If part (i) holds, [the least populated nonzero class at each prime](prime-deficit.md) must have small aggregate shortfall across prime moduli from √H to H^(2/3). A fixed positive shortfall in the stated normalization would disprove part (i) by adding semiprimes in complementary ranges. No such shortfall is known here. [Sparse changes sharing random shifts](sparse-shifts.md) cannot give an excess in expectation if the sum of the selected prime reciprocals is at most 1/10, even with arbitrary fixed omissions at small primes. [Finite replay](check_prime_deficit.py) checks the constructions and identities.
 
 **Counterexample tests.** [Common shifts on different prime ranges](centres.md) would disprove part (i) if one explicit integral exceeds one. No winning profile was found. [Independent nonzero omissions](factor-masks.md) cannot do it by expectation, even with arbitrary choices of which prime factors to permit. The [two-class test](coins.md) includes a heuristic and is separate from the rigorous calculations.

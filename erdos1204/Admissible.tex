@@ -1,0 +1,177 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=.99in,top=1.03in,bottom=1.01in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{slate}{HTML}{29445A}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Admissible tuples of diameter below k log k}]{hyperref}
+\newcommand{\note}[1]{\par\smallskip\noindent\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\sect}[1]{\par\noindent{\Large\bfseries\color{slate}#1}\par\medskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ig}{\mathcal I}
+\newcommand{\res}{\mathcal R}
+\setlength\parindent{0pt}
+\setlength\parskip{5.5pt}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\linespread{1.06}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textsc{Additive number theory}\quad / \quad Erd\H{o}s 1204(i)}
+\fancyhead[R]{\small\color{sea}\textsc{Research draft}}
+\fancyfoot[L]{\footnotesize\color{slate}AI-assisted \quad / \quad 15 December 2026 \quad / \quad Unrefereed}
+\fancyfoot[R]{\color{sea}\thepage}
+\begin{document}
+{\LARGE\bfseries\color{slate} Admissible tuples of diameter below $k\log k$}\par
+\smallskip
+A finite set of integers is \emph{admissible} if it misses a residue class modulo each prime. Let $A(k)$ be the smallest diameter of such a set of size $k$, and $M(H)$ the largest size in $[1,H]$. Translation preserves admissibility. Write $\log_j$ for the $j$-fold iterate of the natural logarithm, and set
+\[
+             f(x)=\frac{\log_4 x}{\log_2 x\,\log_3 x}.
+\]
+\note{Theorem 1.} For each fixed $c<\log 2$, all sufficiently large $k$ satisfy
+\[
+                 \boxed{\quad A(k)\le k\log k\,\big(1-c f(k)\big).\quad}
+\]
+This remains compatible with $A(k)\sim k\log k$, the question in
+\href{https://www.erdosproblems.com/1204}{Erd\H{o}s 1204(i)}. The correction tends to zero. For comparison, the Hensley--Richards bound in
+\href{https://arxiv.org/pdf/1407.4897\#page=76}{Polymath, equation (150)}, is $k\log k+k\log_2 k-(1+\log 2)k+o(k)$. Theorem 1 saves more than the entire $k\log_2 k$ term since $f(k)\log k/\log_2 k\to\infty$. We make no priority claim.
+
+\note{A consequence for dense admissible sets.} Our $M(H)$ is $\rho^*(H)$ in
+\href{https://doi.org/10.1007/BFb0054864}{Gordon and Rodemich, \emph{Dense admissible sets}} (1998). Their Conjecture 1 in \S2.4 asks for a lower bound of $\pi(H)+(1+o(1))H\log_3 H/\log^2 H$. In fact (3) below gives
+\[
+                       \frac{M(H)-\pi(H)}{H\log_3 H/\log^2 H}\longrightarrow +\infty ,
+\]
+since $\pi(H)=H/\log H+O(H/\log^2 H)$ and $f(H)\log H/\log_3 H\to\infty$.
+
+\note{Construction.} Start with products $mq$ where $m$ has only small prime factors and $q$ is a very large prime. The extra choices for $m$ will pay for sieving at the small primes. At the large primes the idea is to force almost all the deletions into the same small set. Page 4 gives a condition under which overlaps would disprove the asymptotic itself.
+
+\note{Large primes.} Fix $0<\eps<1/10$, let $H$ tend to infinity through integers, and put
+\[
+ L=\log H,\quad \ell=\log L,\quad
+ \Delta=\frac{(1-2\eps)\log 2}{\ell},\qquad
+ Q=\prod_{3\le r\le (1-\eps)L,\ r\ {\rm prime}} r.
+\]
+For every prime $H^{1-\Delta}<p\le H$ choose the representative $a_p\in[1,Q]$ of $p^2\bmod Q$ and omit $a_p\bmod p$. By the prime number theorem $\log Q=(1-\eps+o(1))L$, so $a_p<p$. Every deleted integer in $[1,H]$ equals $a_p+jp$ for $0\le j\le H^\Delta$. As in \href{https://arxiv.org/pdf/1712.02108\#page=16}{Green and Ruzsa, \S5}, we have
+\[
+                       4(a_p+jp)+j^2\equiv (2p+j)^2\pmod Q .
+\]
+Modulo each odd prime $r$ there are $(r+1)/2$ squares including zero, and $4$ is invertible. For fixed $j$ the Chinese remainder theorem therefore allows at most $\prod_{r\mid Q}((r+1)/2)$ residue classes, with products over prime divisors. Thus the entire union has size at most
+\[
+ (1+H^\Delta)(H+Q)\prod_{r\mid Q}\frac{r+1}{2r}
+ \ \le\ H\exp\!\left(-(\eps\log 2+o(1))L/\ell\right).
+ \tag{1}
+\]
+Indeed $Q$ has $(1-\eps+o(1))L/\ell$ prime factors and $\sum_{r\mid Q}1/r=o(L/\ell)$.
+
+\newpage
+\sect{Small factors and the cost of truncation}
+Put
+\[
+ u=(1+3\eps)\frac{\log\ell}{\log_2\ell},\qquad
+ \beta=\frac{\Delta}{u},\qquad y=H^\beta,\qquad R=H^{(1-\eps)\Delta}.
+\]
+In particular $\beta=((1-2\eps)/(1+3\eps))(\log 2) f(H)$. Let $\mathcal S$ denote the positive integers all of whose prime factors are at most $y$, including $1$. Set
+\[
+                   C=\sum_{m\in\mathcal S}\frac1m
+                     =\prod_{p\le y}(1-1/p)^{-1}.
+\]
+The weight $1/(Cm)$ defines a probability distribution on $\mathcal S$. Under this law the valuations at primes $p\le y$ are independent, with $\Prb(v_p(m)=j)=(1-1/p)p^{-j}$ for $j\ge0$. We will use $X=\log m/\log y$.
+
+\note{First moment.} The expectation is
+\[
+        \E X=\frac{1}{\log y}\sum_{p\le y}\frac{\log p}{p-1}=1+o(1)
+\]
+by Mertens' estimate for $\sum_{p\le y}(\log p)/p$ and convergence of $\sum_p(\log p)/p^2$.
+The mean of $\log m/L$ is therefore $(1+o(1))\beta$. This is the size of the gain we must keep when restricting to $m\le R$.
+
+\note{Upper tail.} Take $t=\log u$ and $s=t/\log y=o(1)$. Expanding the logarithm of the Euler product gives
+\begin{align*}
+ \log\E e^{tX}
+ &=\sum_{p\le y}\sum_{j\ge1}\frac{p^{js}-1}{jp^j}\\
+ &\le \sum_{p\le y}\frac{\exp(t\log p/\log y)-1}{p}+O(1)\\
+ &\le \frac{u-1}{\log y}\sum_{p\le y}\frac{\log p}{p}+O(1)=O(u).
+\end{align*}
+For $j\ge2$ use $s\le1/4$ and sum the geometric tails. The last inequality uses $e^{tv}-1\le v(e^t-1)$ for $0\le v\le1$. With $w=(1-\eps)u$ we get
+\[
+ \Prb(m>R)=\Prb(X>w)\le e^{O(u)-tw}
+             =\ell^{-(1-\eps)(1+3\eps)+o(1)}=o(\beta).
+\]
+Here $u\log u=(1+3\eps+o(1))\log\ell$ and $(1-\eps)(1+3\eps)>1$. Integrating the same exponential bound from $w$ to infinity yields
+\[
+             \E[X\,{\bf 1}_{X>w}]\le(w+1/t)e^{O(u)-tw}=o(1).
+\]
+Consequently the exact reciprocal weights satisfy
+\[
+ \frac1C\sum_{\substack{m\in\mathcal S\\m\le R}}
+       \frac{1+\log m/L}{m}
+              =1+\beta+o(\beta).
+ \tag{2}
+\]
+
+\newpage
+\sect{Counting survivors and passing to diameter}
+Use the set of products
+\[
+       \mathcal N=\{mq:\ m\in\mathcal S,\ m\le R,\
+                        H^{1-\Delta}<q\le H/m,\ q\ {\rm prime}\}.
+\]
+For large $H$, $y<H^{1-\Delta}$, so $q$ is the unique prime factor above $y$ and occurs once. In particular the products are distinct. Every prime in $(y,H^{1-\Delta}]$ already misses zero.
+
+\note{Counting the products.} Uniformly for $m\le R$, the prime number theorem with its classical error term gives
+\[
+ \pi(H/m)\ge \frac{H}{mL}
+     \left(1+\frac{\log m}{L}-O(1/L)\right).
+\]
+Indeed $\pi(x)=x/\log x+O(x/\log^2x)$ and $\log(H/m)\ge L/2$. Use $(1-v)^{-1}\ge 1+v$ at $v=\log m/L$. Subtracting $\pi(H^{1-\Delta})$ for each $m$ costs at most
+\[
+                  R\pi(H^{1-\Delta})\ll H^{1-\eps\Delta}/L=o(\beta H/L).
+\]
+Summing and using (2) and $1/L=o(\beta)$ gives
+\[
+                 \frac{|\mathcal N|}{C}\ \ge\
+                   \frac{H}{L}\big(1+\beta+o(\beta)\big).
+\]
+\note{Enforcing admissibility.} At each prime $p\le y$ in turn, delete a least populated residue class among the remaining integers. This retains at least $1-1/p$ of them at that step, hence at least $|\mathcal N|/C$ overall. Next remove the union in (1), which costs $o(\beta H/L)$ even if every point of that union remained. The middle primes still miss zero, and a prime above $H$ automatically misses a class. Thus
+\[
+               M(H)\ \ge\ \frac{H}{L}\big(1+\beta+o(\beta)\big).
+ \tag{3}
+\]
+\note{Inverting (3).} Given $0<c<\log 2$ choose $\eps$ so that $c_0=(\log 2)(1-2\eps)/(1+3\eps)>c$. Take $H=\lfloor k\log k(1-cf(k))\rfloor$. Then $f(H)\sim f(k)$ and $\log H/\log k=1+o(f(k))$. Formula (3) gives
+\[
+             M(H)\ge k\big(1+(c_0-c+o(1))f(k)\big)>k.
+\]
+Any $k$ survivors have diameter at most $H-1$. This proves Theorem 1, with $c\le0$ following by monotonicity. \hfill$\square$
+
+\note{Mean.} For the minimum mean $B(k)$ of an admissible tuple of $k$ nonnegative integers, we get $B(k)\le A(k)/2$. Translate a minimizing tuple into $[0,A(k)]$ and reflect it about its midpoint. Both tuples are admissible and their means add to $A(k)$.
+
+\note{Where the construction stops.} Even retaining every $m\in\mathcal S$ with $m\le R$ and counting all primes up to $H/m$ gives $|\mathcal N|/C\le(1+o(1))H/((1-\Delta)L)$ by the same prime number theorem. Thus the count guaranteed by averaging at the small primes cannot deliver a fixed proportional excess with $\Delta\to0$. This observation places no upper bound on the best choice of those classes.
+
+\newpage
+\sect{A sufficient overlap for a counterexample}
+Can one save a fixed fraction when the progressions have polynomial length? The following criterion uses only ordinary integers. It imposes no distribution hypothesis on the primes inside the omitted classes.
+
+\note{Theorem 2.} Fix $1/2<a<b<1$. For each prime $H^a<p\le H^b$ choose any class and let $D_p$ be its intersection with $[1,H]$. Group the primes by dyadic blocks $\mathcal B=[2^j,2^{j+1})$, restricted to this range. Set
+\[
+ S_H=\frac1H\sum_{\mathcal B}\left(\sum_{p\in\mathcal B}|D_p|
+                             -\left|\bigcup_{p\in\mathcal B}D_p\right|\right).
+\]
+If $\limsup S_H>0$ along any sequence of choices, then $A(k)\sim k\log k$ is false.
+
+\note{Proof.} Suppose $S_H\ge d>0$ on a subsequence. Split $(a,b]$ into $K$ equal intervals of width $h=(b-a)/K$, for a fixed large $K$. Blocks straddling a cut cost $O_K(1/\log H)$ in $S_H$ since $|D_p|=H/p+O(1)$ and each block has reciprocal mass $O(1/\log H)$. Some interval $J=(v,v+h]$ captures savings at least $d/(2K)$ from whole blocks for large $H$. Let $I=[1-v-h,1-v)$ and use $I,J$ also for the primes whose logarithms divided by $L$ belong to them. Write $U=\int_I dx/x$, $V=\int_J dx/x$, both $O_{a,b}(h)$. By Mertens,
+\[
+       D=\bigcup_{p\in J}D_p,\qquad |D|/H\le V-d/(2K)+o(1).
+\]
+Take as candidates all primes above $T=\lfloor H/L^2\rfloor$ through $H$ and the products $rq\le H$ with $r\in I$, $q\in J$. The products have unique factors in these roles. For each $r$, count primes through $H/r$ and subtract $\pi(H^v)$. The total subtraction is $O(H/L^2)$. The prime number theorem and Mertens give a product count in units $H/L$ of
+$\int_I dx/(x(1-x))+o(1)=U+V+o(1)$.
+
+Translate all the chosen classes in $J$ by the same uniform $t\in[1,T]$. Any candidate hit lies in $(D+t)\cup[1,T]$. Writing $C_*$ for the candidate pool, the expected loss is at most
+\[
+           T+\frac1T\sum_{z\in D}|C_*\cap [z+1,z+T]|.
+\]
+Here $T=o(H/L)$. Each interval of length $T$ inside $[1,H]$ contains at most $(1+O_{a,b}(h)+o(1))T/L$ candidates. For primes this follows by differencing $\pi(x)=\Li(x)+O(x/\log^5x)$, using that the primes counted exceed $T$. For products fix $r$ and difference on an interval of length at most $T/r$ above $H^v$. The error $O_{a,b}(H/(rL^5))$ is negligible, so summing costs $O_{a,b}(h)T/L$ by Mertens. Clipping at endpoints can only reduce the count. Thus some $t$ costs at most $V-d/(2K)+O_{a,b}(h^2)+o(1)$ in units $H/L$.
+
+Prune least occupied classes at primes in $I$ and above $T$ through $H$. Their cost is at most $U+O_{a,b}(h^2)+o(1)$ in the same units. All other primes through $T$ miss zero. This leaves at least $1+d/(2K)-O_{a,b}(h^2)-o(1)$ units. Choosing $K$ sufficiently large gives a fixed excess, disproving the asymptotic since $k$ survivors then satisfy $k\log k\ge (1+\delta)H$ for some fixed $\delta>0$. \hfill$\square$
+\end{document}
