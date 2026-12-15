@@ -1,0 +1,344 @@
+{
+  "Erdos1109.erdos_1109": {
+    "review": {
+      "013": "candidate: would need prime-square moduli"
+    },
+    "terms": [
+      "squarefree",
+      "larger sieve"
+    ]
+  },
+  "Erdos1191.erdos_1191.parts.i": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "Erdos1191.erdos_1191.parts.ii": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "Erdos1206.erdos_1206.parts.i": {
+    "review": {
+      "007": "partial: shifted parity pairs only",
+      "012": "mismatch: consecutive inputs, not four dilations"
+    },
+    "terms": [
+      "sum of cubes",
+      "Sidon",
+      "cubic surface",
+      "Liouville"
+    ]
+  },
+  "Erdos1206.erdos_1206.parts.ii": {
+    "review": {
+      "007": "partial: shifted parity pairs only",
+      "012": "mismatch: consecutive inputs, not four dilations"
+    },
+    "terms": [
+      "sum of cubes",
+      "Sidon",
+      "cubic surface",
+      "Liouville"
+    ]
+  },
+  "Erdos153.erdos_153": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "Erdos241.erdos_241": {
+    "review": {},
+    "terms": [
+      "Bose\u2013Chowla",
+      "unique sums",
+      "Sidon"
+    ]
+  },
+  "Erdos241.erdos_241.variants.generalization": {
+    "review": {},
+    "terms": [
+      "Bose\u2013Chowla",
+      "unique sums",
+      "Sidon"
+    ]
+  },
+  "Erdos28.erdos_28": {
+    "review": {},
+    "terms": [
+      "additive basis",
+      "Erd\u0151s\u2013Tur\u00e1n"
+    ]
+  },
+  "Erdos329.erdos_329": {
+    "review": {},
+    "terms": [
+      "perfect difference set",
+      "Sidon"
+    ]
+  },
+  "Erdos329.erdos_329.variants.converse_implication": {
+    "review": {},
+    "terms": [
+      "perfect difference set",
+      "Sidon"
+    ]
+  },
+  "Erdos340.erdos_340": {
+    "review": {},
+    "terms": [
+      "greedy Sidon",
+      "random greedy"
+    ]
+  },
+  "Erdos340.erdos_340.variants.isTheta": {
+    "review": {},
+    "terms": [
+      "greedy Sidon",
+      "random greedy"
+    ]
+  },
+  "Erdos39.erdos_39": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "Erdos41.erdos_41": {
+    "review": {},
+    "terms": [
+      "unique triple",
+      "Sidon"
+    ]
+  },
+  "Erdos44.erdos_44": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "Erdos52.erdos_52": {
+    "review": {
+      "164": "mismatch: coloring vs expansion"
+    },
+    "terms": [
+      "sum-product",
+      "sum product",
+      "sums and products"
+    ]
+  },
+  "Erdos749.erdos_749": {
+    "review": {},
+    "terms": [
+      "additive basis",
+      "representation function"
+    ]
+  },
+  "Erdos773.erdos_773": {
+    "review": {
+      "182": "mismatch: repeated differences vs square avoidance"
+    },
+    "terms": [
+      "square differences",
+      "square-difference",
+      "Sidon"
+    ]
+  },
+  "Erdos774.erdos_774": {
+    "review": {},
+    "terms": [
+      "dissociated",
+      "subset sums"
+    ]
+  },
+  "Erdos819.erdos_819": {
+    "review": {},
+    "terms": [
+      "sumset"
+    ]
+  },
+  "Erdos840.erdos_840": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "Erdos949.erdos_949": {
+    "review": {},
+    "terms": [
+      "sum-free",
+      "sumfree"
+    ]
+  },
+  "Green2.green_2": {
+    "review": {},
+    "terms": [
+      "sum-avoiding",
+      "restricted sum"
+    ]
+  },
+  "Green31.green_31.variants.abelian": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "Green31.green_31.variants.sidon_01n": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "Green31.green_31.variants.zmod_p": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "Green33.green_33": {
+    "review": {},
+    "terms": [
+      "additive basis",
+      "sumset"
+    ]
+  },
+  "Green58.green_58": {
+    "review": {
+      "013": "partial: weighted collisions, not coverage"
+    },
+    "terms": [
+      "Ostmann",
+      "inverse sieve",
+      "larger sieve",
+      "prime sumset",
+      "inverse Goldbach"
+    ]
+  },
+  "Green60.green_60": {
+    "review": {},
+    "terms": [
+      "sum of two squares",
+      "squares in sumsets",
+      "sumsets of squares"
+    ]
+  },
+  "Green61.green_61": {
+    "review": {
+      "182": "candidate: local square mixing only"
+    },
+    "terms": [
+      "square-difference",
+      "square difference",
+      "squares in sumsets"
+    ]
+  },
+  "arxiv-2107.05744": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "mo-156813": {
+    "review": {},
+    "terms": [
+      "Erd\u0151s\u2013Fuchs",
+      "representation function"
+    ]
+  },
+  "mo-162558": {
+    "review": {},
+    "terms": [
+      "Chen\u2019s theorem",
+      "Goldbach",
+      "almost primes"
+    ]
+  },
+  "mo-286052": {
+    "review": {},
+    "terms": [
+      "permanent"
+    ]
+  },
+  "mo-313798": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "mo-350448": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "mo-460928": {
+    "review": {},
+    "terms": [
+      "fifth powers",
+      "Sidon"
+    ]
+  },
+  "mo-473086": {
+    "review": {
+      "182": "candidate: same local test as Green61"
+    },
+    "terms": [
+      "square difference",
+      "square-difference",
+      "squares in sumsets"
+    ]
+  },
+  "mo-489584": {
+    "review": {},
+    "terms": [
+      "subset sums",
+      "unique representation"
+    ]
+  },
+  "mo-496898": {
+    "review": {},
+    "terms": [
+      "sumset of primes",
+      "prime tuples",
+      "Dickson\u2019s conjecture"
+    ]
+  },
+  "mo-497319": {
+    "review": {},
+    "terms": [
+      "cardinal arithmetic"
+    ]
+  },
+  "mo-59432": {
+    "review": {},
+    "terms": [
+      "sumset"
+    ]
+  },
+  "oeis-a309370": {
+    "review": {},
+    "terms": [
+      "Sidon"
+    ]
+  },
+  "oeis-a394957": {
+    "review": {},
+    "terms": [
+      "Pascal",
+      "binomial coefficient",
+      "Runge\u2019s theorem"
+    ]
+  },
+  "opg-sets-with-distinct-subset-sums": {
+    "review": {
+      "138": "mismatch: decision vs extremal size"
+    },
+    "terms": [
+      "subset sum",
+      "distinct subset sums"
+    ]
+  }
+}
