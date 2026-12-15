@@ -6,11 +6,15 @@ title: >-
 target: Green47.green_47.variants.finite_exceptions
 revision: 99158ca55a8980cad00b14a3e98e7f355ab28b73
 method: 'Simultaneous integer square translates, shared roots and competing center sets'
-outcome: planned
+outcome: inconclusive
 generated:
   by: openai/codex
-  at: '2026-12-15T22:27:44.412Z'
+  at: '2026-12-15T22:49:30.615Z'
 superbee_updated_by: openai/codex
+revisit_when: >-
+  A construction supplies one common input list with many compatible affine
+  rows, a way to force a short dense quadratic parameter set, or a signed
+  divisor lower bound on an actual rectangle.
 ---
 # Target and assumptions
 [Green 47 with finite exceptions](../leads/green47-green-47-variants-finite-exceptions.md) and [Green 58](../leads/green58-green-58.md) are open. See the [previous round](../peer-notes/green47-58-astra5/coord-retro.md) and [stopping tests](https://github.com/mikec-ai/math-research/blob/99158ca/STOPPING-POINTS.md). Try a direct test on the intersections of families of translated square sets. Both questions use the same incidence counts but need different implications.
@@ -23,4 +27,6 @@ For Green 47, use the same square shifts on one dense prefix S with eventual hal
 Keep independent tests for counterexamples and for the validity of the representation and moment arguments. In particular a dense set of integers with no large quadratic intersection under a short set of prime restrictions does not by itself refute Green 47. Use controls that preserve the absolute values of both sides. No further pure growth estimates.
 
 # Result and next test
-Change course if the strongest available bound still permits disjoint centers and small degrees. Record which constraints are used, what breaks each failed inference, and which estimate would close the gap. Independently audit any candidate resolution against the original statements.
+Neither original claim is settled. The [round summary](../peer-notes/green47-58-astra6/coord-retro.md) records the decisions and independent checks. The [Green 58 transfer](../peer-notes/green47-58-astra6/coord-product.md) rules out a parent with enough outputs of a translated product table. [Green 47](../peer-notes/green47-58-astra6/coord-compatible.md) on the dense branch is equivalent to existence of an auxiliary table with a relaxed combined support bound. [General affine rows](../peer-notes/green47-58-astra6/coord-affine.md) are allowed. Another route uses [short quadratic input intervals](../peer-notes/green47-58-astra6/coord-scales.md).
+
+The unproved step is to get enough compatible rows on one common list of integer inputs, or to force sufficient quadratic concentration without it. A separate choice of labels after each prime reduction fails the simultaneous lifting test. No result here has been submitted as a resolution.
