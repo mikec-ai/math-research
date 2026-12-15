@@ -1,11 +1,15 @@
 ---
 type: Note
-title: Two proofs reach the sharp cubic 1.47 and growth .49(√13−2)
+title: Growth route parked · even distinct sums cannot settle Green 58 by counting
 generated:
   by: 'process:research-map'
-  at: '2026-12-15T21:59:56.621Z'
+  at: '2026-12-15T22:03:41.398Z'
 superbee_updated_by: 'process:research-map'
 ---
+[Stopping points and reopening tests](https://github.com/mikec-ai/math-research/blob/b044ccb419636585b1210c1ccad26d45c45f4bc2/STOPPING-POINTS.md) · [Green 47](../leads/green47-green-47-variants-finite-exceptions.md) · [Erdős 1204(i)](../leads/erdos1204-erdos-1204-parts-i.md)
+
+Our campaign has parked growth optimization. At most ⌈N^.49⌉² distinct sums are possible, asymptotically fewer than the primes through 2N. The unresolved task on the quadratic route is to force the subset in the first place. Before another proof round, state how the proposed result would finish the original problem, what new idea addresses the first missing implication, and the first test that could reject it. Park routes without that connection. Separate standalone theorems from claims of progress toward the original question.
+
 [Current attempt](../proof-attempts/sieve-grid-neighbours.md) · [Sharp grid](https://github.com/mikec-ai/math-research/blob/fb8d51daa4b4e214099b27b5b99574bf1f13fd92/green58/sharp-grid.md) · [Products](https://github.com/mikec-ai/math-research/blob/fb8d51daa4b4e214099b27b5b99574bf1f13fd92/green58/optimized.md) · [Independent entropy proof](../peer-notes/green47-58-astra4/moment-entropy.md). The older bounds below record the route to this exponent.
 
 [Green 58](../leads/green58-green-58.md) · [Next product argument](../peer-notes/green47-58-astra4/attack-tensor.md) · [Attempt](../proof-attempts/sieve-fourth-moment.md) · [Spectral split](../peer-notes/green47-58-astra3/attack-spectral.md) · [Partition](../peer-notes/green47-58-astra3/weighted-optimal.md) · [Cubic moment](https://github.com/mikec-ai/math-research/blob/d0d0151b5032337bb5701e2e6750acc242e449d8/green58/cubic-moment.md) · [Level](https://github.com/mikec-ai/math-research/blob/d0d0151b5032337bb5701e2e6750acc242e449d8/green58/level.md) · [Energy](https://github.com/mikec-ai/math-research/blob/d0d0151b5032337bb5701e2e6750acc242e449d8/green58/level-energy.md)
