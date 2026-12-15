@@ -288,7 +288,7 @@ def UniqueTriples (B : Finset ℕ) : Prop :=
     a ≤ b → b ≤ c → x ≤ y → y ≤ z →
     a + b + c = x + y + z → a = x ∧ b = y ∧ c = z
 
-private def Covers (B : Finset ℕ) : Prop :=
+def Covers (B : Finset ℕ) : Prop :=
   ∀ a b y c d x : ℕ, a ∈ B → b ∈ B → y ∈ B → c ∈ B → d ∈ B → x ∈ B →
     a + b + y = c + d + x → a = x ∨ b = x ∨ y = x
 
@@ -307,7 +307,7 @@ private theorem arrange {a b c : ℕ} (ha : a ∈ B) (hb : b ∈ B) (hc : c ∈ 
     · exact ⟨b, hb, c, hc, a, ha, hbc, hca, by omega, fun _ => by omega⟩
     · exact ⟨c, hc, b, hb, a, ha, hcb, hba, by omega, fun _ => by omega⟩
 
-private theorem covers_iff (B : Finset ℕ) : Covers B ↔ UniqueTriples B := by
+theorem covers_iff (B : Finset ℕ) : Covers B ↔ UniqueTriples B := by
   constructor
   · intro cover a b c x y z ha hb hc hx hy hz hab hbc hxy hyz he
     have h₁ := cover a b c x y z ha hb hc hx hy hz he
@@ -339,7 +339,22 @@ theorem shift_lower {t : ℤ} (ht : t ∈ shifts B) :
   apply (marked_count hx hy hn).1.trans
   exact Int.ofNat_le.mpr (card_le_card (filter_subset _ _))
 
-private theorem shift_exact_iff (B : Finset ℕ) :
+/-- Saturation at a single difference forces cancellation at that pair. -/
+theorem local_cancel {a b y c d x : ℕ}
+    (ha : a ∈ B) (hb : b ∈ B) (hy : y ∈ B) (hc : c ∈ B) (hd : d ∈ B) (hx : x ∈ B)
+    (heq : a + b + y = c + d + x) (hn : x ≠ y)
+    (he : (Q B ((x : ℤ) - y) : ℤ) ≤ 4 * B.card - 4) :
+    a = x ∨ b = x ∨ y = x := by
+  have hcard : (marked B x y).card = (rows B ((x : ℤ) - y)).card :=
+    Nat.le_antisymm (card_le_card (filter_subset _ _))
+      (Int.ofNat_le.mp (he.trans (marked_count hx hy hn).1))
+  have hrow : (a,b,c,d) ∈ rows B ((x : ℤ) - y) := by
+    apply mem_filter.mpr
+    simp only [mem_product]
+    exact ⟨⟨ha, hb, hc, hd⟩, by omega⟩
+  exact Or.elim (card_filter_eq_iff.mp hcard _ hrow) Or.inl (fun hb' => Or.inr (Or.inl hb'))
+
+theorem shift_exact_iff (B : Finset ℕ) :
     (∀ t ∈ shifts B, (Q B t : ℤ) = 4 * B.card - 4) ↔ Covers B := by
   constructor
   · intro he a b y c d x ha hb hy hc hd hx heq
@@ -348,14 +363,7 @@ private theorem shift_exact_iff (B : Finset ℕ) :
     have hm : (x : ℤ) - y ∈ shifts B := by
       rw [shifts_eq]
       exact mem_image.mpr ⟨(x,y), mem_offDiag.mpr ⟨hx,hy,hn⟩, rfl⟩
-    have hcard : (marked B x y).card = (rows B ((x : ℤ) - y)).card :=
-      Nat.le_antisymm (card_le_card (filter_subset _ _))
-        (Int.ofNat_le.mp ((he _ hm).le.trans (marked_count hx hy hn).1))
-    have hrow : (a,b,c,d) ∈ rows B ((x : ℤ) - y) := by
-      apply mem_filter.mpr
-      simp only [mem_product]
-      exact ⟨⟨ha, hb, hc, hd⟩, by omega⟩
-    exact Or.elim (card_filter_eq_iff.mp hcard _ hrow) Or.inl (fun hb' => Or.inr (Or.inl hb'))
+    exact local_cancel ha hb hy hc hd hx heq hn (he _ hm).le
   · intro cover t ht
     rw [shifts_eq] at ht
     obtain ⟨⟨x,y⟩, hp, rfl⟩ := mem_image.mp ht

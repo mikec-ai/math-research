@@ -12,6 +12,22 @@ Running averages.py
 Maximum nonzero means Q=2503/276, R=370/276
 All 276 fail on their own nonzero differences, excess 36..414
 The averaged drift bound passes, 192 individual sets violate it
+Running block_caps.py
+31 33 15 188 64
+61 65 30 649 128
+127 137 63 3134 272
+251 272 125 12388 542
+521 564 260 50283 1126
+1031 1117 515 210113 2232
+Running blocks.py
+p=7, first excess at 103, both off-difference controls pass (9, (0, 338, 338), (206, 235, 235))
+29 31 2 406 (0, 2562, 2562) (826, 826, 3472)
+43 46 3 903 (0, 5607, 5607) (1827, 1827, 7560)
+59 64 5 1711 (0, 10527, 10527) (3451, 3451, 14152)
+83 90 7 3403 (0, 20787, 20787) (6847, 6847, 27880)
+101 109 8 5050 (0, 30750, 30750) (10150, 10150, 41200)
+149 161 12 11026 (0, 66822, 66822) (22126, 22126, 89392)
+197 213 16 19306 (0, 116718, 116718) (38710, 38710, 156016)
 Running bridge.py
 h=2, n=1..8, 43945 multisets, 510 with repeats
 h=3, n=1..6, 52704 multisets, 5460 with repeats
@@ -44,10 +60,22 @@ Smaller energy bounds {'mixed': 7500, 'quad': 4118, 'tie': 364}
 Running moments.py
 m=1, four distinct words. Independent signs give 1/4. Pairwise independence gives 1/2.
 96 exact weighted moments through m=12 and L=10000. At L=25, m=2: 152569/9765625
+Running resilience.py
+9216 retained-subset and difference checks passed
 Running shift.py
 Shift inequality, B3 sets in [0,15] of sizes 1..6: 736
 Coefficient 3 fails. Four-letter family has ratio 4 - 5/N.
 Distinct two-cell witnesses: 43680
+Running short.py
+disjoint equal-sum pairs through span 36: 59487
+(5, 7, 10, 2) (12, 8)
+(5, 11, 10, 30) (63, 35)
+(7, 13, 14, 0) (105, 63)
+(7, 13, 18, 30028) (180, 108)
+(13, 23, 22, 68) (567, 375)
+(17, 31, 30, 367) (1638, 1140)
+(29, 59, 49, 70) (7467, 4489)
+12805 normalized sets checked without a Sidon precondition
 Running sidon_control.py
 p=5, n=6, n/p=1.2000, n³/N=1.7280, off=8/10, on=24/20, failures=0, drift=0
 p=5, n=7, n/p=1.4000, n³/N=2.7440, off=12/12, on=34/24, failures=0, drift=0
@@ -66,7 +94,7 @@ Running smoothing.py
 Running stability.py
 (0, 12, 13, 22, 26), Q(0)=49 against 45, scalar pass, 0 of 2952 smoothed tests fail
 (0, 1, 2, 8, 9), Q(0)=65 against 45, scalar pass, 60 of 2952 smoothed tests fail
-Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidonMoment.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -97,4 +125,8 @@ mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
 'SidonEnergy.two_tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_compulsoryExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
-29 reports verified against the allowlist.
+'SidonEnergy.local_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.short_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonEnergy.short_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_shortExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+33 reports verified against the allowlist.
