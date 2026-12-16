@@ -5,14 +5,14 @@ title: >-
   control
 generated:
   by: openai/codex
-  at: '2026-12-16T01:28:21.456Z'
+  at: '2026-12-16T01:31:22.589Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/green47-58-astra12.md) · [previous results](../green47-58-astra11/coord-retro.md) · [stopping points](https://github.com/mikec-ai/math-research/blob/701b3be/STOPPING-POINTS.md)
 
 ## Both questions remain open
 
-Green 58 still requires a proper divisor of at least one sum in every sufficiently large table or an arbitrarily large family with all sums prime. Green 47 still requires the count bound or quadratic containment up to finitely many exceptions for a fixed infinite set with the eventual prime cap. There is no power saving proving the original growth milestone. Even maximal sumset size at the threshold would leave room among the primes.
+Green 58 still requires a proper divisor of at least one sum in every sufficiently large table or an arbitrarily large family with all sums prime. Green 47 still requires the count bound or quadratic containment up to finitely many exceptions for a fixed infinite set with the eventual prime cap. The [growth correction](coord-growth-record.md) records that the .73 milestone was already passed in [round three](../green47-58-astra3/coord-retro.md), with a later [reviewed bound in round four](../green47-58-astra4/coord-retro.md) of .49(√13−2)−o(1) for the growth exponent. Even maximal sumset size at the threshold would leave room among the primes.
 
 ### What now follows from the hypotheses
 
