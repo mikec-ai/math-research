@@ -8,11 +8,15 @@ revision: 701b3be05b3a4ded8a1bacf846ace7a6970b2bb9
 method: >-
   Fourier cancellation, direct tests on shifted primes, and incompatible integer
   embeddings
-outcome: planned
+outcome: inconclusive
 generated:
   by: openai/codex
-  at: '2026-12-16T00:18:41.445Z'
+  at: '2026-12-16T00:42:40.003Z'
 superbee_updated_by: openai/codex
+revisit_when: >-
+  Control the remaining harmonic on the same columns across bands, or derive the
+  structural hypotheses of the partial matching or short relation results on
+  actual dense prefixes.
 ---
 # Target and assumptions
 [Green 58](../leads/green58-green-58.md) and [Green 47 with finite exceptions](../leads/green47-green-47-variants-finite-exceptions.md) remain open. [Previous decisions](../peer-notes/green47-58-astra9/coord-retro.md) · [stopping points](https://github.com/mikec-ai/math-research/blob/701b3be/STOPPING-POINTS.md).
@@ -23,4 +27,4 @@ For Green 58 try to settle the [harmonic test](../peer-notes/green47-58-astra9/w
 For Green 47 attempt to combine [rigidity of actual collisions](../peer-notes/green47-58-astra9/align-exact.md) with [matching orbits](../peer-notes/green47-58-astra9/paired-orbits.md). Test whether one can force global structure from exact matches, including on dense thinnings of quadratic images. Seek alternative proofs or counterexamples that do not require coordinated permutations. Keep the original prime ranges and quantifiers.
 
 # Result and next test
-Preserve first failed implications as well as any proof or counterexample. A proposed resolution requires fresh independent challenge on the exact statement.
+Both questions remain open. The [decisions and evidence](../peer-notes/green47-58-astra10/coord-retro.md) cover the new restrictions and explicit controls. The [grouped character argument](../peer-notes/green47-58-astra10/coord-cyclotomic.md) needs the [repetition detail](../peer-notes/green47-58-astra10/coord-twelve.md) for the stated quadratic saving. Neither uniform counts on the tested power cosets nor the [projection argument](../peer-notes/green47-58-astra10/coord-project.md) rules out dispersed signed mass. Try the same actual columns over many prime intervals. For Green 47, [short relations](../peer-notes/green47-58-astra10/coord-relations.md) would suffice, but neither they nor the necessary weight of the [partial matches](../peer-notes/green47-58-astra10/align-inverse.md) have been forced. Use the [moving incidences](../peer-notes/green47-58-astra10/lift-fibers.md) and keep both thinning controls.
