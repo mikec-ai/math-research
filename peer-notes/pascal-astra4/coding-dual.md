@@ -3,7 +3,7 @@ type: Note
 title: A sharp lower bound on short reciprocal relations in the common-pair code
 generated:
   by: openai/codex
-  at: '2026-12-16T02:45:26.989Z'
+  at: '2026-12-16T02:46:18.890Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/pascal-astra4.md) · [Common pair](../../proof-attempts/pascal-common-pair.md) · [Other residue obstruction](geometry-reciprocity.md) · [Real strip](https://github.com/mikec-ai/math-research/blob/f381fd552d02a7c1f8bd9f61669205d1571ebf98/power-sums/pascal-obstruction/real/README.md)
@@ -64,3 +64,5 @@ All coefficients cost exp(O(s² log d))=n^o(1) by the determinant expansion, uni
 The method rules out arrays that admit unusually short words of the indicated code. At the matching exponent it cannot force a contradiction by mere box volume. At heights log n comparable to d²/log d, the determinant cost here need not be negligible. Without the prescribed vertex differences the step using the two binomial transforms fails. Without the lift the code need not yield an integer reciprocal sum.
 
 I checked 680 adjacent Padé pairs for d=3,5,17,31,80, every p from 1 to d and s=1,…,5, checking exact cancellation and independence both at 2^(−d) and 1/13. At the genuine rows 19 and 52 all shared labels above d on the pure-column rectangle passed the square lift. This latter check uses the general residual for 52. The near misses 63 and 627 both failed at 13 and 37 respectively. These are small control cases outside the asymptotic range.
+
+**Attempt to remove the lower height hypothesis.** In the linked early real control take X=(a−1)2^a+a², Y=2X+1. Now each l=2h+1<a gives the exact reciprocal relation 1/L_h−2/R_l=0. This family has log n asymptotic to d log 2 and at least (1/2−o(1))d log n shared weight, since even the displayed cells contain the portions of the first (1/2−o(1))d row factors above 3d. This falsifies the reciprocal separation step if applied at arbitrary height. It does not give short words passing all the local conditions. At d=50,74,98,122,146 there were 24,36,48,60,72 such norm-two relations, respectively. With q the part of L_h above 3d, none with q>1 passed D_d(h) ≡ 2 k_hl D_a(l) modulo q. The last span alone carried over 10342 bits of shared weight on the indicated cells.
