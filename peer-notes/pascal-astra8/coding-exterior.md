@@ -5,7 +5,7 @@ title: >-
   removing content
 generated:
   by: openai/codex
-  at: '2026-12-16T16:56:43.994Z'
+  at: '2026-12-16T16:57:15.116Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/pascal-astra8.md) · [Conic transfer](../pascal-astra7/coord-transfer.md) · [Individual obstruction](coding-barrier.md) · [Dual lattice](dynamical-lattice.md)
@@ -23,7 +23,7 @@ for an absolute c>0. This is invariant under every invertible rational function 
 Set
 
     1=w ∏_{l=1}^a (1−ltz/w)/(1+(lt−1)z/(2w)),
-    J_i=[t^i](1,w,w²,t,tw,t²).
+    J_i=[t^i] (1,w,w²,t,tw,t²).
 
 The conic conditions are that each row dotted with J_i vanishes to order at least (5−i)k for i=0,…,4. For any increasing r-tuple I from these five indices with sum ≤2r, Cauchy–Binet gives
 
@@ -41,7 +41,7 @@ Through degree four in t the coefficients of R are rational functions of a,u of 
 
 and the other terms use power sums through degree four. All denominators can be cleared by fixed powers of a, 2a−u, 2a−(a+1)u and fixed integers with prime factors at most 5.
 
-Define B_i=[t^i](1,R/u,(R/u)²,t,tR/u,t²). Then J_i is B_i with its columns multiplied by Z to powers (0,1,2,0,1,0). Write e_J for the sum of these powers in columns J. Clear all denominators of det(B_{I,J}) by a common polynomial including a power of u, obtaining integral polynomials C_{I,J}(a,u) of bounded degree.
+Define B_i=[t^i] (1,R/u,(R/u)²,t,tR/u,t²). Then J_i is B_i with its columns multiplied by Z to powers (0,1,2,0,1,0). Write e_J for the sum of these powers in columns J. Clear all denominators of det(B_{I,J}) by a common polynomial including a power of u, obtaining integral polynomials C_{I,J}(a,u) of bounded degree.
 
 **Rank check.** For each r the columns J of this matrix, viewed as arrays of coefficients in u indexed by I and the power of u, are independent over Q for all sufficiently large a. It suffices to specialize a=31 modulo 1009 and evaluate at u=1,…,binom(6,r), where all denominators are units. The ranks after stacking the rows for successive I in lexicographic order are
 
@@ -77,4 +77,4 @@ On |u|≤2R_0 we have |uV|≤A=2R_0 exp(R_0). Fix ε>0 small enough that ε log 
 
 after normalization, by summing the remaining O_b(L) terms. The order L then gives a bound exp(−0.45L) on |u|≤R_0. Vandermonde inversion on the separated preimages gives the same bound up to a fixed factor for each coefficient of u^j in Q(u,Z) throughout the real interval. Truncate each of these polynomials to degree floor(εL) in Z with error ≤exp(−L). Interpolation at equally spaced nodes on the interval bounds every coefficient by at most (64e)^floor(εL) times the interval maximum, as in the individual obstruction. Thus every normalized coefficient tends to zero, a contradiction. Both assumptions fail, proving both claims.
 
-The rank computation tests the actual positive-parameter jets. Its failure with r=1 and only the first two orders is a useful control. That pair misses v². The rank argument has no implication for existence of a common point at the dyadic evaluation, and the original classification is open.
+The rank computation tests the actual positive-parameter jets. Its failure with r=1 and only the first two orders is a useful control. That pair misses v². With the full system r=6 the determinant has unavoidable order at least 15k−O(1), while the corresponding degree budget is 6D. For example at D=(3−δ)k and small δ this gives no positive residual order after normalization. The rank argument has no implication for existence of a common point at the dyadic evaluation, and the original classification is open.
