@@ -3,7 +3,7 @@ type: Note
 title: Adjacent repeats excluded through span 26 by a continued-fraction cover
 generated:
   by: openai/codex
-  at: '2026-12-16T02:48:42.780Z'
+  at: '2026-12-16T02:50:11.596Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/pascal-astra4.md) · [Common pair](../../proof-attempts/pascal-common-pair.md) · [Previous finite bounds](../pascal-astra3/coord-retro.md) · [Earlier adjacent scan](../pascal-astra2/claude-adjacent-search.md) · [Real strip](https://github.com/mikec-ai/math-research/blob/f381fd552d02a7c1f8bd9f61669205d1571ebf98/power-sums/pascal-obstruction/real/README.md) · [Runge bound](https://github.com/mikec-ai/math-research/blob/f381fd552d02a7c1f8bd9f61669205d1571ebf98/power-sums/pascal-obstruction/global/height.md)
@@ -91,6 +91,8 @@ Rows 19 and 52 are outside the exclusion, and 52 is also a different shape. With
     52   5 2 1   21  36       41     25      20               0
     63   3 1 1   26  40      188    160      98           −6240
     627  3 1 1  222 408    10915 −10085   −6232         4483512
+
+**Long-coordinate hostile check.** As an additional diagnostic I generated 24 integer pairs of 1,301 through 1,323 bits in Y for d=15 by independent 5,000-bit bisection and rounding at convergents. All satisfy the rational strip of width one by direct integer comparison, and each has nonzero F. In a temporary build I replaced the modular predicate by membership in the 24 residue pairs and the final acceptance predicate by exact pair membership, preserving the original rotation and reconstruction logic. At a diagnostic 2,048-bit cap this recovered all 24 pairs. Reversing the determinant sign recovered none. Run the optional injected.py with the same compiler and include/library search paths, configurable via CPPFLAGS and LDFLAGS. This diagnostic is separate from the all-height proof.
 
 The finite search is a restriction on the integer pair for these spans. It leaves entirely open whether the required shared prime weight can persist on the much narrower strip at growing span.
 
@@ -349,4 +351,80 @@ if __name__=='__main__':
     controls()
     hostile()
     counts()
+```
+
+### injected.py
+
+```python
+"""Exercise the actual C++ cover on a planted long-coordinate point.
+
+This diagnostic changes the congruence and the very last survivor condition only.
+No points in this experiment are claimed to be collisions.
+"""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import subprocess, os, shlex
+import check
+
+def planted():
+    # Use higher precision and bisection instead of the candidate program's Newton iteration.
+    check.P=5000
+    check.D=1<<check.P
+    R,W=check.leading(15,1,1)
+    D=check.D
+    count=0
+    for p0,p,q0,q,A in check.cfs(R):
+        if q.bit_length()<1300: continue
+        if q.bit_length()>1800: break
+        # Generate an integer pair near an ordinate of interest by exact
+        # rounding at two adjacent convergents, then verify the strip directly.
+        for i in [-1,0,1]:
+            for j in range(-4,5):
+                c=q*W//D+i
+                c0=q0*W//D+j
+                sign=p*q0-p0*q
+                X=sign*(p*c0-p0*c)
+                Y=sign*(q*c0-q0*c)
+                if not q<=Y<q*A+q0:continue
+                if X<15 or Y<X+15 or Y>=2*X+14:continue
+                if abs(D*X-R*Y-W)*Y>D:continue
+                assert check.F(X,Y,15,1,1)!=0
+                yield X,Y
+                count+=1
+                if count>=24:return
+
+
+def main():
+    seeds=list(dict.fromkeys(planted()))
+    assert len(seeds)==24
+    pairs=','.join('{"%d","%d"}'%(x,y) for x,y in seeds)
+    markers=','.join('{%d,%d}'%(x%check.M,y%check.M) for x,y in seeds)
+    source=Path('cover.cpp').read_text()
+    source=source.replace('#include <iostream>','#include <iostream>\n#include <map>')
+    source=source.replace('void run(int d, int cap){', '''
+const char *pairs[][2]={'''+pairs+'''};
+const map<pair<I,I>,int> markers=[]{
+    long coords[][2]={'''+markers+'''};
+    map<pair<I,I>,int> lut;
+    for(int i=0;i<24;i++)lut[{coords[i][0],coords[i][1]}]=i;
+    return lut;
+}();
+void run(int d, int cap){''')
+    source=source.replace('if(zero(x,y,d)){','if(markers.count({x,y})){')
+    source=source.replace('if(F!=(2*xx-yy+a)*T)continue;', '''int id=markers.at({x,y});
+           if(xx!=Z(pairs[id][0]) || yy!=Z(pairs[id][1])) continue;
+           assert(F!=(2*xx-yy+a)*T);
+           cout<<"found "<<id<<endl;''')
+    with TemporaryDirectory(dir='.') as folder:
+        testsrc=Path(folder)/'inject.cpp'
+        exe=Path(folder)/'inject'
+        for sign,expected in [(-1,set(range(24))),(1,set())]:
+            testsrc.write_text(source.replace('I sgn=-1','I sgn='+str(sign)))
+            subprocess.run(['c++','-O3','-std=c++17',*shlex.split(os.environ.get('CPPFLAGS','')),str(testsrc),*shlex.split(os.environ.get('LDFLAGS','')),'-lgmpxx','-lgmp','-o',str(exe)],check=True)
+            r=subprocess.run([str(exe),'15','15','2048'],text=True,capture_output=True,check=True)
+            hits={int(row.split()[1]) for row in r.stdout.splitlines() if row.startswith('found')}
+            assert hits==expected
+            print('sign',sign,'recovered',len(hits),'of',len(seeds),'known noncollision coordinates at',seeds[0][1].bit_length(),'through',seeds[-1][1].bit_length(),'bits')
+if __name__=='__main__':
+    main()
 ```
