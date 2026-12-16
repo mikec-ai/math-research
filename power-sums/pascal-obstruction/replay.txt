@@ -1,0 +1,60 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'PascalTransport.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalTransport.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PascalTransport.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== check_transport.py
+Transport: 95 shapes, 9 false uniform wins, nonconstant quotient and failed extra charge checked.
+=== audit/check_jets.py
+d r p finite infinity
+3 4 11 11 5
+4 9 47 33 11
+5 16 137 74 18
+6 25 691 140 28
+d first_missing_order
+3 3
+4 6
+5 10
+6 15
+7 21
+8 28
+9 36
+10 45
+11 55
+12 66
+13 78
+14 91
+15 105
+40 larger-saving tests passed
+=== audit/check_lines.py
+d k starts lines
+32 3 648 406
+32 4 578 290
+64 3 15268 9011
+64 4 7047 3479
+=== audit/check_centers.py
+{'centers': 280, 'shifts': 1665, 'fails_next': 202, 'distributed': 914, 'divides_scale': 1434}
+=== grid/check.py
+Rows 19 and 52 accepted. Near misses 63 and 627 rejected.
+12108 difference lines, 37 double losses, 95 complete, max |k| 2
+Repaired offsets [0, 1] on 65281 cells. 10364 crossing lines checked with 9 double contacts.
+=== global/check.py
+580498 capacity triples, 50 shapes, 467 exact triangular identities, 200 modular rank checks, constants through d=300, row controls 19/52/63/627 passed
+=== real/check.py
+20680 low-digit checks
+6468 general lift checks
+early d=50, bits=57, shared bits above d=1240
+early d=74, bits=81, shared bits above d=2775
+early d=98, bits=106, shared bits above d=4808
+early d=122, bits=130, shared bits above d=7473
+early d=146, bits=154, shared bits above d=10642
+late d=50, bits=2540, lift at 211, other shared primes=[53, 59, 67, 71, 73, 83, 139]
+late d=50, bits=2517, tight, other shared primes=[53, 61, 67, 71, 83, 107]
+late d=74, bits=263, lift at 307, other shared primes=[79, 83, 89, 101, 127, 211]
+late d=74, bits=237, tight, other shared primes=[79, 83, 89, 97, 107, 113, 131, 137, 151, 163, 181, 193, 271]
+late d=98, bits=333, lift at 397, other shared primes=[101, 103, 107, 109, 113, 127, 137, 149, 163, 167, 179, 223, 229, 389]
+late d=98, bits=307, tight, other shared primes=[101, 103, 107, 109, 113, 127, 137, 139, 151, 163, 179, 181, 229, 239, 263, 293]
+=== height/check.py
+diagonal identities 4950 nonintegral roots 510
+localized products 725 fail one order higher 10 no single factor suffices 348
+thin shifts 3731 repeated roots 3518 nonunit derivative discarded 497
+Runge monomial indices 28614

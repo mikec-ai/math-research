@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref,fancyhdr}
+\definecolor{accent}{HTML}{11675D}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={What does prime sharing add to a real approximation?}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{accent} OEIS A394957 \quad / \quad Research note}
+\fancyhead[R]{\small Pascal's triangle}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+{\color{accent}\Large\bfseries What does prime sharing add to a real approximation?}
+
+\textbf{Result.} In the transportation model below, a polynomial test that wins against every allocation of shared primes can be converted into an ordinary integer polynomial on the same curve. The conversion removes the prime estimate, preserves the gain in the real growth exponent exactly and never increases the degree for degree margins. It also works at an individual point with the actual logarithms of the factors. We give a coefficient bound and show where the model discards information. The existence of further exceptional rows remains open.
+
+\section*{1 \quad The equation and the test}
+Write $(x)_q=\prod_{i=0}^{q-1}(x-i)$ and $B_i=\binom ni$. A collision
+\[
+ B_{X-d}+B_X=B_{X-b}+B_{X-c},\qquad
+ 1\le c\le b<d\le X\le n/2,\quad Y=n-X+d
+\]
+gives the polynomial equation $F(X,Y)=0$ by cancelling factorials. With $a=d-b$,
+\begin{align*}
+ F(x,y)&=(x)_d+(y)_d-(x)_b(y)_a-(x)_c(y)_{d-c}\\
+       &=\prod_{h=0}^{d-1} A_h-\prod_j D_j,\qquad A_h=x-h,\\
+ D_\ell&=y-\ell\quad(0\le\ell<a),\\
+ D_*&=(x)_b+(x)_c(y-a)_{b-c}-(y-a)_b .
+\end{align*}
+Write $e_j=\deg D_j$, so $\sum_j e_j=d$. All these factors are positive at a collision. Each prime's valuations on the two sides have the same sum. Allocate its units from rows $h$ to columns $j$ in any consistent way, and weight each unit by $\log p$. The resulting array has margins $\log A_h(X,Y),\log D_j(X,Y)$.
+
+The relaxation allows \emph{every} nonnegative real array $w$ with specified margins $r_h,s_j$ of equal total. It forgets the primes' identities. For growth exponents we use margins $1,e_j$. These are the leading powers in $Y$ on the real branch with $x/y\to\rho\in(0,1)$ when $a>c$ and the shape is fixed. Indeed $1+\rho^d-\rho^b-\rho^c=0$ has a simple such root by Descartes' rule and the derivative at 1. The top part of $D_*$ there equals $\rho^d>0$. There is no assertion here of uniform constants in $d$.
+
+Let $P\in\Z[x,y]$ have degree $m$, nonzero modulo $F$. A nonnegative integer matrix $c_{hj}$ is admissible if in $R=\Q[x,y]/(F)$ each row has a witness
+\[
+ \exists E_h\in R,\qquad (E_h,A_h)=R,\qquad
+ \prod_j D_j^{c_{hj}}\mid E_hP. \tag{1}
+\]
+The entries are distinct from the index $c$. Simultaneous divisibility within each row matters if several column factors meet there.
+
+\newpage
+\section*{2 \quad Exact elimination}
+For nonnegative margins put $\lambda=\min_w\sum_{h,j} w_{hj}c_{hj}$. There are nonnegative integers $u_h,k_j$ and an integer polynomial $Q$ with
+\begin{align}
+ u_h&\le k_j+c_{hj},\qquad \lambda=\sum_h r_h u_h-\sum_j s_j k_j,\tag{2}\\
+ P\prod_jD_j^{k_j}&=Q\prod_h A_h^{u_h}\quad\bmod F,\qquad
+ \deg Q\le m-\sum_h u_h+\sum_j e_j k_j .\tag{3}
+\end{align}
+This requires neither smoothness nor irreducibility.
+\begin{itemize}
+\item For degree margins, $\lambda$ is integral and $\deg Q\le m-\lambda$. If $P$ grows as $O(Y^{m-t})$ on the specified branch, $Q$ grows as $O(Y^{m-t-\lambda})$. A strict win $t+\lambda>m$ produces a polynomial tending to zero there, a Runge auxiliary. Its nonvanishing at any proposed integer point is equivalent to that of $P$.
+\item For actual logarithmic margins,
+$|Q(X,Y)|=|P(X,Y)|\exp(-\lambda)$ exactly, with $Q$ integral. Thus $0<|P(X,Y)|<\exp(\lambda)$ already gives $0<|Q(X,Y)|<1$. The degree inequality here uses the integer potentials in (3), not $\lambda$. This version may select different potentials for different points.
+\end{itemize}
+\textbf{Proof.} The transportation polytope is nonempty by the product distribution (or the zero plan) and compact. Finite-dimensional linear programming duality gives real potentials $u_h,k_j$ with (2), tight on every positive entry of an optimal plan. Add a common constant so $\min_j k_j=0$. Each occupied row has a tight edge, hence $u_h\ge0$. Set any unoccupied row potential to zero. Take floors of both potentials. Since the right increments $c_{hj}$ are integers, all inequalities and all tight edges on occupied cells persist. Summing against the same plan proves optimality after rounding.
+
+In $R$ let $T=P\prod D_j^{k_j}$. By (1), $E_hT$ is divisible by
+$\prod_jD_j^{u_h}=(\prod_i A_i)^{u_h}$.
+Coprimality cancels $E_h$ against $A_h^{u_h}$. Distinct $A_h$ are pairwise comaximal over $\Q$, so $U=\prod A_h^{u_h}$ divides $T$ in $R$.
+
+Reduce $T$ modulo $F$, monic of degree $d$ in $y$. Its unique remainder $W$ has integral coefficients and total degree at most $m+\sum e_jk_j$ because each reduction does not raise total degree. As $U$ is independent of $y$, all $y$-coefficients of $W$ are divisible by $U$ over $\Q[x]$. Division by this monic polynomial preserves integrality. Take $Q=W/U$. Every $D_j$ is a nonzero divisor in $R$, since a common factor with $F$ would divide $(x)_d$ and $D_j(h,y)$ is never identically zero. Thus $Q$ is nonzero modulo $F$. Evaluation gives both conclusions. \hfill$\square$
+
+\newpage
+\section*{3 \quad Which prime arguments does this cover?}
+\textbf{From local data.} Condition (1) is equivalent to divisibility by the indicated product locally everywhere along $A_h=0$ on the affine curve over $\Q$. Indeed the ideal of all possible multipliers $E$ must then sum with $(A_h)$ to the unit ideal, by testing maximal ideals. A single witness can even be chosen congruent to 1 modulo $A_h$.
+
+Outside finitely many primes, reduction of a cleared witness and its coprimality identity is valid. Also take $p>d$. At a collision, exactly one row receives this prime if it occurs, and the local inequality is
+\[
+ v_p(P(X,Y))\ \ge\ \sum_j c_{hj}\, v_p(D_j(X,Y)).
+\]
+Thus (1) includes ordinary local contact tests at split, transverse cells. The argument in Section 2 needs no exception for bad primes once the polynomial identities are known. The bad primes cannot simply be dropped from a separate numerical estimate with exact margins.
+
+\textbf{An entire split grid.} For $b=c=1$ the last factor is $2x-y+d-1$. Over $x=h$ the $d$ roots are $0,\ldots,d-2,2h+d-1$, all simple. Every point is smooth and each meeting column is a local parameter, since the other column factors are units and the row is a parameter. Thus (1) permits \emph{all} simultaneous orders of vanishing along the curve at these $d^2$ rational points. The extra column accounts for the prime mass usually left over after matching $y-\ell$.
+\textbf{What if we choose the test after seeing the weights?} Take a finite menu $(P_i,c^i)$ with degree margins and no $P_i$ identically zero on the chosen branch. Suppose no array simultaneously satisfies
+\[
+ \sum_{h,j} w_{hj} c^i_{hj}\le g_i\quad\text{for every }i ,
+\]
+where $g_i$ is the growth exponent of $P_i$ there. The compact convex image of the arrays under these scores is disjoint from the closed lower orthant ending at $(g_i)_i$. Strict separation gives nonnegative multipliers with a strict gap. By compactness approximate them by nonnegative rationals and clear denominators, obtaining integers $z_i$. Apply Section 2 to $\prod_i P_i^{z_i}$ and $\sum_i z_i c^i$. Admissibility multiplies, the orders add, and the resulting polynomial tends to zero. This controls degree relative to the \emph{product}. It gives no small bound in terms of the largest individual degree. For any family of tests with closed constraints, compactness reduces infeasibility to a finite subfamily.
+
+\textbf{Boundary.} A contradiction requiring the actual pattern of nonzero entries, quantitative proximity to uniform weights, shared residue classes across different rows, or different polynomials at different primes need not survive this relaxation. A successful method can exploit these data. When $b>1$ the column $D_*$ also groups possibly different local roots. The theorem makes no assertion about realizing an array by integers.
+
+\newpage
+\section*{4 \quad Coefficients and a failed control}
+Suppose $P$ and $F$ have no common component. Write $\|\cdot\|_1$ for the sum of absolute coefficients. For the degree margins the polynomial constructed above satisfies
+\[
+ \|Q\|_1\le
+ 3(m+1)^2\|P\|_1 (2d)^{m-\lambda}\,64^{(d+1)m}. \tag{4}
+\]
+This bound permits substantial growth, even when the degree drops.
+
+At row $h$, (1) costs at least $\sum_j e_j c_{hj}$ units of finite intersection with $F$. Indeed each $D_j$ cuts out length $e_j$ on that row, since $(F,D_j)=((x)_d,D_j)$ and $\deg_y D_j(h,y)=e_j$. Lengths add for products of nonzero divisors by the multiplication exact sequence. Plane B\'ezout therefore gives $\sum_{h,j} e_j c_{hj}\le dm$. The column with $k_j=0$ yields $U_0=\sum_h u_h\le dm$. Thus $S=\sum_j e_j k_j=U_0-\lambda\le dm$.
+Set $R_0=2d$, $|x|=R_0$, and $G(z)=F(x,R_0 z)/R_0^d$. On $|\zeta|=8$, the pure $y$ term dominates, since each ratio replacing $q>0$ factors by $x$ factors has size at most $(1.5/7.5)^q$. Hence $|G(\zeta)|\ge(7.5)^d/2$, all roots are inside by Rouch\'e, and $|G(z)|\le4(1.5)^d$ for $|z|\le1$. On that outer circle $|T(x,R_0\zeta)|\le\|P\|_1(32R_0)^{m+S}$. The remainder in Section 2 satisfies
+\[
+ W(x,R_0 z)=\frac1{2\pi i}\int_{|\zeta|=8}
+ \frac{T(x,R_0\zeta)}{G(\zeta)}\,
+ \frac{G(\zeta)-G(z)}{\zeta-z}\,d\zeta .
+\]
+Indeed the right side has degree below $d$ and differs from $T$ by a holomorphic multiple of $G$ inside the circle, by Cauchy's formula. Its modulus on $|z|=1$ is at most three times the outer bound for $T$. Divide by $|U(x)|\ge(R_0/2)^{U_0}$ and apply the coefficient estimate on the two circles. This gives (4) using $U_0=S+\lambda\le S+m$.
+
+\textbf{Why a uniform average is unsafe.} In the split case with $d\ge3$, divide
+\[
+ F=(x-y)P-2(d-1)(x)_{d-1}.
+\]
+On the curve $P$ grows with exponent $d-2$. It has contact 1 in every cell of the first $d-1$ rows except their diagonal cells, where cancellation gives contact zero. In the last row all contacts are zero. Uniform weights $1/d$ give score $(d-1)^2/d>d-2$, an apparent win. Matching each of the first rows to its diagonal and the last one to the extra column gives score zero. This control refutes imposing \emph{exact} uniformity from the margins. A near-uniform repair for affine lines is treated separately.
+
+\end{document}
