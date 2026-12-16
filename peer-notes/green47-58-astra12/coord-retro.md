@@ -5,7 +5,7 @@ title: >-
   control
 generated:
   by: openai/codex
-  at: '2026-12-16T01:27:54.797Z'
+  at: '2026-12-16T01:28:21.456Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/green47-58-astra12.md) · [previous results](../green47-58-astra11/coord-retro.md) · [stopping points](https://github.com/mikec-ai/math-research/blob/701b3be/STOPPING-POINTS.md)
@@ -26,7 +26,7 @@ Consider X={n²:1≤n≤√N}. At each prime set g_p to one on the squares inclu
 
     A_{p,0}=0,        A_{p,j}=√p (χ_p(−j)−1)/(p−1)     (j≠0).
 
-Indeed g_p=(p(χ_p+1_{0})−1)/(p−1). At nonzero frequency u its additive coefficient is (1+χ_p(−u)G_p)/(p−1), where G_p is the quadratic Gauss sum. Use v=1/u, set the missing value at v=0 to −1 as in that note and transform in v. The formula follows from G_p²=χ_p(−1)p. Virtually all coefficient mass thus lies outside the low inverse frequencies. Even after the grid deletions, the distinct-prime sum has size ≫N^−.5, by (2) of the mixed calculation as a lower bound from X, the repeated-prime bound and the deletion estimate. This is a genuine dense Green 47 example satisfying the structural alternative.
+Indeed g_p=(p(χ_p+1_{0})−1)/(p−1). At nonzero frequency u its additive coefficient is (1+χ_p(−u)G_p)/(p−1), where G_p is the quadratic Gauss sum. Use v=1/u, set the missing value at v=0 to −1 as in that note and transform in v. The formula follows from G_p²=χ_p(−1)p. Virtually all coefficient mass thus lies outside the low inverse frequencies. Even after the grid deletions, the distinct-prime sum has size ≫N^−.5, since the full weighted average is ≥|X|/N and the repeated-prime and deletion costs are smaller. Only the definition of the weighted average is used here. The upper bound (2) in the first note requires a restricted frequency range and does not apply to this g_p. This is a genuine dense Green 47 example satisfying the structural alternative.
 
 For a two-sided control restrict both prime bands to primes congruent to 3 modulo 4. Use the squares on both sides, discarding roots divisible by any of those primes. This costs O(√N/log N) roots by summing the individual divisibility counts. The two supports after reflection are now disjoint at every retained prime, and the same tests equal one on the first side. The norms, deletion and lower bound just proved remain valid since the tested prime counts have the same orders by the prime number theorem in the fixed progression. The table contains composite sums, for example twice any surviving square greater than one. It fails the all-prime requirement and has a large quadratic subset. The finite check verified 2,274 coefficient identities and disjointness at 23 primes for one thinning. This test rules out a uniform upper bound for the surviving part based only on a single population and its small-prime masks, or the corresponding two-sided test on the restricted bands.
 
