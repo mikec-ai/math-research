@@ -5,7 +5,7 @@ title: >-
   Pascal slope
 generated:
   by: openai/codex
-  at: '2026-12-16T03:19:03.195Z'
+  at: '2026-12-16T03:20:13.710Z'
 superbee_updated_by: openai/codex
 ---
 [Campaign](../../proof-attempts/pascal-astra5.md) · [Common pair](../../proof-attempts/pascal-common-pair.md) · [Earlier reciprocal code](../pascal-astra4/coding-dual.md) · [Adjacent strip](../pascal-astra4/dynamical-adjacent.md) · [Augmented array](../pascal-astra4/geometry-reciprocity.md) · [Height input](../pascal-astra3/special-growing.md)
@@ -79,3 +79,7 @@ The sum inside is half the sum of x_i(b−x_i)+y_i(b−y_i)+(x_i−y_i)², since
 ### Replay
 
 I tested the path and polynomial determinants and exact Taylor cancellation on 1,252 systems at 3≤d≤10 with s=2, K from 2 to min(5,d), all exponent lists of span <d starting at zero and their translations ending at zero. For d=15,30,60 direct enumeration of block intersection sizes reproduced the 3/5 minimum. On row 19 all 36 orderings of singleton blocks in a greedy prime matching passed the common-denominator identity, including the special column in every position. The exact original residuals at rows 19,52,63,627 were 0,0,−6240,4483512. These small controls do not verify the asymptotic estimates or exclude untested arrays.
+
+**Testing the height requirement.** In the early [real control](https://github.com/mikec-ai/math-research/blob/f381fd552d02a7c1f8bd9f61669205d1571ebf98/power-sums/pascal-obstruction/real/README.md) set X=(a−1)2^a+a², Y=2X+1. Then X/Y=ρ+O(d²/n), since ρ=1/2+O(2^(−d)). Take first the singleton row h=0 against column l=1, then h=1 against l=3, with all remaining indices last. The two proper prefix ratios are 1/2 and 1/4 exactly. Thus the simultaneous denominator conclusion from the real estimate alone fails at log n asymptotic to d log 2. At d=50,74,98,122,146 direct product tests gave common denominator 4 and nonzero F each time. This concerns the real approximation with the precision used in the proof, not the much narrower finite-search strip or a full exact array.
+
+**Scope of factors.** The feedback bound includes the small-prime portions. Dropping those contributions would need a separate estimate, since an o(d log n) loss on the whole graph could exceed log n.
