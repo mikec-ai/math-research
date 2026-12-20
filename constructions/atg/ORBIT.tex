@@ -1,0 +1,85 @@
+% Standalone manuscript. The review PDF adds a running header and footer.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[left=0.98in,right=0.98in,top=1.04in,bottom=0.94in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{18273B}
+\definecolor{accent}{HTML}{00655C}
+\usepackage[colorlinks,urlcolor=accent,linkcolor=accent,
+  pdftitle={Integral lifts of two edge pairings},
+  pdfauthor={mikec-ai / math-research}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt}
+\linespread{1.047}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\labeltext}[1]{\textcolor{accent}{\textbf{#1.}}}
+\begin{document}
+\color{ink}
+{\fontsize{24}{27}\selectfont\bfseries Integral lifts of two edge pairings\par}
+\vspace{1pt}
+{\sffamily\small An algebraic argument for the orbit obstruction in Eto's Remark C.16\par}
+\vspace{4pt}
+In the last paragraph of \href{https://hexagonmath.org/pdf/2612.04265v1\#page=62}{Remark C.16},
+Eto excludes an integral lift in the rational orbit of $W_q$ for $q\ge 11$
+using a modular flat. A single matrix minor gives the obstruction for every $q\ge 3$.
+The binary example is due to Eto (\href{https://hexagonmath.org/pdf/2612.04265v1\#page=36}{Remark 7.14}).
+
+\labeltext{Notation} Order the legs as $a,a',b,b'$. For the standard basis of $\Q^q$,
+write $e_{ijkl}=e_i\otimes e_j\otimes e_k\otimes e_l$. Number letters from $0$ to $q-1$ and set
+\[
+  W_q=\sum_{i,j}\bigl(e_{ijij}+e_{ijji}\bigr),
+  \qquad
+  X_q=\sum_{i,j}e_{iijj}.
+\]
+Both summands of $W_q$ count when $i=j$. An integral lift of $X_q$ is a tensor with
+integer coefficients whose entrywise reduction modulo two equals that of $X_q$.
+
+\labeltext{Theorem} \emph{For $q\ge 2$, the $\GL_q(\Q)^4$-orbit of $W_q$
+contains an integral lift of $X_q$ \mbox{if and only if $q=2$}.}
+
+\labeltext{Proof} We prove the obstruction even for rectangular maps. For $m,n\ge 1$ let
+$A,B,C,D$ be arbitrary rational $n\times m$ matrices. Assume the tensor
+\[
+  U=(A\otimes B\otimes C\otimes D)W_m
+\]
+has integer coefficients. Fix an output letter $s$ on both of the first two legs.
+The resulting $n\times n$ matrix has entries
+\begin{align*}
+ U_{sscd}
+ &=\biggl(\sum_i A_{si}C_{ci}\biggr)\biggl(\sum_j B_{sj}D_{dj}\biggr)
+  +\biggl(\sum_i A_{si}D_{di}\biggr)\biggl(\sum_j B_{sj}C_{cj}\biggr).
+\end{align*}
+Each product separates $c$ from $d$. The matrix is a sum of two outer products,
+so every three-by-three minor vanishes over $\Q$.
+
+If $U\equiv X_n\pmod 2$, the same matrix reduces to $I_n$. For $n\ge 3$ its leading
+three-by-three minor yields the contradiction
+\[
+  0=\det\bigl(U_{sscd}\bigr)_{0\le c,d<3}\equiv \det I_3 = 1 \pmod 2.
+\]
+Only the integral output is reduced modulo two. Denominators in the four maps
+are unrestricted. Taking $m=n=q$ proves the obstruction.
+
+For $q=2$, exchange the two basis vectors on the second and fourth legs. These
+permutations transform $W_2$ into $X_2+2e_{0101}+2e_{1010}$, as required.
+\hfill$\square$
+
+\vspace{2pt}
+\labeltext{Scope} This argument concerns one copy of $W_q$. It leaves the general square
+test in Problem 7.13 and the lower bound with relabelling in Remark C.16 open.
+
+\vspace{3pt}
+{\small\textbf{Reference.} Tokuhiro Eto, \emph{The Integers We Thought We Knew:
+Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI},
+\href{https://hexagonmath.org/2612.04265v1}{Hexagon 2612.04265v1}, 19 December 2026,
+pp.~36 and 62.\par}
+{\small\textbf{Formal proof.} \texttt{EdgePairs.classification} in
+\href{https://github.com/mikec-ai/math-research/blob/953ac653e35454465bc32d469da0727d99e1f387/constructions/atg/Orbit.lean}{\texttt{Orbit.lean}}.
+Lean 4.19.0 with Mathlib v4.19.0.\par}
+\end{document}

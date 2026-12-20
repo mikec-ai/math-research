@@ -58,6 +58,8 @@ The last command deliberately exits 2 because this argument needs the sum law. A
 
 ## Checks
 
+For the [C.16 proof note](ORBIT.pdf) alone, see the [reviewer guide](ORBIT-REVIEW.md) or run `bash constructions/atg/check-orbit.sh`. The complete campaign checks follow.
+
 ```sh
 python3 -B constructions/atg/trace.py --check
 python3 -B constructions/atg/audit.py
@@ -76,4 +78,4 @@ The replay needs Lean 4.19.0 under elan and built Mathlib at c44e0c8ee63ca166450
 * [audit.py](audit.py) uses exact rational interpolation, numerical angular quadrature with all offset intervals integrated separately, and finite binary tests. Its quantum calculation uses the entropy witness from the proof. The integral comparison is a numerical check. [matrix.py](matrix.py) checks the scalar inequality and prime-power counts by exact arithmetic.
 * [Angular.lean](Angular.lean) integrates the mixed-cut overlap and rejects the original overcount. [Seven.lean](Seven.lean) verifies the 64 multiplicities and the strict cost comparison. [rectangles.py](rectangles.py) checks finite constructions behind all three bounds.
 * [Orbit.lean](Orbit.lean) proves the orbit obstruction in coordinates and checks the binary exception. [Reach.lean](Reach.lean) proves the scalar limit in the controlled case. [crossing.py](crossing.py) evaluates two swap invariants using fractions. [line_prices.py](line_prices.py) checks the proposed endpoint values numerically. [cover_dual.py](cover_dual.py) checks the polynomial certificate with integers.
-* The twenty-three Lean declarations have only the standard axioms shown in the log. The full tensor and asymptotic arguments remain outside the formal checks. See the [independent agent review](REVIEW.md) for scope and limitations.
+* The twenty-five Lean declarations have only the standard axioms shown in the log. The full tensor and asymptotic arguments remain outside the formal checks. See the [independent agent review](REVIEW.md) for scope and limitations.

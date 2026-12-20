@@ -1,5 +1,7 @@
 # A three-by-three minor excludes integral lifts of two edge pairings
 
+[One-page review note](ORBIT.pdf) · [Reviewer guide](ORBIT-REVIEW.md) · [Lean source](Orbit.lean)
+
 **Statement.** For $q\ge 2$, the four-leg rational orbit of $W_q$ contains an integral tensor congruent to $X_q$ modulo two **if and only if $q=2$**.
 
 [Eto, Remark C.16, p. 62](https://hexagonmath.org/pdf/2612.04265v1#page=62) obtains nonexistence for $q\ge 11$ using a modular flat and records that an algebraic proof was unknown to the author. We give an elementary argument for every $q\ge 3$. It uses no geometric functional. The binary example is [Eto's Remark 7.14, p. 36](https://hexagonmath.org/pdf/2612.04265v1#page=36).
@@ -34,8 +36,8 @@ The equations given by vanishing minors are polynomial in the output coefficient
 
 ## Check and scope
 
-[Orbit.lean](Orbit.lean) gives a complete coordinate proof. `EdgePairs.image` expands both edge pairings under the four maps. `paired` imposes entrywise parity on an integer tensor. `obstruction` allows arbitrary input size and arbitrary maps. `permutations` and `sharp` check the inverses and the entire binary witness. The orbit terminology and closure corollary are explained here in prose.
+[Orbit.lean](Orbit.lean) defines the coefficients of W and the four separate matrix actions. `EdgePairs.expansion` checks the coordinate expansion. `EdgePairs.obstruction` allows arbitrary input size and rectangular maps. `EdgePairs.classification` proves the equivalence for the rational orbit using two-sided inverses, including the binary witness. The closure corollary is separate and is given only in prose.
 
-For a [pinned Mathlib build](README.md#checks), run `bash constructions/atg/replay.sh /path/to/built/mathlib4`. The [verification log](verification.txt) includes the axioms of all five declarations. A separate Codex reviewer compared the coordinate definitions with the manuscript. These checks do not establish priority.
+Run `bash constructions/atg/check-orbit.sh` with Git, Bash and elan installed. The [reviewer guide](ORBIT-REVIEW.md) also gives instructions for an existing Mathlib checkout. The [verification log](verification.txt) includes all seven axiom reports. Internal readers compared the definitions to the manuscript. These checks do not establish priority.
 
-**Limits.** This answers the algebraic-proof question in the last paragraph of C.16. The coefficient-count question earlier in that remark, the value of $W'_2$ for arbitrary flats and the general lifting question in Problem 7.13 remain separate. In particular, the proof concerns one copy of $W_m$. A product covector on the grouped legs of a power need not factor across copies.
+**Limits.** This answers the algebraic-proof question in the last paragraph of C.16. The lower bound with relabelling earlier in that remark, the value of $W'_2$ for arbitrary flats and the general lifting question in Problem 7.13 remain separate. In particular, the proof concerns one copy of $W_m$. A product covector on the grouped legs of a power need not factor across copies.
