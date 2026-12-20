@@ -3,12 +3,12 @@ type: Note
 title: Tensor geometry · What do the geometric laws imply?
 generated:
   by: openai/codex
-  at: '2026-12-20T16:31:26.331Z'
+  at: '2026-12-20T16:34:05.463Z'
 superbee_updated_by: openai/codex
 ---
 # Does tensor geometry force arithmetic?
 
-A small working model for [Eto `3, 5 and 8](https://hexagonmath.org/pdf/2612.04265v1#page=37). The records below describe **one functional at a time** on the entire Euclidean plane, over rational tensors. They separate rules, counterexamples and unanswered implications. An arrow is a sufficient condition. A missing arrow proves nothing.
+A small working model for [Eto, Sections 3, 5 and 8](https://hexagonmath.org/pdf/2612.04265v1#page=37). The records below describe **one functional at a time** on the entire Euclidean plane, over rational tensors. They separate rules, counterexamples and unanswered implications. An arrow is a sufficient condition. A missing arrow proves nothing.
 
 **The decision.** Test a consequence shared by both arithmetic hypotheses. An integral $U\equiv X_Q\bmod 2$ and a genuine plane flat pricing $U$ below $4\log |Q|$ would refute modularity and the uniform estimate for that flat. For the homogeneous version of Question L the counterexample must also be homogeneous. A proof that the exact square law holds would leave both converses unproved. A tensor orbit exclusion gives no price inequality by itself.
 
@@ -31,8 +31,8 @@ From the repository root use `python3 -B constructions/atg/domain.py ExactSquare
 | proved | flat ErrorSquare | ExactSquare | [Eto 8.4(a)](https://hexagonmath.org/pdf/2612.04265v1#page=38) | Amplify a lift by taking powers. |
 | proved | flat A1 | ExactSquare | [Eto 8.4(b)](https://hexagonmath.org/pdf/2612.04265v1#page=38) | Independent route using a grid of translated cells. |
 | proved | flat ExactSquare | binaryW | [Eto 7.14](https://hexagonmath.org/pdf/2612.04265v1#page=36) | W here means two edge pairings on four legs after binary flips. |
-| refuted | preflat | sum | [Crofton, Eto B.3](https://hexagonmath.org/pdf/2612.04265v1#page=52) | Integrated cut rank violates the sum law. |
-| refuted | preflat homogeneous | A1 | [Eto 6.2(c)](https://hexagonmath.org/pdf/2612.04265v1#page=29) | The same countermodel fails at two primes. It is outside the flat class. |
+| refuted | preflat homogeneous | sum | [Crofton, Eto B.3](https://hexagonmath.org/pdf/2612.04265v1#page=52) | Integrated cut rank violates the sum law. |
+| refuted | preflat homogeneous | A1 | [Eto 6.2(c)](https://hexagonmath.org/pdf/2612.04265v1#page=29) | The same homogeneous Crofton countermodel fails at two primes. It is outside the flat class. |
 | open | flat | modular | [Question M](https://hexagonmath.org/pdf/2612.04265v1#page=37) | Need a proof for every arithmetic comparison or a genuine violating flat. |
 | open | flat homogeneous | A1 | [Question L(a)](https://hexagonmath.org/pdf/2612.04265v1#page=37) | Uniformity over alphabets is essential. |
 | open | flat | ExactSquare | [Problem 7.13](https://hexagonmath.org/pdf/2612.04265v1#page=35) | Extra even entries are the unresolved case. |
