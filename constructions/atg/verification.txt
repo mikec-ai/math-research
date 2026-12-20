@@ -20,6 +20,8 @@ Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 'EdgePairs.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgePairs.permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgePairs.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgePairs.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgePairs.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareReach.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareReach.exact_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 Two-copy zero extraction with nonzero nodes q=1..4.
