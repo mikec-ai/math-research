@@ -20,6 +20,8 @@ An arbitrary order can be used on the rows. The two preflats differ by $2K G(d)$
 
 [Lean](Fibers.lean) proves the equality test for finite degrees, for functions with a singleton fiber, and for the sum map on pairs of binary words containing a diagonal. To use the last theorem take exactly one ordered representative per unordered pair including doubles. Keeping both orders would fail injectivity even on a Sidon set of size two.
 
+[The range theorem](LINES.md) now gives the same test across all averages of line preflats. The entire interval of possible prices collapses to one point exactly when both degree lists are constant. Here every column degree is one and a double anchors the rows. This restates the finite Sidon test and provides no estimate for the size of an example. [line_prices.py](line_prices.py) checks the equivalence on 273 binary sets.
+
 ## Quantitative transfer
 
 Write $E=N-r$ for excess representations, $L$ for the number of singleton rows and $c=3-2\sqrt2$. Then

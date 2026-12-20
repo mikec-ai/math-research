@@ -2,10 +2,14 @@
 
 [Shared library](https://github.com/mikec-ai/math-research/blob/board/connections/construction-library.md) · [Square review](REVIEW.md) · [Proof dependencies](trace.py) · [Verification log](verification.txt)
 
-We can now reproduce two constructions and state where they stop. A lower bound on information has to be proved for the **same** object as the upper bound. A price on a tensor depends on its allowed operations and its placement. If a proof invokes a stronger rule, check whether the chosen price has it.
+The [candidate theorem register](RESULTS.md) distinguishes complete statements, restricted results and open questions. A lower bound on information has to be proved for the **same** object as the upper bound. A price on a tensor depends on its allowed operations and its placement. If a proof invokes a stronger rule, check whether the chosen price has it.
 
 | Start here | What can be reused | What still needs work |
 |---|---|---|
+| [An integral model of two edge pairings](ORBIT.md) | A three-by-three minor resolves the algebraic proof gap in Eto C.16 for every output alphabet of size at least three. | The two-letter exception is real. Its price on arbitrary flats remains open. |
+| [One repeated diagonal](CONTROL.md) | Move the endpoints, copy a label and undo any invertible block. | Both diagonals may fail to repeat in Problem 7.13. A trace invariant explains the binary obstruction. |
+| [An average of measurements on lines](LINES.md) | Sharp extrema on each paired square. Full adjacent ranks force full price in this class. | No such average is a flat. |
+| [A sparse paired support](BARRIER.md) | Conditional copying gives an entropy lower bound. | An explicit dual weight blocks equality by rectangle covers alone. |
 | [Opposite sites carry the same label](SQUARE.md) | Copy to the centre, change weights there and recover Eto's full-support square formula. | A missing corner admits different preflat values. Seven rectangles force a price below four for every preflat. The exact value for flats remains unresolved. |
 | [An incidence matrix records distinct representations](GREEN31.md) | Two parallel cuts detect irregular degrees. One singleton makes this an exact collision test. | Green 31 needs a large family. A vanishing gap alone may cost a quarter of the set. |
 | [Local congruences constrain one integer matrix](MATRIX.md) | The best normalized finite-prime difference is determined by its maximal minors. Vandermonde reproduces the larger sieve. | A scalar parameter cannot recover the missing structural information. A separate December 18 proof claim for Green 47 needs review. |
@@ -36,6 +40,10 @@ The [ERH example](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3
 From the repository root, using Python 3.10 or later, try
 
 ```sh
+python3 -B constructions/atg/trace.py orbit --without preflat
+python3 -B constructions/atg/trace.py controlled --without sum
+python3 -B constructions/atg/trace.py line-range
+python3 -B constructions/atg/trace.py cover-barrier
 python3 -B constructions/atg/trace.py square --without sum
 python3 -B constructions/atg/trace.py corner
 python3 -B constructions/atg/trace.py seven --without sum
@@ -54,6 +62,9 @@ The last command deliberately exits 2 because this argument needs the sum law. A
 python3 -B constructions/atg/trace.py --check
 python3 -B constructions/atg/audit.py
 python3 -B constructions/atg/rectangles.py
+python3 -B constructions/atg/cover_dual.py
+python3 -B constructions/atg/crossing.py
+python3 -B constructions/atg/line_prices.py
 python3 -B constructions/atg/matrix.py
 bash constructions/atg/replay.sh /path/to/built/mathlib4
 ```
@@ -64,4 +75,5 @@ The replay needs Lean 4.19.0 under elan and built Mathlib at c44e0c8ee63ca166450
 * [Fibers.lean](Fibers.lean) proves the equality criterion, anchored injectivity and binary specialization. [Center.lean](Center.lean) proves the congruence step immediately preceding equation (49) in the new Green 47 draft.
 * [audit.py](audit.py) uses exact rational interpolation, numerical angular quadrature with all offset intervals integrated separately, and finite binary tests. Its quantum calculation uses the entropy witness from the proof. The integral comparison is a numerical check. [matrix.py](matrix.py) checks the scalar inequality and prime-power counts by exact arithmetic.
 * [Angular.lean](Angular.lean) integrates the mixed-cut overlap and rejects the original overcount. [Seven.lean](Seven.lean) verifies the 64 multiplicities and the strict cost comparison. [rectangles.py](rectangles.py) checks finite constructions behind all three bounds.
-* The sixteen Lean declarations have only the standard axioms shown in the log. The full tensor and asymptotic arguments remain outside the formal checks. See the [independent agent review](REVIEW.md) for scope and limitations.
+* [Orbit.lean](Orbit.lean) proves the orbit obstruction in coordinates and checks the binary exception. [Reach.lean](Reach.lean) proves the scalar limit in the controlled case. [crossing.py](crossing.py) evaluates two swap invariants using fractions. [line_prices.py](line_prices.py) checks the proposed endpoint values numerically. [cover_dual.py](cover_dual.py) checks the polynomial certificate with integers.
+* The twenty-three Lean declarations have only the standard axioms shown in the log. The full tensor and asymptotic arguments remain outside the formal checks. See the [independent agent review](REVIEW.md) for scope and limitations.

@@ -4,6 +4,8 @@
 
 We first recover [Eto, Theorem 7.8](https://hexagonmath.org/pdf/2612.04265v1#page=33) and evaluate two explicit preflats on the missing-corner example in §7.5. The exact value for flats remains unresolved here. **Problem 7.13 remains open in this study.** It requires odd entries on the paired support and even entries everywhere else. Our example lacks one required odd entry.
 
+**Follow-up.** [Conditional copying](BARRIER.md) now gives a stronger common lower bound and a limitation of rectangle covers. The original bounds and their proofs below remain valid. [Line averages](LINES.md) have a sharp attainable range. [One repeated diagonal](CONTROL.md) covers a genuine subclass of Problem 7.13. The [algebraic orbit proof](ORBIT.md) answers a separate question in Remark C.16.
+
 ## Setting
 
 Use natural logs except for numerical values marked in bits. Put the four sites at ±(1,0), ±(0,1), in that order. For a nonzero rational matrix C with active row and column sets I and J, define

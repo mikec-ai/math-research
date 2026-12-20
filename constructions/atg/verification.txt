@@ -15,6 +15,13 @@ Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 'TwoCuts.octant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Seven.certificate' depends on axioms: [propext]
 'Seven.strict_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgePairs.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgePairs.two_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgePairs.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgePairs.permutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgePairs.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareReach.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareReach.exact_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 Two-copy zero extraction with nonzero nodes q=1..4.
 Exact copy filter q=1..7, 1296 weight changes including forbidden ones.
 All 15 nonempty binary supports agree with offset integration (4096 angles).
@@ -24,6 +31,12 @@ Seven blocks cover the 27 cells once plus (7,7). Packed 3 and 71 blocks.
 Cover through n=7: 3279 disjoint pairs checked.
 Bounds in bits, rounded for display:
 Lower 3.1747827451, preflat upper 3.9801329368, flat upper 3.7477398755.
+Three polynomial certificates passed. Entropy lower at t=.37: 3.41068265 bits.
+Binary W'2 both swaps give S = (4I+16P)/9, V2 = 352/27 < 32.
+Three-letter crossing V2(A) = 243, V2(B) = 142659/625 < 243.
+Line mixtures at T0 in bits (numerical): 3.4739837992 to 3.5137533236.
+Endpoint equality and constant degrees matched on 1021 supports.
+Interval collapse and binary Sidon agreed on 273 sets.
 15624 nonzero 2-by-3 matrices, each with 3 scales. Three-prime ratio 10/3.
 627 Vandermonde determinants, all tested with 5 primes.
-32 steps. Dependency checks passed.
+43 steps. Dependency checks passed.

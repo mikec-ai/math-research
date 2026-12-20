@@ -16,7 +16,7 @@ done
 lean +leanprover/lean4:v4.19.0 --version
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
-for module in Copy Gap Fibers Center Angular Seven; do
+for module in Copy Gap Fibers Center Angular Seven Orbit Reach; do
   lean +leanprover/lean4:v4.19.0 -DwarningAsError=true -o "$scratch/$module.olean" "$module.lean" | tee "$scratch/log"
   python3 - "$scratch/log" "$module" <<'VERIFY'
 import re
@@ -25,6 +25,9 @@ from pathlib import Path
 expected = {
     "Angular": ["TwoCuts.integral_overlap", "TwoCuts.offset", "TwoCuts.rejects_old",
                 "TwoCuts.endpoints", "TwoCuts.octant_pos"],
+    "Reach": ["SquareReach.movement", "SquareReach.exact_price"],
+    "Orbit": ["EdgePairs.slice", "EdgePairs.two_products", "EdgePairs.obstruction",
+              "EdgePairs.permutations", "EdgePairs.sharp"],
     "Seven": ["Seven.certificate", "Seven.strict_cost"],
     "Copy": ["SharedIndex.select", "SharedIndex.amplify", "SharedIndex.reweight"],
     "Center": ["FixedProduct.same_center"],
@@ -42,5 +45,8 @@ VERIFY
 done
 python3 -B audit.py
 python3 -B rectangles.py
+python3 -B cover_dual.py
+python3 -B crossing.py
+python3 -B line_prices.py
 python3 -B matrix.py
 python3 -B trace.py --check
