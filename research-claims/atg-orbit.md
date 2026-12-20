@@ -13,12 +13,13 @@ evidence_state: supported
 review_state: reviewed
 reviewed_on: '2026-12-20'
 review_note: >-
-  A separate Codex reviewer matched the quantifiers to the paper. Lean verified
-  the formulas, obstruction, binary maps and witness. Ready for specialist
-  review. Priority unconfirmed.
+  EdgePairs.classification now verifies the orbit equivalence from the literal
+  pairings, four independent two-sided basis changes and entrywise reduction. A
+  separate Codex reviewer compared these definitions to Eto v1. A fresh Mathlib
+  checkout and the extracted reviewer package both passed.
 generated:
   by: openai/codex
-  at: '2026-12-20T15:24:04.212Z'
+  at: '2026-12-20T15:33:52.948Z'
 superbee_updated_by: openai/codex
 ---
 # Assertion and scope
@@ -27,7 +28,9 @@ No four rational leg maps applied to the sum of the two edge pairings can produc
 
 # Evidence
 
-[Eto C.16](https://hexagonmath.org/pdf/2612.04265v1#page=62) · [Binary witness in Remark 7.14](https://hexagonmath.org/pdf/2612.04265v1#page=36) · [Lean source](https://github.com/mikec-ai/math-research/blob/224cb357b0847945adbcff5a9127daba569006b4/constructions/atg/Orbit.lean) · [Proof](https://github.com/mikec-ai/math-research/blob/224cb357b0847945adbcff5a9127daba569006b4/constructions/atg/ORBIT.md) · [Checks](https://github.com/mikec-ai/math-research/blob/224cb357b0847945adbcff5a9127daba569006b4/constructions/atg/verification.txt)
+[One-page draft](https://github.com/mikec-ai/math-research/blob/f4f359159110482f0e4e8fbf8cca306d0aa36b70/constructions/atg/ORBIT.pdf) · [Reviewer guide](https://github.com/mikec-ai/math-research/blob/f4f359159110482f0e4e8fbf8cca306d0aa36b70/constructions/atg/ORBIT-REVIEW.md) · [Standalone check](https://github.com/mikec-ai/math-research/blob/f4f359159110482f0e4e8fbf8cca306d0aa36b70/constructions/atg/check-orbit.sh)
+
+[Eto C.16](https://hexagonmath.org/pdf/2612.04265v1#page=62) · [Binary witness in Remark 7.14](https://hexagonmath.org/pdf/2612.04265v1#page=36) · [Lean source](https://github.com/mikec-ai/math-research/blob/f4f359159110482f0e4e8fbf8cca306d0aa36b70/constructions/atg/Orbit.lean) · [Proof](https://github.com/mikec-ai/math-research/blob/f4f359159110482f0e4e8fbf8cca306d0aa36b70/constructions/atg/ORBIT.md) · [Checks](https://github.com/mikec-ai/math-research/blob/f4f359159110482f0e4e8fbf8cca306d0aa36b70/constructions/atg/verification.txt)
 
 # Reasoning and alternatives
 
@@ -35,4 +38,4 @@ Fix the first two outputs to the same letter. The remaining matrix has rank at m
 
 # Review
 
-A separate Codex reviewer matched the quantifiers to the paper. Lean verified the formulas, obstruction, binary maps and witness. Ready for specialist review. Priority unconfirmed. [Priority and publication status](https://github.com/mikec-ai/math-research/blob/224cb357b0847945adbcff5a9127daba569006b4/constructions/atg/RESULTS.md). No external review or submission.
+EdgePairs.classification now verifies the orbit equivalence from the literal pairings, four independent two-sided basis changes and entrywise reduction. A separate Codex reviewer compared these definitions to Eto v1. A fresh Mathlib checkout and the extracted reviewer package both passed. [Register](https://github.com/mikec-ai/math-research/blob/f4f359159110482f0e4e8fbf8cca306d0aa36b70/constructions/atg/RESULTS.md). No human review or external submission. Priority unconfirmed.
