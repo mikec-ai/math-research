@@ -24,6 +24,91 @@ Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 'EdgePairs.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareReach.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SquareReach.exact_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.sparse_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.combine_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.combination_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.second_combination_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.output_eq_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.common_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.atZero_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.mapped_atZero_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.common_mapped_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.common_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.common_rank_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.primitive_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.nonsingular_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.primitive_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.auxOutput_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.aux_common_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.auxiliary_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.auxiliary_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.auxiliary_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.auxiliary_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.auxiliary_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSlice.auxiliary_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contraction.minor_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contraction.rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contraction.no_maps_of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contraction.no_maps_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.detector_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.detector_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.detector_map' depends on axioms: [propext, Quot.sound]
+'Detector.det_zero_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.det_reduces_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.dvd_card_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.dvd_card_pow_of_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.common_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.closure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.binary_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.dvd_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.dvd_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.dvd_card_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.binary_dvd_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.binary_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.binary_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.binary_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.no_common_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.large_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.binary_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.weighted_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.weighted_block_dets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.weighted_block_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.Activation.witness_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.Activation.witness_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.Activation.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.Activation.single_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Detector.Activation.activation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.block_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.three_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.walsh_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.cube_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.six_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.no_four_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.yes_four_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.no_three_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CZ.maximum_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excitation.join_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excitation.join_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excitation.entry_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excitation.entry_higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excitation.join_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contraction.coord_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contraction.coord_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 Two-copy zero extraction with nonzero nodes q=1..4.
 Exact copy filter q=1..7, 1296 weight changes including forbidden ones.
 All 15 nonempty binary supports agree with offset integration (4096 angles).
@@ -41,4 +126,21 @@ Endpoint equality and constant degrees matched on 1021 supports.
 Interval collapse and binary Sidon agreed on 273 sets.
 15624 nonzero 2-by-3 matrices, each with 3 scales. Three-prime ratio 10/3.
 627 Vandermonde determinants, all tested with 5 primes.
-43 steps. Dependency checks passed.
+CZ (4,4) attained: 16 exact block sums
+CZ (3,6) excluded in 67620 cases: {'zero pairing': 67620}
+CZ (4,5) excluded in 47628 cases: {'zero pairing': 33964, 'two singleton rows': 12992, 'orthogonal total': 672}
+d=1  tags=1  one-copy entries=1  top nonzero=1  higher zeros=0  two-copy groups=1
+d=2  tags=1  one-copy entries=64  top nonzero=8  higher zeros=16  two-copy groups=25
+d=3  tags=4  one-copy entries=729  top nonzero=30  higher zeros=243  two-copy groups=169
+d=4  tags=4  one-copy entries=4096  top nonzero=80  higher zeros=1536  two-copy groups=900
+d=5  tags=16  one-copy entries=15625  top nonzero=175  higher zeros=6250  two-copy groups=3721
+d=6  tags=4  one-copy entries=46656  top nonzero=336  higher zeros=19440  two-copy groups=11025
+d=7  tags=36  one-copy entries=117649  top nonzero=588  higher zeros=50421  two-copy groups=31329
+d=8  tags=16  one-copy entries=262144  top nonzero=960  higher zeros=114688  two-copy groups=70756
+Passed exact joins and tag descent for d=1..8. Rejected shifted suffix for d=2..8.
+Generated edge/rank: 'Generated.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Generated edge/cyclic: 'Generated.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Generated four/four-column: 'Generated.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Generated composite/rank: 'Generated.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Search controls passed for the identity, binary lift and inconclusive rank test.
+60 steps. Dependency checks passed.
