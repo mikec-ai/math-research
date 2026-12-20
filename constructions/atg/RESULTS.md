@@ -15,7 +15,21 @@ This register tracks what we can justify. A checked statement can still be known
 
 ### How we checked
 
-The primary comparison was against version 1 of Tokuhiro Eto's *The Integers We Thought We Knew*, especially `7.3–7.5 and Appendix C. We searched for the title, identifier, square problem, orbit remark, algebraic lifting obstruction, missing corner and controlled blocks in public web results including Hexagon, GitHub and MathOverflow. We found no earlier indexed match for the size-three cutoff or the controlled-block argument. This recent manuscript may have uncatalogued follow-ups. The geometric inputs and previous work are credited in the linked proofs.
+**Further results from the same source.** The first-letter refinement and the arbitrary auxiliary question came from the supplied handoff. We checked the proof independently and followed the rectangular case to a sharp example. The search for prior work found general methods for matrix spaces and polynomial obstructions. No priority claim is made for their application here.
+
+| ID and statement | What is checked | Scope and next check |
+|---|---|---|
+| [ATG-05 · Exact CZ extraction](CZ.md) | [Lean](Three.lean) verifies the maximum 16 on three copies, answering the question after C.6. | [All powers from three](POWERS.md) have a written upper bound. The asymptotic rate remains open. |
+| [ATG-06 · Fixed total degree](EXCITATION.md) | Written proof for all planar preflats including W in Remark 3.13. [Lean](Join.lean) verifies the algebraic join. | Credit Bronder for the earlier three-site computation in a specified comparison system. Review descent and hull enlargement externally. |
+| [ATG-07 · Independence of (mul)](PROJECTION.md) | A projected maximum violates the product law with Euclidean wires. | Written proof relying on the existence of a flat. This addresses one law in §6.2. |
+| [ATG-08 · All powers and auxiliary factors](LIFTS.md) | [Lean classification](Classification.lean) for powers, including orbit closures. [Arbitrary auxiliary factors](Auxiliary.lean) for actual maps. | A common zero of forms gives an additional rectangular obstruction on the closure in prose. |
+| [ATG-09 · Coupling changes existence](WEIGHTED.md#coupling-two-copies-changes-the-answer-for-rational-maps) | [Lean](Single.lean) proves a rational orbit lift modulo four on two copies, impossible on one. | Rational points of the closure can already work on one copy. |
+| [ATG-10 · Weighted pairings](WEIGHTED.md) | Written classification for alphabets of size at least three, plus two binary regimes. [Lean](Weighted.lean) checks block and divisibility calculations. | The full binary even-modulus case is open in this analysis. |
+
+For a new tensor, [search and emit a certificate](CERTIFICATES.md). Replay verifies generated proofs and also runs negative controls. A missed witness never certifies existence.
+
+
+The primary comparison was against version 1 of Tokuhiro Eto's *The Integers We Thought We Knew*, especially §§7.3–7.5 and Appendix C. We searched for the title, identifier, square problem, orbit remark, algebraic lifting obstruction, missing corner and controlled blocks in public web results including Hexagon, GitHub and MathOverflow. We found no earlier indexed match for the size-three cutoff or the controlled-block argument. This recent manuscript may have uncatalogued follow-ups. The geometric inputs and previous work are credited in the linked proofs.
 
 One investigator found the short obstruction while testing the binary case. A separate reviewer compared the Lean tensor expansion, parity condition and quantifiers to the paper. The projection result grew out of a separate optimization of weighted quantum cuts. All investigators and reviewers in this round used separate contexts in the same Codex model family. Additional readers checked the two-copy traces and conditional-label argument. A separate matrix calculation on nonsymmetric inputs agreed with the swap code. These internal reviews do not replace external scrutiny.
 

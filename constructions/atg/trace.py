@@ -14,6 +14,100 @@ class Step:
 
 
 RULES = {
+    "split": Step(
+        "Lean",
+        "After product contraction, each separated term has rank at most one.",
+        "Contraction.lean / Coordinates.lean",
+    ),
+    "first-letter": Step(
+        "Lean",
+        "Pull a first covector back to a single letter. The remaining support has a row and column cover.",
+        "FirstLetter.lean / PowerMaps.lean",
+    ),
+    "primitive": Step(
+        "Lean",
+        "Scale the rational covector to a primitive vector. A coordinate survives modulo a prime divisor.",
+        "Primitive.lean",
+    ),
+    "auxiliary": Step(
+        "Lean",
+        "A zero block persists with any auxiliary tensor under grouped rational maps.",
+        "Auxiliary.lean",
+        ("first-letter", "primitive"),
+    ),
+    "sharp-auxiliary": Step(
+        "Lean",
+        "With W3 and an arbitrary r-letter tensor the largest square size over all choices is 2r modulo two.",
+        "SharpAux.lean",
+        ("auxiliary",),
+    ),
+    "auxiliary-closure": Step(
+        "derived",
+        "A matrix of homogeneous forms rules out larger rectangular outputs even in the closure.",
+        "LIFTS.md",
+        ("auxiliary",),
+    ),
+    "replicas": Step(
+        "Lean",
+        "A polynomial built from replica permutations preserves singularity under maps and closure.",
+        "Detector.lean / Closure.lean",
+    ),
+    "divisibility": Step(
+        "Lean",
+        "A singular integral matrix congruent to a scalar identity forces divisibility of that scalar.",
+        "Divisor.lean",
+    ),
+    "powers": Step(
+        "Lean",
+        "All positive powers admit a full-size lift precisely for binary letters modulo two.",
+        "Classification.lean / LIFTS.md",
+        ("replicas", "divisibility"),
+    ),
+    "weighted": Step(
+        "derived",
+        "Classify arbitrary coefficients on three pairings for sizes at least three.",
+        "WEIGHTED.md / Weighted.lean",
+        ("replicas", "divisibility"),
+    ),
+    "activation": Step(
+        "Lean",
+        "Two copies admit an actual rational lift modulo four while one cannot.",
+        "Single.lean / Activation.lean",
+    ),
+    "saturation": Step(
+        "Lean",
+        "Equality in the two-output rank bound forces disjoint supports.",
+        "Saturation.lean",
+    ),
+    "cz": Step(
+        "Lean",
+        "Three exact CZ copies yield maximum product 16 only at (4,4).",
+        "Three.lean / CZ.md",
+        ("saturation",),
+    ),
+    "cz-powers": Step(
+        "derived",
+        "From three copies onward the product is at most a quarter of the squared alphabet.",
+        "POWERS.md",
+        ("cz",),
+    ),
+    "join": Step(
+        "Lean",
+        "The two complementary products select fixed total degree with a removable phase.",
+        "Join.lean",
+    ),
+    "excitation": Step(
+        "derived",
+        "The fixed-total-degree tensor costs width times log alphabet for every planar preflat.",
+        "EXCITATION.md",
+        ("preflat", "width", "join"),
+    ),
+    "projection": Step(
+        "derived",
+        "Taking the largest projected price preserves the sum bound but can violate the product law.",
+        "PROJECTION.md",
+        ("flat-exists",),
+    ),
     "preflat": Step(
         "definition", "Restriction, product, grouping, zero and wire rules.", "Eto 3.2"
     ),
@@ -280,6 +374,13 @@ def check():
     for key in RULES:
         trace(key)
     for target, present, absent in [
+        ("powers", "replicas", "preflat"),
+        ("auxiliary", "primitive", "replicas"),
+        ("sharp-auxiliary", "first-letter", "replicas"),
+        ("activation", "activation", "replicas"),
+        ("cz-powers", "saturation", "preflat"),
+        ("excitation", "join", "sum"),
+        ("projection", "flat-exists", "primitive"),
         ("square", "copy", "sum"),
         ("flat-bound", "sum", "quantum"),
         ("flat-bound", "square", "bands"),

@@ -1,5 +1,7 @@
 # A three-by-three minor excludes integral lifts of two edge pairings
 
+**Update.** The [general theorem](LIFTS.md) now treats grouped tensor powers at every modulus, auxiliary tensors and orbit closures. This note records the simpler single-copy argument.
+
 [One-page review note](ORBIT.pdf) · [Reviewer guide](ORBIT-REVIEW.md) · [Lean source](Orbit.lean)
 
 **Statement.** For $q\ge 2$, the four-leg rational orbit of $W_q$ contains an integral tensor congruent to $X_q$ modulo two **if and only if $q=2$**.
