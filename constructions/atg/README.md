@@ -2,6 +2,8 @@
 
 [Shared library](https://github.com/mikec-ai/math-research/blob/board/connections/construction-library.md) · [Square review](REVIEW.md) · [Proof dependencies](trace.py) · [Verification log](verification.txt)
 
+[Geometry and arithmetic](DOMAIN.md) tracks sufficient assumptions, scoped counterexamples and open questions. Query it with `python3 -B constructions/atg/domain.py ExactSquare --given flat`. For a live Superbee query add `--dir "$BOARD"`.
+
 The [candidate theorem register](RESULTS.md) distinguishes complete statements, restricted results and open questions. A lower bound on information has to be proved for the **same** object as the upper bound. A price on a tensor depends on its allowed operations and its placement. If a proof invokes a stronger rule, check whether the chosen price has it.
 
 | Start here | What can be reused | What still needs work |
