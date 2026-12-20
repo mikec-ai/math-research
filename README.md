@@ -2,6 +2,8 @@
 
 Independent experiments, proof drafts and Lean checks in additive combinatorics and Fourier analysis. These are AI-assisted research records. A verified lemma covers its exact hypotheses and conclusion.
 
+[Search and contribute mathematical constructions](constructions/README.md) · [Shared Superbee library](https://github.com/mikec-ai/math-research/blob/board/connections/construction-library.md)
+
 ## [Erdős 241 · How many integers can have unique triple sums?](unique-sums/README.md)
 
 [Left to Solve](https://lefttosolve.com/p/Erdos241.erdos_241.R3.H4.R1.H2) · [Superbee question](https://github.com/mikec-ai/math-research/blob/board/research-questions/us-241.md) · [Proof attempts](https://github.com/mikec-ai/math-research/blob/board/proof-attempts/index.md) · [Replay log](unique-sums/verification.txt)

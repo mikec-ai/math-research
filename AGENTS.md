@@ -3,3 +3,9 @@
 Read METHOD.md, the target statement and its evidence before extending a study. Keep public citations in this repository. Use one owner for Superbee sync. Separate a prize listing, a local result, a submission, a merged proof and an accepted solution. Check open pull requests and review issues by the exact step ID before taking a task. No public action follows from this file alone.
 
 For unique sums, replay the Python checks and the relevant pinned Lean build from unique-sums/README.md. Preserve the failed controls when changing a proof. Archive the old statement before changing a target. Do not include leases, account data, private notes or unrelated project history.
+
+## Construction library
+
+Search by what you have or what you need with `python3 -B tools/constructions.py --input primes --brief --dir "$BOARD"` or `--output rational`. Use `--problem 'Green 47'` for related uses, `--failure collision` for known limits, and `--all-assets` to include earlier methods. JSON includes the actual evidence and replay status.
+
+A reusable map, a sharp failure example or a useful small lemma can go in the [construction library](constructions/README.md). Use the assigned Superbee checkout and an existing asset when possible. Record the exact assumptions, output, lost information, source and check. A separate transfer explains one application. Credit independent reviewers separately and keep negative results searchable. There is no need to classify a new idea before exploring it.
