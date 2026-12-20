@@ -145,8 +145,9 @@ def search(
 
 def show(data):
     hits = data["matches"]
+    unit = "match" if len(hits) == 1 else "matches"
     print(
-        f"{len(hits)} matches · {data['constructions']} constructions · {data['assets']} total assets"
+        f"{len(hits)} {unit} · {data['constructions']} constructions · {data['assets']} total assets"
     )
     for warning in data["warnings"]:
         print("Review", warning)
@@ -168,6 +169,7 @@ def show(data):
                 "·",
                 transfer["state"],
             )
+            print("    Next test", brief.line(transfer["next_test"], 150))
     if not hits:
         print(
             "Try fewer terms or --all-assets to include techniques, results and obstructions."
