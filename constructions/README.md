@@ -6,7 +6,7 @@ Search for the input you have, the result you need, or a reason an idea failed. 
 
 ## Find a construction
 
-From a fresh clone of this repository, `superbee sync --dir "$PWD"` joins the existing board. For an assigned worker checkout, keep its own BOARD. Pull before reading other teams' changes. Search itself is local and read-only.
+From a fresh clone of this repository, `superbee sync --dir "$PWD"` joins the existing board. A linked Git worktree cannot host its own nested board. Set BOARD to the absolute path of the assigned Superbee checkout, or pass that path with `--dir`. Writers can use separate ordinary clones. Pull before reading other teams' changes. Search itself is local and read-only.
 
 ```sh
 export BOARD="${BOARD:-$PWD/.superbee}"
@@ -32,7 +32,7 @@ superbee list --prefix math-assets/ --field category=construction --limit 0 --di
 
 Search first. Reuse a matching asset for another problem. A fresh construction is an existing **Math Asset** with category **construction**. Give it a memorable, problem-independent ID. Copy [the template](template.md) to a working file outside the board. Use the headings that help, especially Output and Failure test for field-specific searches. Keep the input in `scope`. Identify any unproved assumptions in the evidence, even if the rest of the argument compiles.
 
-The following examples use shell variables for your actual content and a public contributor label. Set SUPERBEE_ACTOR to the identity configured for your checkout. Read the body and inspect every link before syncing to this public board.
+Choose fresh temporary paths outside the board for BODY and LINK_FILE. The following examples use shell variables for your actual content and a public contributor label. Set SUPERBEE_ACTOR to the identity configured for your checkout. Read the body and inspect every link before syncing to this public board.
 
 ```sh
 K='github.com/mikec-ai/math-research/math-graph/Math'
