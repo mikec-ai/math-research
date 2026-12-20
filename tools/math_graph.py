@@ -15,7 +15,28 @@ BASE = "github.com/mikec-ai/math-research/math-graph/Math "
 ASSET, TRANSFER, REPLAY = (BASE + k for k in ("Asset", "Transfer", "Replay"))
 
 
-def read(board):
+def read_document(cli, key):
+    """Read a full note without mixing revisions if the board changes mid-read."""
+    doc = cli("doc", "read", key, "--offset", "0")
+    page = doc
+    while "next_offset" in page.get("range", {}):
+        page = cli(
+            "doc",
+            "read",
+            key,
+            "--offset",
+            str(page["range"]["next_offset"]),
+            "--expected-version",
+            doc["head_version"],
+        )
+        doc["body"] += page["body"]
+    doc.pop("range", None)
+    return doc
+
+
+def snapshot(board):
+    """Fetch typed records and their endpoints through the Superbee CLI."""
+
     def cli(*args):
         return json.loads(
             subprocess.check_output(
@@ -39,8 +60,13 @@ def read(board):
     )
     with ThreadPoolExecutor(4) as pool:
         docs = {
-            d["id"]: d for d in pool.map(lambda i: cli("doc", "read", i), sorted(ids))
+            d["id"]: d for d in pool.map(lambda i: read_document(cli, i), sorted(ids))
         }
+    return rows, docs, edges
+
+
+def read(board):
+    rows, docs, edges = snapshot(board)
     data = project(docs, edges)
     data["leads"] = sum(r["id"].startswith("leads/") for r in rows)
     return data

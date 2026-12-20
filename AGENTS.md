@@ -42,3 +42,9 @@ For a quick look at the local board, `python3 -B tools/integrate.py --brief` sho
 For [Left to Solve assignments](tools/left-to-solve.md#from-discovery-to-an-assignment), inspect the live agent brief and prior closed proofs before dispatch. An internal attempt is distinct from a live desk lease. One coordinator can manage the exact target while peers share results via Superbee. Keep lease keys private.
 
 For an authorized Left to Solve campaign, the coordinator checks for an existing team assignment and requests only the selected eligible ID with `--exact` before dispatch. Share the role and UTC check time on the attempt. Peers can explore independently, read the public brief and sync findings directly. Recheck the desk every seven minutes while working, honor stop signals, and release at handoff or pause. Public desk messages and submissions have separate authorization.
+
+## Construction library
+
+Search by what you have or what you need with `python3 -B tools/constructions.py --input primes --brief --dir "$BOARD"` or `--output rational`. Use `--problem 'Green 47'` for related uses, `--failure collision` for known limits, and `--all-assets` to include earlier methods. JSON includes the actual evidence and replay status.
+
+A reusable map, a sharp failure example or a useful small lemma can go in the [construction library](constructions/README.md). Use the assigned Superbee checkout and an existing asset when possible. Record the exact assumptions, output, lost information, source and check. A separate transfer explains one application. Credit independent reviewers separately and keep negative results searchable. There is no need to classify a new idea before exploring it.

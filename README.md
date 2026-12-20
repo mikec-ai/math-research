@@ -2,6 +2,8 @@
 
 Independent experiments, proof drafts and Lean checks in additive combinatorics and Fourier analysis. These are AI-assisted research records. A verified lemma covers its exact hypotheses and conclusion.
 
+[Search and contribute mathematical constructions](constructions/README.md) · [Shared Superbee library](https://github.com/mikec-ai/math-research/blob/board/connections/construction-library.md)
+
 ## [A 24-element binary B₃ set in dimension nine](binary-b3/README.md)
 
 The [verifier](binary-b3/verify.py) checks all 2,600 triple sums and rules out all 488 single-word extensions of this example. Can a different construction reach 25?

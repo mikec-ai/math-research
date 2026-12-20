@@ -2,6 +2,8 @@
 
 Start with a note. When the distinction helps another investigation, use a typed record. The existing Research Question handles an active problem, Research Claim handles a scoped assertion, Proof Attempt records an experiment, and Research Observation records evidence. Leads and informal discussions remain ordinary notes. [Research map](RESEARCH-MAP.md) explains discovery.
 
+[Search the construction library](constructions/README.md) by hypothesis, output, problem or failure test. It reads these same assets, transfers and reviews.
+
 ## Find a useful next experiment
 
 Use the checkout assigned to you. Examples here assume a main clone. A worker substitutes its own board path for the first line.

@@ -1,0 +1,12 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'OAI.Ostmann.QuadraticCenter.reduced_common_center_from_lift_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquareExpansion.green60_of_sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eight matches in each test. Moment gaps 42 and 0. Only the first has a qualifying center, 3/2.
+Green 60: 1013 sets, 13950 tuples, largest observed fiber 1.
+Extra repeated fiber (3721, 4225, 4624) gives the distinct points [(0, 269620), (60, 8800)].
+Finite examples only. No estimate of the uniform constant is inferred.
+Green 31: 36 different cross sums, 1296 tensor entries checked.
+Within the first set, ('0000', '0111') and ('0011', '0100') collide.
+Balanced rate in the relaxed problem is log2(6)/4 = 0.646240625.
