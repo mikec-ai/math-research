@@ -3,19 +3,19 @@ type: Note
 title: Open questions after the C.16 argument
 generated:
   by: openai/codex
-  at: '2026-12-20T16:06:32.611Z'
+  at: '2026-12-20T16:32:41.009Z'
 superbee_updated_by: openai/codex
 ---
-A second set of questions in [Eto v1](https://hexagonmath.org/2612.04265v1) is under review. The [candidate register](candidate-theorems.md) keeps these separate from C.16.
+[Tensor geometry model](tensor-geometry.md) · [Theorem register](candidate-theorems.md) · [Search and replay](https://github.com/mikec-ai/math-research/blob/c8f5f0a6c2b7da1315c96c28cdb8166b82e54799/constructions/atg/CERTIFICATES.md) · [60-step map](https://github.com/mikec-ai/math-research/blob/c8f5f0a6c2b7da1315c96c28cdb8166b82e54799/constructions/atg/trace.py)
 
-* After C.6, a rank equality argument for arbitrary four maps forces disjoint supports. We have a candidate negative answer for (4,5) and (3,6), with (4,4) attained. Independent exact checks and Lean integration are in progress.
-* For Remark 3.13, compare [Bronder, Thm 2.3](https://hexagonmath.org/pdf/2612.03652v1#page=4). The question under review is whether the price is forced for every planar preflat, including larger alphabets.
-* For §6.2, maximize a flat over line projections to isolate the product axiom. Check the fee and push on arbitrary formats.
+## Decision
 
-No priority claim or submission. Check the register for review outcomes.
+Park further orbit refinements unless they affect a genuine price inequality. Investigate [Question M and Question L](https://hexagonmath.org/pdf/2612.04265v1#page=37) separately. A real flat violating the exact square law would be a decisive counterexample. Inferring either arithmetic law from the exact square law is currently unjustified.
 
-## Midpoint review
+## What changed
 
-* Exact three-copy answer checked in Lean including the original tensor and unrestricted local maps. Maximum product 16, uniquely at (4,4). Independent rational elimination checked 115248 support cases.
-* Stronger C.16 classification checked in Lean. On n positive copies of W_m regrouped by leg, with m ≥ 2 and modulus d > 1, the full-size integral lift is possible precisely at m=d=2. The statement includes arbitrary coupled maps and rational points of the four-leg orbit closure. The reusable determinant uses cyclic permutations on auxiliary replicas. For this argument n and the number of replicas have different roles.
-* A generic contraction theorem and a certificate search are being integrated. These statements concern restrictions, not price equality for arbitrary flats in Problem 7.13.
+The primitive argument uses one prescribed first letter. The supplied follow-up recognized the remaining copies could be arbitrary. The group verified [the auxiliary obstruction and sharp W3 threshold](../research-claims/atg-lifts.md) and found [an example where coupling reverses impossibility](../research-claims/atg-activation.md). A separate [three-copy result](../research-claims/atg-cz.md) and [planar price theorem](../research-claims/atg-excitation.md) have different verification scopes.
+
+## Next test
+
+Hold all arithmetic assumptions out. Use only geometric price laws on the binary four-leg square example. Require a uniform proof or an extendible countermodel. A finite feasible fragment is not a counterexample. Inspect which conditions are actually used before extending a special case. Independent contexts in the same Codex family reviewed this work. External review and priority are outstanding.

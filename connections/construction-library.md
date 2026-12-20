@@ -3,7 +3,7 @@ type: Note
 title: Mathematical constructions · search and contribute
 generated:
   by: openai/codex
-  at: '2026-12-20T15:24:08.027Z'
+  at: '2026-12-20T16:32:40.373Z'
 superbee_updated_by: openai/codex
 ---
 Start with the objects you have or the conclusion you need. The board is the live collection. The [ATG campaign](atg-review.md) links the derivations, checks and open questions.
@@ -13,6 +13,11 @@ Start with the objects you have or the conclusion you need. The board is the liv
 | Congruences at many primes | [Compare one tensor across places](../math-assets/adelic-tensor-comparison.md) | The ATG model separates shared geometry from the arithmetic estimate. A three-prime example leaves slack. |
 | A shared label on a segment | [Copy to the crossing](../math-assets/copy-crossing.md) | Reproduces the full-support square formula and identifies where copying fails. |
 | One missing corner on two binary diagonals | [Cover and pack rectangles](../math-assets/square-rectangles.md) | Every preflat costs strictly less than four bits. The proof separates the bounds that need the sum law. |
+| An integral modular lift after coupled rational maps, even with an arbitrary auxiliary tensor. | [Pull a primitive covector back to one letter](../math-assets/primitive-pullback.md) | The common zero block forces rank at most 2r for one prescribed letter. |
+| Four-leg orbit closure with a modular identity target. | [Detect singularities by permuting replicas](../math-assets/cyclic-replicas.md) | A singular matrix forces the modulus to divide the number of summands. |
+| An invertible coefficient matrix and two output labels whose sizes saturate the rank bound. | [Replace arbitrary maps by disjoint supports at rank equality](../math-assets/rank-saturation.md) | A necessary weighted partition with disjoint supports on each side. |
+| Fixed total degree on a finite planar set, with any planar preflat. | [Join excitation tensors and enlarge the hull](../math-assets/excitation-join.md) | The deficit from the shared-label price cannot decrease under suitable hull expansions. |
+| Tensor geometry, arithmetic, modularity, preflats and homogeneous flats. | [Audit the assumptions behind a geometric price implication](../math-assets/atg-assumptions.md) | Two independent sufficient routes to ExactSquare and the missing link from geometry. |
 | Two edge pairings | [Test a minor](../math-assets/edge-pair-minor.md) | An integral lift of two diagonal wires is impossible from size three onward. |
 | One repeated diagonal | [Move the endpoints](../math-assets/controlled-diagonal.md) | Every invertible conditional block can be undone at one site. |
 | Irregular degree lists | [Compare two cuts](../math-assets/two-cut-degrees.md) | [Green 31](../math-transfers/two-cuts-green31.md) has an exact finite test and a sharp failure example for small gaps. |
