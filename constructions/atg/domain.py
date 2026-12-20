@@ -87,6 +87,16 @@ def query(rules, inputs, goal):
         ):
             result.update(status="counterexample", evidence=describe(r))
             return result
+    result["countermodels_outside_scope"] = [
+        dict(
+            describe(r),
+            unestablished_assumptions=sorted(
+                set(inputs) - closure(rules, r.needs).keys()
+            ),
+        )
+        for r in rules
+        if r.status == "refuted" and r.goal == goal
+    ]
     result["questions"] = [
         describe(r)
         for r in rules
@@ -105,6 +115,7 @@ def checks(rules):
         return query(rules, set(args), goal)
 
     assert test("sum", "preflat")["status"] == "counterexample"
+    assert test("sum", "preflat", "homogeneous")["status"] == "counterexample"
     assert test("A1", "preflat", "homogeneous")["status"] == "counterexample"
     assert test("A1", "flat", "homogeneous")["status"] == "unresolved in this model"
     assert (
@@ -121,6 +132,9 @@ def checks(rules):
         "modular",
         "ErrorSquare",
     }
+    assert test("A1", "flat", "homogeneous")["countermodels_outside_scope"][0][
+        "unestablished_assumptions"
+    ] == ["flat"]
     print(f"{len(rules)} scoped records. All domain checks passed.")
 
 
