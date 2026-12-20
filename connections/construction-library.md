@@ -3,7 +3,7 @@ type: Note
 title: Mathematical constructions · search and contribute
 generated:
   by: openai/codex
-  at: '2026-12-20T14:44:47.603Z'
+  at: '2026-12-20T14:59:59.776Z'
 superbee_updated_by: openai/codex
 ---
 Start with the objects you have or the conclusion you need. The board is the live collection. The [ATG campaign](atg-review.md) links the derivations, checks and open questions.
@@ -12,6 +12,7 @@ Start with the objects you have or the conclusion you need. The board is the liv
 |---|---|---|
 | Congruences at many primes | [Compare one tensor across places](../math-assets/adelic-tensor-comparison.md) | The ATG model separates shared geometry from the arithmetic estimate. A three-prime example leaves slack. |
 | A shared label on a segment | [Copy to the crossing](../math-assets/copy-crossing.md) | Reproduces the full-support square formula and identifies where copying fails. |
+| One missing corner on two binary diagonals | [Cover and pack rectangles](../math-assets/square-rectangles.md) | Every preflat costs strictly less than four bits. The proof separates the bounds that need the sum law. |
 | Irregular degree lists | [Compare two cuts](../math-assets/two-cut-degrees.md) | [Green 31](../math-transfers/two-cuts-green31.md) has an exact finite test and a sharp failure example for small gaps. |
 | A matrix subject to congruences | [Optimize the scalar loss](../math-assets/matrix-local-loss.md) | [Green 47](../math-transfers/matrix-green47.md) recovers larger-sieve accounting. |
 | Lifts with a fixed prime product | [Recover one fraction](../math-assets/shared-product-center.md) | [Green 47 proof claim](../math-transfers/fixed-product-green47.md) has a checked identification step and unverified analytic inputs. |

@@ -3,9 +3,13 @@ type: Note
 title: Arithmetic tensor geometry · first campaign and verification priorities
 generated:
   by: openai/codex
-  at: '2026-12-20T14:44:47.348Z'
+  at: '2026-12-20T14:59:59.344Z'
 superbee_updated_by: openai/codex
 ---
+[Current 32-step map](https://github.com/mikec-ai/math-research/blob/bb14bbceaa586fe47b314e47d8fdd2d504c68d2a/constructions/atg/README.md) · [Square review](atg-square.md) · [Verification log](https://github.com/mikec-ai/math-research/blob/bb14bbceaa586fe47b314e47d8fdd2d504c68d2a/constructions/atg/verification.txt)
+
+The December 20 review produced [a seven-rectangle cover and a packing](../math-assets/square-rectangles.md). Both bounds work for every preflat. The sharper upper bound for flats needs the sum law. The original campaign follows.
+
 [Construction library](construction-library.md) · [28-step dependency map and proof files](https://github.com/mikec-ai/math-research/blob/c5f90da587bc64f9ca4de6b9c350d6e2d3759d3b/constructions/atg/README.md) · [Verification log](https://github.com/mikec-ai/math-research/blob/c5f90da587bc64f9ca4de6b9c350d6e2d3759d3b/constructions/atg/verification.txt)
 
 The campaign reconstructed a geometric proof and an arithmetic calculation, then tested the information they retain. No original graph problem has been closed here.
@@ -24,4 +28,4 @@ The campaign reconstructed a geometric proof and an arithmetic calculation, then
 
 ## Retrospective and review
 
-The degree comparison is a useful replacement for the cross-sum relaxation. The first angular estimate failed a direct check. Its replacement splits at π/6. The next useful reviews are the quantum entropy witness on mixed cuts, the rectangle cover for flats, and the analytic estimates preceding (49) in the external paper. Trace each prerequisite with `python3 -B constructions/atg/trace.py corner`, `flat-bound` or `green47`. The branch replays were by the same contributor and count as zero independent reviews.
+The degree comparison is a useful replacement for the cross-sum relaxation. The first angular estimate failed a direct check. Its replacement splits at π/6. Three separate Codex reviewers have since checked the quantum witness, normalization and rectangle argument. The first two branch replays alone did not count as independent reviews. The analytic estimates before (49) in the external Green 47 paper remain unverified here. Inspect prerequisites with `python3 -B constructions/atg/trace.py corner`, `seven`, `packing`, `flat-bound` or `green47`.
