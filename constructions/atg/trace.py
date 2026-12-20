@@ -51,7 +51,19 @@ RULES = {
         "derived",
         "Rectangle covers give a strict upper bound at the missing corner for flats.",
         "SQUARE.md",
-        ("mask", "width", "sum"),
+        ("square", "width", "sum"),
+    ),
+    "seven": Step(
+        "derived",
+        "Seven rectangles in three copies force the preflat price below four bits.",
+        "SQUARE.md / Seven.lean",
+        ("mask", "width"),
+    ),
+    "packing": Step(
+        "derived",
+        "Private row and column labels force a preflat lower bound above 3.17478 bits.",
+        "SQUARE.md / rectangles.py",
+        ("mask", "width"),
     ),
     "quantum": Step(
         "cited",
@@ -64,11 +76,22 @@ RULES = {
         "SQUARE.md",
         ("preflat", "quantum"),
     ),
+    "offset": Step(
+        "Lean",
+        "Compute the mixed offset length and its integral over one octant.",
+        "Angular.lean",
+    ),
+    "square-test": Step(
+        "derived",
+        "Both measurements saturate on the entire mod-two class in Eto 7.13.",
+        "SQUARE.md / Eto C.15",
+        ("bands",),
+    ),
     "corner": Step(
         "derived",
         "The missing corner admits two different preflat values.",
         "SQUARE.md / Gap.lean",
-        ("bands",),
+        ("bands", "offset"),
     ),
     "fibers": Step(
         "Lean",
@@ -199,6 +222,11 @@ def check():
     for target, present, absent in [
         ("square", "copy", "sum"),
         ("flat-bound", "sum", "quantum"),
+        ("flat-bound", "square", "bands"),
+        ("seven", "mask", "sum"),
+        ("packing", "width", "sum"),
+        ("corner", "offset", "sum"),
+        ("square-test", "quantum", "mask"),
         ("corner", "quantum", "sum"),
         ("sidon", "fibers", "product"),
         ("green31", "large-family", "quantum"),

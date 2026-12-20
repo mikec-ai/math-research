@@ -3,7 +3,7 @@
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations_with_replacement, product
-from math import cos, fsum, isclose, log, pi, sin, sqrt
+from math import comb, cos, fsum, isclose, log, pi, sin, sqrt
 
 
 def check(ok, what):
@@ -18,10 +18,10 @@ def close(a, b, name, tol=1e-9):
 def coefficient(q):
     """Vandermonde dual by Lagrange basis, no tensor identity assumed."""
     n = q - 1
-    for t in range(4 * n + 1):
+    for t in range(1, 4 * n + 2):
         coeff = [1]
         denom = 1
-        for s in range(4 * n + 1):
+        for s in range(1, 4 * n + 2):
             if s != t:
                 denom *= t - s
                 coeff = [
@@ -33,7 +33,9 @@ def coefficient(q):
 def copying(q):
     n = q - 1
     weights = list(coefficient(q))
-    moments = [sum(w * t**j for t, w in enumerate(weights)) for j in range(4 * n + 1)]
+    moments = [
+        sum(w * t**j for t, w in enumerate(weights, start=1)) for j in range(4 * n + 1)
+    ]
     check(moments == [int(j == 2 * n) for j in range(4 * n + 1)], "interpolation")
     terms = {}
     for h, u, v, g in product(range(q), repeat=4):
@@ -47,9 +49,36 @@ def copying(q):
     check(terms == {(h, u, u, h): 1 for h, u in product(range(q), repeat=2)}, "copy")
 
 
+def zero_filter(q):
+    # For each surviving term compute the three integer powers independently.
+    # Two copies give a nonnegative total at most 2(q-1)^2. The interpolation
+    # weights at zero on nodes 1,...,degree+1 are signed binomial coefficients.
+    powers = [
+        (-h * h + 2 * h * u, -2 * h * v, g * g)
+        for h, u, v, g in product(range(q), repeat=4)
+        if g - h + u - v == 0
+    ]
+    degree = 2 * (q - 1) ** 2
+    pairs = {tuple(x + y for x, y in zip(a, b)) for a, b in product(powers, repeat=2)}
+    for a, b, c in pairs:
+        check(0 <= a + b + c <= degree, "zero-level range")
+        coeff = sum(
+            (-1) ** (t - 1)
+            * comb(degree + 1, t)
+            * Fraction(t) ** a
+            * Fraction(t) ** b
+            * Fraction(t) ** c
+            for t in range(1, degree + 2)
+        )
+        check(coeff == int(a + b + c == 0), "zero level")
+
+
 def weight_test():
     for q in range(1, 8):
         copying(q)
+    for q in range(1, 5):
+        zero_filter(q)
+    print("Two-copy zero extraction with nonzero nodes q=1..4.")
     # Two diagonal labels meet at the centre. Try every possible binary mask.
     count = 0
     for c in product((-1, 0, 2), repeat=4):

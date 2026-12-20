@@ -8,10 +8,22 @@ Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
 'TwoCuts.collision_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TwoCuts.binary_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FixedProduct.same_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.integral_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.rejects_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.octant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seven.certificate' depends on axioms: [propext]
+'Seven.strict_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Two-copy zero extraction with nonzero nodes q=1..4.
 Exact copy filter q=1..7, 1296 weight changes including forbidden ones.
 All 15 nonempty binary supports agree with offset integration (4096 angles).
 T0 in bits: Crofton 3.5137533236, two cuts 3.5004796493.
 273 nonempty binary sets through dimension 3. Sharp family k=1..8.
+Seven blocks cover the 27 cells once plus (7,7). Packed 3 and 71 blocks.
+Cover through n=7: 3279 disjoint pairs checked.
+Bounds in bits, rounded for display:
+Lower 3.1747827451, preflat upper 3.9801329368, flat upper 3.7477398755.
 15624 nonzero 2-by-3 matrices, each with 3 scales. Three-prime ratio 10/3.
 627 Vandermonde determinants, all tested with 5 primes.
-28 steps. Dependency checks passed.
+32 steps. Dependency checks passed.
