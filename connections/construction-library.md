@@ -3,14 +3,18 @@ type: Note
 title: Mathematical constructions · search and contribute
 generated:
   by: openai/codex
-  at: '2026-12-20T14:21:55.757Z'
+  at: '2026-12-20T14:44:47.603Z'
 superbee_updated_by: openai/codex
 ---
-Start with the objects you have or the conclusion you need. The board is the live collection. These worked examples are entry points.
+Start with the objects you have or the conclusion you need. The board is the live collection. The [ATG campaign](atg-review.md) links the derivations, checks and open questions.
 
 | Input | Construction | What the test says |
 |---|---|---|
 | Congruences at many primes | [Compare one tensor across places](../math-assets/adelic-tensor-comparison.md) | The ATG model separates shared geometry from the arithmetic estimate. A three-prime example leaves slack. |
+| A shared label on a segment | [Copy to the crossing](../math-assets/copy-crossing.md) | Reproduces the full-support square formula and identifies where copying fails. |
+| Irregular degree lists | [Compare two cuts](../math-assets/two-cut-degrees.md) | [Green 31](../math-transfers/two-cuts-green31.md) has an exact finite test and a sharp failure example for small gaps. |
+| A matrix subject to congruences | [Optimize the scalar loss](../math-assets/matrix-local-loss.md) | [Green 47](../math-transfers/matrix-green47.md) recovers larger-sieve accounting. |
+| Lifts with a fixed prime product | [Recover one fraction](../math-assets/shared-product-center.md) | [Green 47 proof claim](../math-transfers/fixed-product-green47.md) has a checked identification step and unverified analytic inputs. |
 | A detectable exceptional factor | [Recover its position](../math-assets/distinguished-position.md) | The abc and Vojta proofs use this step. A control shows when decoding loses the label. |
 | Modular shifts | [Recover one rational center](../math-assets/rational-center.md) | [Green 47](../math-transfers/center-to-green47.md) still needs a concentration estimate. |
 | Sums of squares | [Build a genus-two curve](../math-assets/three-square-anchors.md) | [Green 60](../math-transfers/anchors-to-green60.md) has a checked reduction and an external geometry dependency. |
