@@ -4,6 +4,8 @@
 
 Search for the input you have, the result you need, or a reason an idea failed. The Superbee board holds the live records. This directory contains the authoring template and reproducible checks. No separate index needs rebuilding.
 
+[Arithmetic tensor geometry](atg/README.md) connects the square and matrix constructions to explicit proof dependencies, tests, and the limits of their applications to Green 31 and Green 47.
+
 ## Find a construction
 
 From a fresh clone of this repository, `superbee sync --dir "$PWD"` joins the existing board. A linked Git worktree cannot host its own nested board. Set BOARD to the absolute path of the assigned Superbee checkout, or pass that path with `--dir`. Writers can use separate ordinary clones. Pull before reading other teams' changes. Search itself is local and read-only.

@@ -9,3 +9,5 @@ For unique sums, replay the Python checks and the relevant pinned Lean build fro
 Search by what you have or what you need with `python3 -B tools/constructions.py --input primes --brief --dir "$BOARD"` or `--output rational`. Use `--problem 'Green 47'` for related uses, `--failure collision` for known limits, and `--all-assets` to include earlier methods. JSON includes the actual evidence and replay status.
 
 A reusable map, a sharp failure example or a useful small lemma can go in the [construction library](constructions/README.md). Use the assigned Superbee checkout and an existing asset when possible. Record the exact assumptions, output, lost information, source and check. A separate transfer explains one application. Credit independent reviewers separately and keep negative results searchable. There is no need to classify a new idea before exploring it.
+
+For [arithmetic tensor geometry](constructions/atg/README.md), try `python3 -B constructions/atg/trace.py square --without sum` to see which assumptions a derivation uses. The map includes missing inputs and external claims. Search Superbee for ATG to see applications and failed controls.

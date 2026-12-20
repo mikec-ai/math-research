@@ -1,0 +1,250 @@
+"""Explain the dependencies of a named derivation. This is a map, not a verifier."""
+
+import argparse
+import json
+from dataclasses import dataclass, asdict
+
+
+@dataclass(frozen=True)
+class Step:
+    status: str
+    claim: str
+    source: str
+    needs: tuple[str, ...] = ()
+
+
+RULES = {
+    "preflat": Step(
+        "definition", "Restriction, product, grouping, zero and wire rules.", "Eto 3.2"
+    ),
+    "copy": Step(
+        "reproduced",
+        "Transfer a common basis label to the interior of its segment for free.",
+        "SQUARE.md / Copy.lean",
+        ("preflat",),
+    ),
+    "mask": Step(
+        "derived",
+        "At a crossing, reweight or delete existing label pairs with no increase.",
+        "SQUARE.md",
+        ("copy",),
+    ),
+    "square": Step(
+        "reproduced",
+        "Full r by c diagonal support costs 2 log r + 2 log c.",
+        "Eto 7.8 / SQUARE.md",
+        ("mask",),
+    ),
+    "sum": Step(
+        "extra assumption",
+        "The sum law lets a flat bound ordinary sums by the spectral direct sum.",
+        "Eto 3.5",
+        ("preflat",),
+    ),
+    "width": Step(
+        "cited",
+        "The price coefficient of a shared square label is 2 sqrt(2).",
+        "Eto 3.4",
+        ("preflat",),
+    ),
+    "flat-bound": Step(
+        "derived",
+        "Rectangle covers give a strict upper bound at the missing corner for flats.",
+        "SQUARE.md",
+        ("mask", "width", "sum"),
+    ),
+    "quantum": Step(
+        "cited",
+        "The singleton-weight quantum functional is a spectral point.",
+        "CVZ 3.31",
+    ),
+    "bands": Step(
+        "derived",
+        "Two offset cuts detect variation of active row and column degrees.",
+        "SQUARE.md",
+        ("preflat", "quantum"),
+    ),
+    "corner": Step(
+        "derived",
+        "The missing corner admits two different preflat values.",
+        "SQUARE.md / Gap.lean",
+        ("bands",),
+    ),
+    "fibers": Step(
+        "Lean",
+        "A constant fiber size plus a singleton implies injectivity.",
+        "Fibers.lean",
+    ),
+    "sidon": Step(
+        "derived",
+        "For unordered pairs with doubles, agreement of the two witnesses detects binary Sidon.",
+        "GREEN31.md",
+        ("bands", "fibers"),
+    ),
+    "deletion": Step(
+        "derived",
+        "A sufficiently small scaled degree deficit gives a large Sidon subset.",
+        "GREEN31.md / Gap.lean",
+        ("fibers",),
+    ),
+    "large-family": Step(
+        "missing",
+        "At every large n, size with fixed slack above 2^(.51 n) and deficit o(1/m).",
+        "GREEN31.md",
+    ),
+    "green31": Step(
+        "conditional",
+        "This particular deletion route would deliver the required size.",
+        "GREEN31.md",
+        ("deletion", "large-family"),
+    ),
+    "local": Step(
+        "cited",
+        "Local contraction, scalar and direct sum rules for the supplied functionals.",
+        "OpenAI Adelic comparison A.1",
+    ),
+    "product": Step(
+        "cited",
+        "Weighted local comparison for the same global tensor, field and functional.",
+        "OpenAI Adelic comparison A.1",
+    ),
+    "height": Step(
+        "derived",
+        "Expected local gaps sum to at most lambda times the height.",
+        "README.md",
+        ("local", "product"),
+    ),
+    "smith": Step(
+        "reproduced",
+        "Two-site finite-place value from the nonzero Smith factors.",
+        "MATRIX.md",
+        ("local",),
+    ),
+    "determinant": Step(
+        "derived",
+        "Optimized unnormalized loss equals log of maximal-minor gcd divided by rank.",
+        "MATRIX.md",
+        ("smith",),
+    ),
+    "sieve": Step(
+        "reproduced",
+        "Vandermonde recovers larger-sieve pair counting.",
+        "MATRIX.md",
+        ("determinant",),
+    ),
+    "central-step": Step(
+        "Lean",
+        "A large common modulus and bounded lifts force equal fractions.",
+        "Center.lean",
+    ),
+    "tuples": Step(
+        "external claim",
+        "The analytic transfers and moments produce the required good tuples.",
+        "Everglaise §§2–10",
+    ),
+    "coverage": Step(
+        "external claim",
+        "The centre and square class give O(1/c) exceptions.",
+        "Everglaise §§10–12",
+        ("central-step", "tuples"),
+    ),
+    "zero-free": Step(
+        "cited",
+        "Zero-free region Re(s) > 7/8 for primitive quadratic characters.",
+        "OpenAI September 30",
+    ),
+    "bounded": Step(
+        "external claim",
+        "At the relevant density at most 100 exceptions persist.",
+        "Everglaise §13",
+        ("coverage", "zero-free"),
+    ),
+    "faltings": Step(
+        "cited",
+        "Six covered points restrict the shift to a finite list by genus-two finiteness.",
+        "Everglaise p.36",
+    ),
+    "green47": Step(
+        "conditional",
+        "One polynomial covers the infinite set up to finite exceptions.",
+        "MATRIX.md",
+        ("bounded", "faltings"),
+    ),
+}
+
+
+def trace(target, excluded=()):
+    order = {}
+    active = set()
+
+    def visit(key):
+        if key in active:
+            raise ValueError(f"Cycle at {key}")
+        if key not in order:
+            active.add(key)
+            step = RULES[key]
+            if key not in excluded:
+                for child in step.needs:
+                    visit(child)
+            active.remove(key)
+            order[key] = step
+
+    visit(target)
+    return order
+
+
+def check():
+    for key in RULES:
+        trace(key)
+    for target, present, absent in [
+        ("square", "copy", "sum"),
+        ("flat-bound", "sum", "quantum"),
+        ("corner", "quantum", "sum"),
+        ("sidon", "fibers", "product"),
+        ("green31", "large-family", "quantum"),
+        ("sieve", "local", "product"),
+        ("height", "product", "preflat"),
+        ("green47", "zero-free", "determinant"),
+    ]:
+        if present not in trace(target) or absent in trace(target):
+            raise ValueError(target)
+    print(f"{len(RULES)} steps. Dependency checks passed.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", choices=sorted(RULES), nargs="?")
+    parser.add_argument("--without", choices=sorted(RULES), action="append", default=[])
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if args.check:
+        check()
+        return
+    if args.without and not args.target:
+        parser.error("--without requires a target")
+    seen = trace(args.target, args.without) if args.target else RULES
+    missing = sorted(set(seen).intersection(args.without))
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "steps": {k: asdict(v) for k, v in seen.items()},
+                    "excluded_dependencies": missing,
+                },
+                indent=2,
+            )
+        )
+    else:
+        for name, step in seen.items():
+            print(f"{name} [{step.status}] {step.claim} ({step.source})")
+        if missing:
+            print(
+                "This derivation requires the excluded step(s): " + ", ".join(missing)
+            )
+    if missing:
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()
