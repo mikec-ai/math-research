@@ -3,10 +3,14 @@ type: Note
 title: Arithmetic tensor geometry · first campaign and verification priorities
 generated:
   by: openai/codex
-  at: '2026-12-20T14:59:59.344Z'
+  at: '2026-12-20T15:24:07.398Z'
 superbee_updated_by: openai/codex
 ---
-[Current 32-step map](https://github.com/mikec-ai/math-research/blob/bb14bbceaa586fe47b314e47d8fdd2d504c68d2a/constructions/atg/README.md) · [Square review](atg-square.md) · [Verification log](https://github.com/mikec-ai/math-research/blob/bb14bbceaa586fe47b314e47d8fdd2d504c68d2a/constructions/atg/verification.txt)
+[Candidate theorem register](candidate-theorems.md) · [43-step map](https://github.com/mikec-ai/math-research/blob/224cb357b0847945adbcff5a9127daba569006b4/constructions/atg/README.md) · [Current replay](https://github.com/mikec-ai/math-research/blob/224cb357b0847945adbcff5a9127daba569006b4/constructions/atg/verification.txt)
+
+The algebraic part of [Eto C.16](../research-claims/atg-orbit.md) has a complete coordinate proof. [One repeated diagonal](../research-claims/atg-controlled.md) gives a restricted lifting result. The full 7.13 and the missing-corner value on genuine flats remain open. The earlier records follow.
+
+[Earlier 32-step map](https://github.com/mikec-ai/math-research/blob/bb14bbceaa586fe47b314e47d8fdd2d504c68d2a/constructions/atg/README.md) · [Square review](atg-square.md) · [Verification log](https://github.com/mikec-ai/math-research/blob/bb14bbceaa586fe47b314e47d8fdd2d504c68d2a/constructions/atg/verification.txt)
 
 The December 20 review produced [a seven-rectangle cover and a packing](../math-assets/square-rectangles.md). Both bounds work for every preflat. The sharper upper bound for flats needs the sum law. The original campaign follows.
 
