@@ -1,0 +1,17 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'SharedIndex.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedIndex.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedIndex.reweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.strict_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.excess_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.collision_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCuts.binary_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedProduct.same_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact copy filter q=1..7, 1296 weight changes including forbidden ones.
+All 15 nonempty binary supports agree with offset integration (4096 angles).
+T0 in bits: Crofton 3.5137533236, two cuts 3.5004796493.
+273 nonempty binary sets through dimension 3. Sharp family k=1..8.
+15624 nonzero 2-by-3 matrices, each with 3 scales. Three-prime ratio 10/3.
+627 Vandermonde determinants, all tested with 5 primes.
+28 steps. Dependency checks passed.

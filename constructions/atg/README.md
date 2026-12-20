@@ -1,0 +1,62 @@
+# Arithmetic tensor geometry for problem solving
+
+[Shared library](https://github.com/mikec-ai/math-research/blob/board/connections/construction-library.md) · [Proof dependencies](trace.py) · [Verification log](verification.txt)
+
+We can now reproduce two constructions and state where they stop. A lower bound on information has to be proved for the **same** object as the upper bound. A price on a tensor depends on its allowed operations and its placement. If a proof invokes a stronger rule, check whether the chosen price has it.
+
+| Start here | What can be reused | What still needs work |
+|---|---|---|
+| [Opposite sites carry the same label](SQUARE.md) | Copy to the centre, change weights there and recover Eto's full-support square formula. | A missing corner admits different preflat values. The stronger flat case has a strict upper bound here, with no exact evaluation. |
+| [An incidence matrix records distinct representations](GREEN31.md) | Two parallel cuts detect irregular degrees. One singleton makes this an exact collision test. | Green 31 needs a large family. A vanishing gap alone may cost a quarter of the set. |
+| [Local congruences constrain one integer matrix](MATRIX.md) | The best normalized finite-prime difference is determined by its maximal minors. Vandermonde reproduces the larger sieve. | A scalar parameter cannot recover the missing structural information. A separate December 18 proof claim for Green 47 needs review. |
+
+## Reusable objects and rules
+
+1. **Placed tensor.** Specify a coefficient field, finite alphabets, coefficients and a point for each index. Distinguish the support from the coefficients. A local restriction acts at a point. Tensor products add prices. A shared q-valued label between two points costs their distance times log q.
+2. **Access to a label.** If two endpoints already carry an identical basis label, extract a coefficient by interpolation and keep the zero level of a nonnegative weight. Tensor powers remove bounded overhead. This lets an interior site read that label without increasing the price. The [copying proof](SQUARE.md) isolates the assumption that fails when additional coefficients break the equality of the two endpoints.
+3. **Combining alternatives.** In a flat, the normalized exponential is additive on a direct sum with the block visible everywhere. Ordinary sums satisfy an upper bound. A preflat alone gives no such upper bound. In the [hidden position argument](https://github.com/mikec-ai/math-research/blob/board/math-assets/distinguished-position.md) the extra work is to supply a decoder, bound the insertion jointly over positions and control errors across two different partitions.
+4. **Arithmetic comparison.** [OpenAI's Theorem A.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=6) supplies one H and distributions of local prices for a fixed totally imaginary field and positive scale. At each place use its coefficient norm and the normalized local degree. For the same nonzero tensor the local upper bound and product inequality imply
+
+$$
+g_v=H(T)+\lambda\log F_v(T)-\mathbb E[P_v(T)]\ge0,
+\qquad \sum_v n_v g_v\le\lambda\sum_v n_v\log F_v(T).
+$$
+
+   The geometric rules alone do not supply this theorem. Different primes may use different bases, while the global coefficients and placement stay fixed.
+5. **Application.** Build a family from the actual negation of a target. Derive two incompatible estimates for one quantity over the same parameter range after charging the auxiliary labels, heights and errors. Preserve a counterexample to each weakened test. The [Green 31 example](GREEN31.md) spells out a sufficient scale and an obstruction.
+
+## Where the two research programmes meet
+
+[Waterloo's account, Part I](https://math.uwaterloo.ca/~mrubinst/alpoge_41_statements/forty-one-theorems.pdf) traces the 41 Alpöge–Anonymous–Claude statements to a common space of filtrations, heights and digits. [Eto, §§3–5](https://hexagonmath.org/pdf/2612.04265v1) compares the ERH arguments. On integral tensors with a nonempty set of legs the unrestricted-growth comparison agrees with OpenAI's two-error comparison. Equality with the blocked comparison remains open in that paper. The uniform Liouville-type estimate and adelic comparison play related roles with distinct assumptions. The [library entry](https://github.com/mikec-ai/math-research/blob/board/math-assets/adelic-tensor-comparison.md) records the distinction.
+
+The [ERH example](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=11) compares extra digit information with the consequence of excess primes. [abc](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-abc-conjecture-December-11-2026/paper.pdf#page=7) and [Vojta](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=7) recover an unknown position instead. These are examples of distinct application inputs. In particular the proposed Green 47 proof draws on OpenAI's additive indecomposability work. It is not evidence that ATG itself settled Green 47.
+
+## Trace a derivation
+
+From the repository root, using Python 3.10 or later, try
+
+```sh
+python3 -B constructions/atg/trace.py square --without sum
+python3 -B constructions/atg/trace.py corner
+python3 -B constructions/atg/trace.py green31
+python3 -B constructions/atg/trace.py green47 --json
+python3 -B constructions/atg/trace.py flat-bound --without sum
+```
+
+The last command deliberately exits 2 because this argument needs the sum law. A zero exit means the requested steps were found and no excluded dependency was needed. Inspect the status of each step. The map records a selected derivation, including missing hypotheses and external claims. It does not certify mathematical truth or minimality. For live graph matches run `python3 -B tools/constructions.py ATG --dir "$BOARD" --brief` in a synced checkout.
+
+## Checks
+
+```sh
+python3 -B constructions/atg/trace.py --check
+python3 -B constructions/atg/audit.py
+python3 -B constructions/atg/matrix.py
+bash constructions/atg/replay.sh /path/to/built/mathlib4
+```
+
+The replay needs Lean 4.19.0 under elan and built Mathlib at c44e0c8ee63ca166450922a373c7409c5d26b00b. It runs the Python tests too. No manuscript source or private Lean library is required.
+
+* [Copy.lean](Copy.lean) checks the square identity, zero selection, fixed-loss amplification and supported rational rescaling. [Gap.lean](Gap.lean) proves the sign of the logarithm and the scalar excess estimate.
+* [Fibers.lean](Fibers.lean) proves the equality criterion, anchored injectivity and binary specialization. [Center.lean](Center.lean) proves the congruence step immediately preceding equation (49) in the new Green 47 draft.
+* [audit.py](audit.py) uses exact rational interpolation, numerical angular quadrature with all offset intervals integrated separately, and finite binary tests. Its quantum calculation uses the entropy witness from the proof. The integral comparison is a numerical check. [matrix.py](matrix.py) checks the scalar inequality and prime-power counts by exact arithmetic.
+* The nine Lean declarations have only the standard axioms shown in the log. The tensor constructions, integral identities, geometric bounds, analytic estimates and open targets have no end-to-end formal verification here. An independent mathematical review remains outstanding.
