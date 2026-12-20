@@ -16,24 +16,31 @@ done
 lean +leanprover/lean4:v4.19.0 --version
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
-for module in Copy Gap Fibers Center; do
+for module in Copy Gap Fibers Center Angular Seven; do
   lean +leanprover/lean4:v4.19.0 -DwarningAsError=true -o "$scratch/$module.olean" "$module.lean" | tee "$scratch/log"
   python3 - "$scratch/log" "$module" <<'VERIFY'
 import re
 import sys
 from pathlib import Path
 expected = {
+    "Angular": ["TwoCuts.integral_overlap", "TwoCuts.offset", "TwoCuts.rejects_old",
+                "TwoCuts.endpoints", "TwoCuts.octant_pos"],
+    "Seven": ["Seven.certificate", "Seven.strict_cost"],
     "Copy": ["SharedIndex.select", "SharedIndex.amplify", "SharedIndex.reweight"],
     "Center": ["FixedProduct.same_center"],
     "Gap": ["TwoCuts.strict_corner", "TwoCuts.excess_cost"],
     "Fibers": ["TwoCuts.regular", "TwoCuts.collision_test", "TwoCuts.binary_test"],
 }
 log = " ".join(Path(sys.argv[1]).read_text().split())
-names = re.findall(r"'([^']+)' depends on axioms: \[propext, Classical.choice, Quot.sound\]", log)
-if names != expected[sys.argv[2]] or "sorryAx" in log:
+checked = re.findall(r"'([^']+)' depends on axioms: \[([^\]]+)\]", log)
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+if ([name for name, _ in checked] != expected[sys.argv[2]]
+        or any(not set(deps.split(", ")).issubset(allowed) for _, deps in checked)
+        or "sorryAx" in log):
     raise SystemExit("Missing theorem or unexpected axiom set")
 VERIFY
 done
 python3 -B audit.py
+python3 -B rectangles.py
 python3 -B matrix.py
 python3 -B trace.py --check

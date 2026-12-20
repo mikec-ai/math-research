@@ -1,12 +1,12 @@
 # Arithmetic tensor geometry for problem solving
 
-[Shared library](https://github.com/mikec-ai/math-research/blob/board/connections/construction-library.md) · [Proof dependencies](trace.py) · [Verification log](verification.txt)
+[Shared library](https://github.com/mikec-ai/math-research/blob/board/connections/construction-library.md) · [Square review](REVIEW.md) · [Proof dependencies](trace.py) · [Verification log](verification.txt)
 
 We can now reproduce two constructions and state where they stop. A lower bound on information has to be proved for the **same** object as the upper bound. A price on a tensor depends on its allowed operations and its placement. If a proof invokes a stronger rule, check whether the chosen price has it.
 
 | Start here | What can be reused | What still needs work |
 |---|---|---|
-| [Opposite sites carry the same label](SQUARE.md) | Copy to the centre, change weights there and recover Eto's full-support square formula. | A missing corner admits different preflat values. The stronger flat case has a strict upper bound here, with no exact evaluation. |
+| [Opposite sites carry the same label](SQUARE.md) | Copy to the centre, change weights there and recover Eto's full-support square formula. | A missing corner admits different preflat values. Seven rectangles force a price below four for every preflat. The exact value for flats remains unresolved. |
 | [An incidence matrix records distinct representations](GREEN31.md) | Two parallel cuts detect irregular degrees. One singleton makes this an exact collision test. | Green 31 needs a large family. A vanishing gap alone may cost a quarter of the set. |
 | [Local congruences constrain one integer matrix](MATRIX.md) | The best normalized finite-prime difference is determined by its maximal minors. Vandermonde reproduces the larger sieve. | A scalar parameter cannot recover the missing structural information. A separate December 18 proof claim for Green 47 needs review. |
 
@@ -38,6 +38,9 @@ From the repository root, using Python 3.10 or later, try
 ```sh
 python3 -B constructions/atg/trace.py square --without sum
 python3 -B constructions/atg/trace.py corner
+python3 -B constructions/atg/trace.py seven --without sum
+python3 -B constructions/atg/trace.py packing
+python3 -B constructions/atg/trace.py square-test
 python3 -B constructions/atg/trace.py green31
 python3 -B constructions/atg/trace.py green47 --json
 python3 -B constructions/atg/trace.py flat-bound --without sum
@@ -50,13 +53,15 @@ The last command deliberately exits 2 because this argument needs the sum law. A
 ```sh
 python3 -B constructions/atg/trace.py --check
 python3 -B constructions/atg/audit.py
+python3 -B constructions/atg/rectangles.py
 python3 -B constructions/atg/matrix.py
 bash constructions/atg/replay.sh /path/to/built/mathlib4
 ```
 
-The replay needs Lean 4.19.0 under elan and built Mathlib at c44e0c8ee63ca166450922a373c7409c5d26b00b. It runs the Python tests too. No manuscript source or private Lean library is required.
+The replay needs Lean 4.19.0 under elan and built Mathlib at c44e0c8ee63ca166450922a373c7409c5d26b00b. Include Mathlib.Analysis.SpecialFunctions.Integrals in the build. The script runs the standard-library Python checks too. The separate [reviewer replay](REVIEW.md#independent-numerical-replay) uses NumPy. No manuscript source or private Lean library is required.
 
 * [Copy.lean](Copy.lean) checks the square identity, zero selection, fixed-loss amplification and supported rational rescaling. [Gap.lean](Gap.lean) proves the sign of the logarithm and the scalar excess estimate.
 * [Fibers.lean](Fibers.lean) proves the equality criterion, anchored injectivity and binary specialization. [Center.lean](Center.lean) proves the congruence step immediately preceding equation (49) in the new Green 47 draft.
 * [audit.py](audit.py) uses exact rational interpolation, numerical angular quadrature with all offset intervals integrated separately, and finite binary tests. Its quantum calculation uses the entropy witness from the proof. The integral comparison is a numerical check. [matrix.py](matrix.py) checks the scalar inequality and prime-power counts by exact arithmetic.
-* The nine Lean declarations have only the standard axioms shown in the log. The tensor constructions, integral identities, geometric bounds, analytic estimates and open targets have no end-to-end formal verification here. An independent mathematical review remains outstanding.
+* [Angular.lean](Angular.lean) integrates the mixed-cut overlap and rejects the original overcount. [Seven.lean](Seven.lean) verifies the 64 multiplicities and the strict cost comparison. [rectangles.py](rectangles.py) checks finite constructions behind all three bounds.
+* The sixteen Lean declarations have only the standard axioms shown in the log. The full tensor and asymptotic arguments remain outside the formal checks. See the [independent agent review](REVIEW.md) for scope and limitations.
